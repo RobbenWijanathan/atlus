@@ -1,0 +1,4 @@
+folder,csv_city,min_lon,max_lon,min_lat,max_lat,evidence
+london,"London, United Kingdom",-0.6,0.4,51.2,51.8,"Graph bounds: lon -0.5098292..0.2950069; lat 51.3026385..51.6839483. Excludes London Canada."
+vancouver,"Vancouver, Canada",-123.3,-122.9,49.1,49.4,"Graph bounds: lon -123.2154346..-123.0235298; lat 49.200476..49.3118075. Excludes Vancouver WA."
+san_jose,"San Jose, CA, United States",-122.1,-121.6,37.1,37.6,"Graph bounds: lon -122.0323626..-121.7272516; lat 37.2007225..37.4256125. Excludes San Jose Costa Rica."

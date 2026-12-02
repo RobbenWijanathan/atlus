@@ -1,0 +1,15 @@
+city_id,split_group,reason
+brooklyn__ny__united_states,new_york_metro,Brooklyn is part of New York City; graph coverage overlaps
+new_york__ny__united_states,new_york_metro,Includes Brooklyn
+san_francisco__ca__united_states,san_francisco_bay_area,Shared Bay Area metro region
+oakland__ca__united_states,san_francisco_bay_area,Shared Bay Area metro region
+san_jose__ca__united_states,san_francisco_bay_area,Shared Bay Area metro region
+delhi__india,delhi_ncr,Gurgaon is part of Delhi National Capital Region
+gurgaon__india,delhi_ncr,Part of Delhi National Capital Region
+dubai__united_arab_emirates,dubai_sharjah,Adjacent connected metropolitan coverage
+sharjah__united_arab_emirates,dubai_sharjah,Adjacent connected metropolitan coverage
+brisbane__australia,south_east_queensland,Conservative grouping of connected South East Queensland cities
+gold_coast__australia,south_east_queensland,Conservative grouping of connected South East Queensland cities
+guangzhou__china,pearl_river_delta,Conservative grouping of related Pearl River Delta cities
+shenzhen__china,pearl_river_delta,Conservative grouping of related Pearl River Delta cities
+hong_kong__hong_kong_china,pearl_river_delta,Conservative grouping of related Pearl River Delta cities
