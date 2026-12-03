@@ -1,0 +1,5 @@
+# Keep imported graphs and exported previews out of GitHub.
+*.graphml
+*.png
+*.svg
+*.pdf
