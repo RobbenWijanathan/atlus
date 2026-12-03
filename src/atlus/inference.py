@@ -26,3 +26,10 @@ def predict_traffic_index(image_path, model_dir):
         features = model(tensor).cpu().numpy()
     prediction = joblib.load(model_dir / "ridge.joblib").predict(features)[0]
     return float(prediction)
+
+
+def predict_traffic_index_with_context(image_path, population, urban_area_km2,
+                                     road_density_km_per_km2, model_dir):
+    """Combined model: image AND compatible urban-centre statistics required."""
+    from .context_experiment import predict_traffic_index_with_context as predict
+    return predict(image_path, population, urban_area_km2, road_density_km_per_km2, model_dir)

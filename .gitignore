@@ -5,6 +5,7 @@ cache/
 # Datasets stay local/Drive. Existing tracked data is intentionally preserved.
 dataset/
 outputs/
+output/
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/

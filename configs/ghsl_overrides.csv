@@ -1,0 +1,9 @@
+city_id,ghsl_urban_centre_id,evidence
+brooklyn__ny__united_states,8099,"Brooklyn is a borough of New York City; GHSL 8099 lists New York. Existing metro group joins Brooklyn and New York. Require geographic check against GHSL polygon; use entire urban centre only as context, not Brooklyn population."
+bangalore__india,9558,"Reviewed Bangalore/Bengaluru naming variant. worldcities 1356410365 in Karnataka falls inside GHSL Bengaluru 9558 and the road-map bounds."
+cebu__philippines,5065,"Reviewed Cebu/Cebu City naming variant. GHSL Cebu City 5065 contains the graph bounding-box centre; country is Philippines. No unique worldcities point used."
+davao__philippines,5872,"Reviewed Davao/Davao City naming variant. worldcities 1608906877 in Davao falls inside GHSL Davao City 5872 and the road-map bounds."
+delhi__india,7963,"Reviewed Delhi/New Delhi urban-centre context. worldcities 1356872604 in Delhi falls inside GHSL 7963 and map bounds. Centre context also includes Gurgaon; retain shared evaluation group."
+gurgaon__india,7963,"Reviewed Gurgaon as context within GHSL New Delhi 7963. worldcities 1356836043 in Haryana falls inside that polygon and map bounds. This is not Gurgaon administrative population; shared with Delhi."
+quebec_city__canada,4012,"Reviewed Quebec City/Quebec naming variant. worldcities 1124823933 in Quebec falls inside GHSL Quebec 4012 and map bounds."
+san_juan__puerto_rico,213,"Reviewed GHSL Bayamon [San Juan] urban-centre context. worldcities San Juan 1630035577 in Puerto Rico falls inside GHSL 213 and map bounds. This is a multi-city centre, not San Juan administrative population."
