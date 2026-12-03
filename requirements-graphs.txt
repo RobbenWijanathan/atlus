@@ -1,4 +1,4 @@
-# Graph data preparation; no torch/torchvision replacement.
+# Graph data preparation and local road viewer.
 numpy>=1.26,<3
 pandas>=2.1,<4
 networkx>=3.4,<4

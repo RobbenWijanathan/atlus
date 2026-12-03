@@ -1,3 +1,3 @@
-"""Atlus: experimental city-level traffic regression from road maps."""
+"""Atlus: city-level Traffic Index research with main-road graphs."""
 
 __version__ = "0.1.0"

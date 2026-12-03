@@ -110,6 +110,6 @@ python -m unittest discover -s tests -p test_graph_dataset.py -v
 
 The viewer opens Jakarta and has an **Open GraphML** button, pan/zoom controls and image export. Reusable road normalization/cropping stays in `src/atlus/graph_cleaning.py`; all current tabular preparation lives in `src/atlus/prepare_data.py`.
 
-The notebooks in `notebook/` and `notebooks/` are preserved. They document older experiments and may require the previous data layout. Their source/API support remains available, and the earlier guide is archived in [docs/previous_workflows.md](docs/previous_workflows.md). Historical local audit/split records live under `outputs/archive/`; temporary validation copies, preview logs and obsolete collection scripts have been removed.
+The `notebook/` folder is reserved for the new graph-only experiment. Earlier image and CNN notebooks, their supporting source, and the old guide have been removed. Data preparation and the local GraphML viewer work now; **there is no trained GNN or graph-only prediction notebook yet**. Historical local audit/split records remain in ignored `outputs/archive/` for reference. The archived splits come from an earlier experiment and are not a fresh test set.
 
 Source definitions: [GHSL UCDB R2024A](https://human-settlement.emergency.copernicus.eu/ghs_ucdb_2024.php), [Numbeo quality-of-life methodology](https://www.numbeo.com/quality-of-life/indices_explained.jsp), [Simplemaps worldcities fields](https://simplemaps.com/data/world-cities).

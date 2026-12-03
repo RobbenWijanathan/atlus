@@ -1,4 +1,0 @@
--r requirements-colab.txt
-# Geometry matching only; leave Colab's torch/torchvision/CUDA pair intact.
-shapely>=2,<3
-pyproj>=3.6,<4

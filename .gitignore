@@ -64,4 +64,4 @@ htmlcov/
 build/
 dist/
 
-# Keep notebook/ and notebooks/ tracked; only their generated checkpoints are ignored.
+# Keep graph research notes in notebook/ tracked; ignore generated checkpoints.
