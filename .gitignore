@@ -1,18 +1,67 @@
+# Local credentials; templates can be committed.
 .env
-.vscode/
-cache/
+.env.*
+!.env.example
+!.env.template
 
-# Datasets stay local/Drive. Existing tracked data is intentionally preserved.
+# Editor and operating-system files.
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Datasets, downloads, and temporary preparation folders stay local or on Drive.
 dataset/
+cache/
+.cache/
+atlus_dataset_*/
+atlus_old_dataset_*/
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# Generated experiment outputs, logs, and fitted model artifacts.
 outputs/
 output/
+artifacts/
+runs/
+checkpoints/
+logs/
+wandb/
+mlruns/
+lightning_logs/
+*.log
+*.joblib
+*.pkl
+*.pickle
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+*.npz
+
+# Python environments, caches, test reports, and build products.
+.venv/
+venv/
+env/
+.conda/
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 .pytest_cache/
-.venv/
-venv/
-*.joblib
-*.pt
-*.pth
-*.npz
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Keep notebook/ and notebooks/ tracked; only their generated checkpoints are ignored.
