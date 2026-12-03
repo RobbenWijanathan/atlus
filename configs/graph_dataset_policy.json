@@ -1,0 +1,29 @@
+{
+  "dataset_version": "city_graphs_v2",
+  "network_type": "drive",
+  "retain_all": true,
+  "simplify": false,
+  "truncate_by_edge": false,
+  "simplify_after_download": true,
+  "remove_rings_during_simplification": false,
+  "intersection_consolidation": false,
+  "boundary_policy": "GHSL 2025 urban-centre polygons, qualified name/country/location checks; proxy for traffic-label geography, not exact equivalence",
+  "legacy_policy": "Preserve all raw graphs; clean legacy major-road graphs in a separate tier, never mix with full-drive downloads silently",
+  "target_policy": "Preserve original City/Traffic Index labels; source provider/edition remains unverified unless supported by a source record",
+  "overpass_timeout_seconds": 120,
+  "overpass_memory_bytes": 536870912,
+  "max_query_area_km2": 1000,
+  "osm_attribution": "© OpenStreetMap contributors, ODbL",
+  "pilot_city_ids": [
+    "aachen__germany",
+    "cluj_napoca__romania",
+    "vancouver__canada",
+    "adelaide__australia",
+    "prague__czech_republic",
+    "singapore__singapore",
+    "cape_town__south_africa",
+    "london__united_kingdom",
+    "jakarta__indonesia",
+    "tokyo__japan"
+  ]
+}

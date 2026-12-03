@@ -1,4 +1,35 @@
-# Atlus traffic prediction
+# Atlus: Traffic Index from city road graphs
+
+The current project uses one main-road network graph per city to predict that city's numeric Traffic Index.
+
+## Simple graph dataset
+
+The prepared dataset contains only:
+
+- `dataset/roads/<qualified_city>.graphml`: directed road graphs, retaining parallel roads and their original attributes.
+- `dataset/traffic_index.csv`: `City`, the original `Traffic Index`, and the matching relative `graph_file` path. Full city names retain country and state where supplied.
+
+Roads are limited to motorway, trunk, primary, secondary, and their link roads. Graphs are cropped by retaining nodes inside an approximately 20 km by 20 km city-centre box. This is a consistent centre sample, not an official urban-area polygon. Existing source coverage may be smaller, and cropping cannot add roads absent from the original graph. Each graph records its centre, centre source, and crop policy. Anchorage has an explicit reviewed urban-centre point because the coordinate table's municipal point misses the built-up road network. Where a unique country-qualified city point is unavailable, the original graph's bounding-box midpoint is recorded as a fallback.
+
+On the original dataset, prepare and verify all graphs with:
+
+```powershell
+conda activate atlus-graphs
+python prepare_dataset.py --check
+python prepare_dataset.py
+```
+
+For a first installation, create the environment before activating it:
+
+```powershell
+conda create -n atlus-graphs --strict-channel-priority -c conda-forge python=3.12 "osmnx>=2,<3" pandas pyproj -y
+```
+
+`--check` prepares and reloads graphs in temporary storage without replacing the original dataset. The command without `--check` replaces `dataset/` after every graph and label passes validation, then **deletes the other dataset contents**, including images and demographic tables. Failed preparation preserves the original dataset and lists cities needing review. The script stops if the simplified dataset already exists. Source code and saved results outside `dataset/` are preserved. No training or new road downloads occur during preparation.
+
+The image experiments below document earlier work and require the previous dataset layout. They are not graph-model training notebooks.
+
+## Earlier image experiments
 
 **New: [Experiment 02 — road images + city context in Colab](https://colab.research.google.com/github/RobbenWijanathan/atlus/blob/main/notebooks/02_traffic_with_city_context.ipynb).** It compares image-only, numeric-only and combined models on the same cities. The combined model requires an image **and supplied urban-centre statistics**. See the experiment 02 guide below; no performance improvement has been established yet.
 
