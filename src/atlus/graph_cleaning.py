@@ -21,6 +21,34 @@ MAJOR_ROADS = {"motorway", "motorway_link", "trunk", "trunk_link", "primary", "p
 MISSING = {"", "none", "null", "nan", "n/a", "unknown", "signals", "variable"}
 
 
+def crop_main_roads(graph, lon, lat, half_width_km=10):
+    """Reusable centre crop formerly in the one-off root preparation script.
+
+    Retain motorway/trunk/primary/secondary and links, with both nodes inside
+    the box. The result is a centre sample, not an official urban boundary.
+    Coordinates are longitude/latitude in EPSG:4326; source graph is unchanged.
+    """
+    import osmnx as ox
+    if CRS.from_user_input(graph.graph["crs"]) != CRS.from_epsg(4326):
+        raise ValueError("Centre cropping requires EPSG:4326")
+    if not all(math.isfinite(v) for v in [lon, lat, half_width_km]) or half_width_km <= 0:
+        raise ValueError("Supply finite centre coordinates and a positive half-width in km")
+    distance = half_width_km * 1000
+    west = GEOD.fwd(lon, lat, 270, distance)[0]
+    east = GEOD.fwd(lon, lat, 90, distance)[0]
+    south = GEOD.fwd(lon, lat, 180, distance)[1]
+    north = GEOD.fwd(lon, lat, 0, distance)[1]
+    if not west < east:
+        raise ValueError("Crop crosses the date line; review its geometry explicitly")
+    keep = [(u, v, key) for u, v, key, data in graph.edges(keys=True, data=True)
+            if MAJOR_ROADS.intersection(tag_values(data.get("highway")))]
+    cropped = ox.truncate.truncate_graph_bbox(graph.edge_subgraph(keep).copy(),
+                                             (west, south, east, north), truncate_by_edge=False)
+    if not cropped.number_of_edges():
+        raise ValueError("Empty main-road centre crop; review the point and source coverage")
+    return cropped
+
+
 def tag_values(value):
     """OSMnx string lists, JSON lists and scalar tags; no executable parsing."""
     if value is None:

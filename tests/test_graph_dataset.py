@@ -10,7 +10,7 @@ import networkx as nx
 from shapely.geometry import LineString
 
 from atlus.data import file_hash
-from atlus.graph_cleaning import clean_graph, numeric_tag, parse_boolean, prepare_graph_file, tag_values
+from atlus.graph_cleaning import clean_graph, crop_main_roads, numeric_tag, parse_boolean, prepare_graph_file, tag_values
 
 
 def tiny_graph():
@@ -30,6 +30,16 @@ def tiny_graph():
 
 
 class DatasetChecks(unittest.TestCase):
+    def test_reusable_crop_retains_main_roads_parallel_edges_and_source(self):
+        graph = tiny_graph()
+        # OSMnx expects numeric coordinates when operating on a loaded graph.
+        for _, attrs in graph.nodes(data=True):
+            attrs["x"], attrs["y"] = float(attrs["x"]), float(attrs["y"])
+        cropped = crop_main_roads(graph, 106, -6)
+        self.assertEqual(cropped.number_of_edges(), 3)
+        self.assertEqual(cropped.number_of_edges("a", "b"), 2)
+        self.assertEqual(graph.number_of_edges(), 4)
+
     def test_reciprocal_pairs_parallel_roads_components_and_missing_tags(self):
         graph = tiny_graph()
         cleaned, physical, audit, _, _ = clean_graph(graph)

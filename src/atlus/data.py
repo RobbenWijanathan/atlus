@@ -10,9 +10,6 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from PIL import Image
-
-from .preprocessing import prepare_image
 
 
 def write_json(path, value):
@@ -86,6 +83,9 @@ def graph_bounds(path):
 
 def build_manifest(dataset_root, config_dir, output_dir):
     """Audit every CSV row and map file; write all exclusions and overlap checks."""
+    from PIL import Image
+    from .preprocessing import prepare_image
+
     root, config_dir, out = map(Path, (dataset_root, config_dir, output_dir))
     out.mkdir(parents=True, exist_ok=True)
     csv_path = root / "city_quality/city_traffic.csv"
