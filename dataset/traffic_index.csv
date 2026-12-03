@@ -1,0 +1,204 @@
+City,Traffic Index,graph_file
+"Aachen, Germany",74.1,roads/aachen__germany.graphml
+"Abu Dhabi, United Arab Emirates",134.9,roads/abu_dhabi__united_arab_emirates.graphml
+"Adelaide, Australia",169.8,roads/adelaide__australia.graphml
+"Ahmedabad, India",155.3,roads/ahmedabad__india.graphml
+"Albuquerque, NM, United States",120.0,roads/albuquerque__nm__united_states.graphml
+"Alexandria, Egypt",209.1,roads/alexandria__egypt.graphml
+"Almaty, Kazakhstan",147.3,roads/almaty__kazakhstan.graphml
+"Amman, Jordan",188.8,roads/amman__jordan.graphml
+"Amsterdam, Netherlands",77.2,roads/amsterdam__netherlands.graphml
+"Anchorage, AK, United States",125.1,roads/anchorage__ak__united_states.graphml
+"Antwerp, Belgium",164.3,roads/antwerp__belgium.graphml
+"Asheville, NC, United States",130.8,roads/asheville__nc__united_states.graphml
+"Atlanta, GA, United States",199.0,roads/atlanta__ga__united_states.graphml
+"Auckland, New Zealand",164.4,roads/auckland__new_zealand.graphml
+"Austin, TX, United States",198.8,roads/austin__tx__united_states.graphml
+"Baku, Azerbaijan",146.1,roads/baku__azerbaijan.graphml
+"Baltimore, MD, United States",126.9,roads/baltimore__md__united_states.graphml
+"Bandung, Indonesia",194.5,roads/bandung__indonesia.graphml
+"Bangalore, India",253.0,roads/bangalore__india.graphml
+"Bangkok, Thailand",204.2,roads/bangkok__thailand.graphml
+"Banja Luka, Bosnia And Herzegovina",69.6,roads/banja_luka__bosnia_and_herzegovina.graphml
+"Barcelona, Spain",98.0,roads/barcelona__spain.graphml
+"Beijing, China",178.9,roads/beijing__china.graphml
+"Beirut, Lebanon",188.6,roads/beirut__lebanon.graphml
+"Belfast, United Kingdom",149.6,roads/belfast__united_kingdom.graphml
+"Belgrade, Serbia",137.9,roads/belgrade__serbia.graphml
+"Berlin, Germany",98.9,roads/berlin__germany.graphml
+"Bern, Switzerland",161.6,roads/bern__switzerland.graphml
+"Birmingham, United Kingdom",131.1,roads/birmingham__united_kingdom.graphml
+"Bogota, Colombia",223.7,roads/bogota__colombia.graphml
+"Bologna, Italy",118.3,roads/bologna__italy.graphml
+"Boston, MA, United States",213.1,roads/boston__ma__united_states.graphml
+"Brasilia, Brazil",132.3,roads/brasilia__brazil.graphml
+"Bratislava, Slovakia",101.5,roads/bratislava__slovakia.graphml
+"Bremen, Germany",113.7,roads/bremen__germany.graphml
+"Brisbane, Australia",194.2,roads/brisbane__australia.graphml
+"Bristol, United Kingdom",121.7,roads/bristol__united_kingdom.graphml
+"Brno, Czech Republic",83.4,roads/brno__czech_republic.graphml
+"Brooklyn, NY, United States",188.5,roads/brooklyn__ny__united_states.graphml
+"Brussels, Belgium",145.3,roads/brussels__belgium.graphml
+"Bucharest, Romania",166.0,roads/bucharest__romania.graphml
+"Budapest, Hungary",140.0,roads/budapest__hungary.graphml
+"Buenos Aires, Argentina",210.8,roads/buenos_aires__argentina.graphml
+"Cairo, Egypt",240.9,roads/cairo__egypt.graphml
+"Calgary, Canada",125.4,roads/calgary__canada.graphml
+"Cambridge, United Kingdom",166.4,roads/cambridge__united_kingdom.graphml
+"Cape Town, South Africa",207.9,roads/cape_town__south_africa.graphml
+"Caracas, Venezuela",146.9,roads/caracas__venezuela.graphml
+"Casablanca, Morocco",181.0,roads/casablanca__morocco.graphml
+"Cebu, Philippines",161.7,roads/cebu__philippines.graphml
+"Chennai, India",196.8,roads/chennai__india.graphml
+"Chiang Mai, Thailand",115.9,roads/chiang_mai__thailand.graphml
+"Chicago, IL, United States",188.8,roads/chicago__il__united_states.graphml
+"Christchurch, New Zealand",98.9,roads/christchurch__new_zealand.graphml
+"Cincinnati, OH, United States",146.1,roads/cincinnati__oh__united_states.graphml
+"Cluj-Napoca, Romania",105.0,roads/cluj_napoca__romania.graphml
+"Cologne, Germany",135.0,roads/cologne__germany.graphml
+"Colombo, Sri Lanka",290.3,roads/colombo__sri_lanka.graphml
+"Columbus, OH, United States",140.1,roads/columbus__oh__united_states.graphml
+"Cork, Ireland",133.4,roads/cork__ireland.graphml
+"Cuenca, Ecuador",110.4,roads/cuenca__ecuador.graphml
+"Dallas, TX, United States",168.7,roads/dallas__tx__united_states.graphml
+"Davao, Philippines",105.7,roads/davao__philippines.graphml
+"Delhi, India",284.1,roads/delhi__india.graphml
+"Denver, CO, United States",167.4,roads/denver__co__united_states.graphml
+"Detroit, MI, United States",217.6,roads/detroit__mi__united_states.graphml
+"Dhaka, Bangladesh",278.3,roads/dhaka__bangladesh.graphml
+"Dnipro, Ukraine",125.1,roads/dnipro__ukraine.graphml
+"Doha, Qatar",134.2,roads/doha__qatar.graphml
+"Dubai, United Arab Emirates",169.4,roads/dubai__united_arab_emirates.graphml
+"Dublin, Ireland",159.5,roads/dublin__ireland.graphml
+"Edinburgh, United Kingdom",97.4,roads/edinburgh__united_kingdom.graphml
+"Edmonton, Canada",117.5,roads/edmonton__canada.graphml
+"Frankfurt, Germany",79.9,roads/frankfurt__germany.graphml
+"Geneva, Switzerland",128.4,roads/geneva__switzerland.graphml
+"Gold Coast, Australia",131.8,roads/gold_coast__australia.graphml
+"Guadalajara, Mexico",189.4,roads/guadalajara__mexico.graphml
+"Guangzhou, China",137.9,roads/guangzhou__china.graphml
+"Guatemala City, Guatemala",255.1,roads/guatemala_city__guatemala.graphml
+"Gurgaon, India",167.0,roads/gurgaon__india.graphml
+"Haifa, Israel",108.7,roads/haifa__israel.graphml
+"Halifax, Canada",122.9,roads/halifax__canada.graphml
+"Hamburg, Germany",103.0,roads/hamburg__germany.graphml
+"Hanoi, Vietnam",102.1,roads/hanoi__vietnam.graphml
+"Helsinki, Finland",72.6,roads/helsinki__finland.graphml
+"Ho Chi Minh City, Vietnam",118.5,roads/ho_chi_minh_city__vietnam.graphml
+"Hobart, Australia",168.4,roads/hobart__australia.graphml
+"Hong Kong, Hong Kong (China)",142.4,roads/hong_kong__hong_kong_china.graphml
+"Honolulu, HI, United States",197.4,roads/honolulu__hi__united_states.graphml
+"Houston, TX, United States",206.3,roads/houston__tx__united_states.graphml
+"Hyderabad, India",178.1,roads/hyderabad__india.graphml
+"Indianapolis, IN, United States",136.0,roads/indianapolis__in__united_states.graphml
+"Islamabad, Pakistan",161.2,roads/islamabad__pakistan.graphml
+"Istanbul, Turkey",233.8,roads/istanbul__turkey.graphml
+"Izmir, Turkey",163.2,roads/izmir__turkey.graphml
+"Jacksonville, FL, United States",168.6,roads/jacksonville__fl__united_states.graphml
+"Jaipur, India",196.5,roads/jaipur__india.graphml
+"Jakarta, Indonesia",258.0,roads/jakarta__indonesia.graphml
+"Kansas City, MO, United States",150.0,roads/kansas_city__mo__united_states.graphml
+"Karachi, Pakistan",187.8,roads/karachi__pakistan.graphml
+"Kathmandu, Nepal",105.2,roads/kathmandu__nepal.graphml
+"Kolkata, India",269.3,roads/kolkata__india.graphml
+"Kuala Lumpur, Malaysia",193.4,roads/kuala_lumpur__malaysia.graphml
+"Lagos, Nigeria",348.5,roads/lagos__nigeria.graphml
+"Lahore, Pakistan",146.8,roads/lahore__pakistan.graphml
+"Las Vegas, NV, United States",126.4,roads/las_vegas__nv__united_states.graphml
+"Leeds, United Kingdom",123.2,roads/leeds__united_kingdom.graphml
+"Leipzig, Germany",86.8,roads/leipzig__germany.graphml
+"Lima, Peru",234.8,roads/lima__peru.graphml
+"Lisbon, Portugal",132.6,roads/lisbon__portugal.graphml
+"Liverpool, United Kingdom",118.9,roads/liverpool__united_kingdom.graphml
+"Ljubljana, Slovenia",99.1,roads/ljubljana__slovenia.graphml
+"London, United Kingdom",158.9,roads/london__united_kingdom.graphml
+"Los Angeles, CA, United States",314.1,roads/los_angeles__ca__united_states.graphml
+"Luxembourg, Luxembourg",112.1,roads/luxembourg__luxembourg.graphml
+"Lyon, France",141.6,roads/lyon__france.graphml
+"Madrid, Spain",104.9,roads/madrid__spain.graphml
+"Malaga, Spain",91.7,roads/malaga__spain.graphml
+"Manchester, United Kingdom",157.9,roads/manchester__united_kingdom.graphml
+"Manila, Philippines",233.6,roads/manila__philippines.graphml
+"Medellin, Colombia",152.6,roads/medellin__colombia.graphml
+"Melbourne, Australia",187.3,roads/melbourne__australia.graphml
+"Memphis, TN, United States",130.2,roads/memphis__tn__united_states.graphml
+"Mexico City, Mexico",259.4,roads/mexico_city__mexico.graphml
+"Miami, FL, United States",212.0,roads/miami__fl__united_states.graphml
+"Milan, Italy",130.2,roads/milan__italy.graphml
+"Minneapolis, MN, United States",168.0,roads/minneapolis__mn__united_states.graphml
+"Minsk, Belarus",114.0,roads/minsk__belarus.graphml
+"Monterrey, Mexico",137.2,roads/monterrey__mexico.graphml
+"Montevideo, Uruguay",159.7,roads/montevideo__uruguay.graphml
+"Montreal, Canada",168.3,roads/montreal__canada.graphml
+"Moscow, Russia",214.3,roads/moscow__russia.graphml
+"Mumbai, India",259.1,roads/mumbai__india.graphml
+"Munich, Germany",93.7,roads/munich__germany.graphml
+"Muscat, Oman",118.6,roads/muscat__oman.graphml
+"Nairobi, Kenya",250.9,roads/nairobi__kenya.graphml
+"Naples, Italy",195.6,roads/naples__italy.graphml
+"Nashville, TN, United States",183.2,roads/nashville__tn__united_states.graphml
+"New Orleans, LA, United States",124.3,roads/new_orleans__la__united_states.graphml
+"New York, NY, United States",166.5,roads/new_york__ny__united_states.graphml
+"Nicosia, Cyprus",113.3,roads/nicosia__cyprus.graphml
+"Oakland, CA, United States",159.5,roads/oakland__ca__united_states.graphml
+"Oklahoma City, OK, United States",151.5,roads/oklahoma_city__ok__united_states.graphml
+"Orlando, FL, United States",186.0,roads/orlando__fl__united_states.graphml
+"Oslo, Norway",95.4,roads/oslo__norway.graphml
+"Ottawa, Canada",127.5,roads/ottawa__canada.graphml
+"Oxford, United Kingdom",135.0,roads/oxford__united_kingdom.graphml
+"Paris, France",149.5,roads/paris__france.graphml
+"Perth, Australia",200.7,roads/perth__australia.graphml
+"Philadelphia, PA, United States",179.8,roads/philadelphia__pa__united_states.graphml
+"Phoenix, AZ, United States",152.7,roads/phoenix__az__united_states.graphml
+"Pittsburgh, PA, United States",174.6,roads/pittsburgh__pa__united_states.graphml
+"Portland, OR, United States",172.9,roads/portland__or__united_states.graphml
+"Porto, Portugal",100.1,roads/porto__portugal.graphml
+"Prague, Czech Republic",99.3,roads/prague__czech_republic.graphml
+"Pune, India",192.4,roads/pune__india.graphml
+"Qingdao, Shandong, China",79.6,roads/qingdao__shandong__china.graphml
+"Quebec City, Canada",139.5,roads/quebec_city__canada.graphml
+"Quito, Ecuador",184.1,roads/quito__ecuador.graphml
+"Raleigh, NC, United States",190.3,roads/raleigh__nc__united_states.graphml
+"Reykjavik, Iceland",92.0,roads/reykjavik__iceland.graphml
+"Riga, Latvia",111.2,roads/riga__latvia.graphml
+"Rio de Janeiro, Brazil",230.0,roads/rio_de_janeiro__brazil.graphml
+"Riyadh, Saudi Arabia",160.6,roads/riyadh__saudi_arabia.graphml
+"Rome, Italy",136.2,roads/rome__italy.graphml
+"Rotterdam, Netherlands",91.9,roads/rotterdam__netherlands.graphml
+"Sacramento, CA, United States",124.5,roads/sacramento__ca__united_states.graphml
+"Saint Petersburg, Russia",208.7,roads/saint_petersburg__russia.graphml
+"San Antonio, TX, United States",173.0,roads/san_antonio__tx__united_states.graphml
+"San Diego, CA, United States",162.1,roads/san_diego__ca__united_states.graphml
+"San Francisco, CA, United States",242.0,roads/san_francisco__ca__united_states.graphml
+"San Jose, CA, United States",183.3,roads/san_jose__ca__united_states.graphml
+"San Juan, Puerto Rico",156.8,roads/san_juan__puerto_rico.graphml
+"Santiago, Chile",136.1,roads/santiago__chile.graphml
+"Sao Paulo, Brazil",238.9,roads/sao_paulo__brazil.graphml
+"Seattle, WA, United States",199.3,roads/seattle__wa__united_states.graphml
+"Seoul, South Korea",143.0,roads/seoul__south_korea.graphml
+"Shanghai, China",176.0,roads/shanghai__china.graphml
+"Sharjah, United Arab Emirates",302.8,roads/sharjah__united_arab_emirates.graphml
+"Shenzhen, China",110.5,roads/shenzhen__china.graphml
+"Singapore, Singapore",145.6,roads/singapore__singapore.graphml
+"Sofia, Bulgaria",109.3,roads/sofia__bulgaria.graphml
+"Stockholm, Sweden",109.6,roads/stockholm__sweden.graphml
+"Stuttgart, Germany",88.4,roads/stuttgart__germany.graphml
+"Sydney, Australia",191.8,roads/sydney__australia.graphml
+"Taipei, Taiwan",123.5,roads/taipei__taiwan.graphml
+"Tallinn, Estonia",84.3,roads/tallinn__estonia.graphml
+"Tampa, FL, United States",184.3,roads/tampa__fl__united_states.graphml
+"Tashkent, Uzbekistan",130.0,roads/tashkent__uzbekistan.graphml
+"Tbilisi, Georgia",135.6,roads/tbilisi__georgia.graphml
+"Tehran, Iran",251.7,roads/tehran__iran.graphml
+"Tokyo, Japan",147.1,roads/tokyo__japan.graphml
+"Toronto, Canada",195.3,roads/toronto__canada.graphml
+"Tunis, Tunisia",153.8,roads/tunis__tunisia.graphml
+"Vancouver, Canada",147.0,roads/vancouver__canada.graphml
+"Vienna, Austria",73.2,roads/vienna__austria.graphml
+"Vilnius, Lithuania",85.9,roads/vilnius__lithuania.graphml
+"Warsaw, Poland",122.7,roads/warsaw__poland.graphml
+"Wellington, New Zealand",173.6,roads/wellington__new_zealand.graphml
+"Yekaterinburg, Russia",142.7,roads/yekaterinburg__russia.graphml
+"Yerevan, Armenia",104.4,roads/yerevan__armenia.graphml
+"Zagreb, Croatia",106.9,roads/zagreb__croatia.graphml
+"Zurich, Switzerland",132.8,roads/zurich__switzerland.graphml

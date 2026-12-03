@@ -16,7 +16,7 @@ The main research question is whether a city's **main-road network graph** can p
 | `dataset/processed/city_quality_of_life.csv` | Three economic covariates retained separately for possible later research |
 | `dataset/processed/reports/` | Audit, column decisions, candidates, review cases, shared centres and split conflicts |
 
-Datasets, model artifacts, caches and generated outputs are ignored by Git. Put the same dataset structure on Drive at `/content/drive/MyDrive/atlus/dataset` when using Colab. The source code stays in GitHub.
+Road GraphML files, original source CSVs, target labels and prepared tables are tracked in Git alongside the source code. Model artifacts, caches, generated outputs and temporary environments remain ignored, including everything in `dataset/outputs/`. Colab reads the same dataset structure from Drive at `/content/drive/MyDrive/atlus/dataset`.
 
 ## Prepare or refresh the tables
 
@@ -97,7 +97,7 @@ X_context = context_feature_matrix(cohort)  # indexed in the same city order
 y_context = cohort["traffic_index"].to_numpy()
 ```
 
-In Colab, set `root = Path("/content/drive/MyDrive/atlus/dataset")` after mounting Drive and importing the GitHub source. Prepared tables are data integration inputs; this update does not introduce a trained GNN.
+In Colab, set `root = Path("/content/drive/MyDrive/atlus/dataset")` after mounting Drive and importing the GitHub source. The prepared metadata supports alignment/grouping; the GNN experiment below uses graph features only.
 
 ## Local viewer and checks
 
@@ -110,6 +110,59 @@ python -m unittest discover -s tests -p test_graph_dataset.py -v
 
 The viewer opens Jakarta and has an **Open GraphML** button, pan/zoom controls and image export. Reusable road normalization/cropping stays in `src/atlus/graph_cleaning.py`; all current tabular preparation lives in `src/atlus/prepare_data.py`.
 
-The `notebook/` folder is reserved for the new graph-only experiment. Earlier image and CNN notebooks, their supporting source, and the old guide have been removed. Data preparation and the local GraphML viewer work now; **there is no trained GNN or graph-only prediction notebook yet**. Historical local audit/split records remain in ignored `outputs/archive/` for reference. The archived splits come from an earlier experiment and are not a fresh test set.
+Earlier image/CNN approaches have been removed. Historical local audit/split records remain in ignored `outputs/archive/` for reference. The archived splits come from an earlier experiment and are not a fresh test set.
+
+## Train the graph-only model in Colab
+
+[Open the graph notebook in Colab](https://colab.research.google.com/github/RobbenWijanathan/atlus/blob/main/notebook/01_graph_traffic_index.ipynb)
+
+Publish the new source files and dataset to your GitHub repository. Review `git diff` and `git status`, then commit and push to the branch configured by `REPO_REF`. The link works after those files exist on `main`. Copy `roads/`, `traffic_index.csv`, `raw/`, and `processed/` to `MyDrive/atlus/dataset` for Colab; skip generated `outputs/` and temporary environments.
+
+Open the notebook, select a GPU runtime if available, edit its settings cell, and run all cells in order. It verifies the GitHub checkout, preserves Colab's PyTorch installation, mounts Drive, checks a tiny synthetic GNN batch, validates/caches each city, and runs evaluation. CPU is supported. `RUN_FULL=False` prepares and inspects the cohort without training. No pretrained model is downloaded.
+
+All experiment outputs persist in **`MyDrive/atlus/dataset/outputs/graph_gnn/<run_id>/`**, including graph caches, input/source fingerprints, package versions, exclusion reports, common cohort/folds, inner stopping splits, fold checkpoints and histories, predictions, plots, metrics, baseline estimators, and final models. Source graphs and target values are read-only.
+
+The GNN has two GraphSAGE layers with 32 hidden units, mean/max graph pooling, graph-size features, dropout 0.2 and a small regression head. Inputs are in/out degrees, incoming/outgoing mean lengths (metres), no-edge flags and incoming road-class counts. Link classes merge with their parent; missing class is `unknown`. Invalid lengths cause reported exclusions. Directed edges, parallel roads and loops remain; messages travel along existing source-to-target edges. Lengths influence node summaries rather than a separate edge encoder. Coordinates validate the graph but never enter the model. No city/demographic/survey fields are inputs.
+
+Graph-statistics Ridge (fixed alpha 100) uses counts, directed length/degree summaries and road fractions; mean and median use training targets only. Every model uses the same eligible cities and outer geographic folds. Graph features receive `log1p`, then training-only scaling. Node normalization weights training nodes equally, while target/graph normalization and loss weight cities equally.
+
+Evaluation is **internal group CV**, generally five folds, including cities from the earlier inspected test set. Each outer training fold has a group-disjoint inner stopping split; only that inner split chooses the GNN's epoch count. The GNN is then refitted on the entire outer training fold for that count. Other settings are fixed, with no model/seed search. Historical assignments are audited when available; the current CV protocol is explicitly new and does not reuse those assignments as an untouched test. No improvement is assumed.
+
+Read `model_comparison.csv`, `fold_metrics.csv`, `paired_fold_mae.csv` and the OOF diagnostic plots. MAE/RMSE are in original Traffic Index units; R² may be negative. Residual is always actual minus predicted. Fold SD is descriptive, not a significance test on independent samples. If Ridge matches/beats the GNN, learned topology has not shown additional predictive value over these summaries. Crop/label boundary differences, collection dates, the small city sample, and reused cities limit conclusions; new cities are needed for stronger confirmation.
+
+The final model is fitted on all retained cities using the median inner-selected epoch count. Its training fit is not independent evaluation. With `src` on `PYTHONPATH`:
+
+```python
+from atlus.graph_model import predict_traffic_index_from_graph
+
+prediction = predict_traffic_index_from_graph(
+    "dataset/roads/jakarta__indonesia.graphml",
+    "dataset/outputs/graph_gnn/<run_id>/final/gnn",
+)
+print(prediction)  # Original Traffic Index units; existing-city demonstration.
+```
+
+For a new city, supply a comparable main-road EPSG:4326 directed GraphML with x/y node coordinates and finite positive edge lengths in metres. It needs no city identity, labels, GHSL, population or online lookup. Keep the matching Git source revision and load `final/gnn` to predict without retraining; the notebook checks this in a fresh Python process. A model cannot infer unobserved traffic conditions from road structure alone.
+
+Resume with unchanged settings/data/source and `RESUME_RUN=True`. The automatic run ID derives from the configuration; an explicit mismatched `RUN_ID` is rejected. A completed fold is checksum-verified and reused. An interrupted fold restarts; epochs inside that fold are not resumed. Use `RESUME_RUN=False` and `RUN_ID=None` for a fresh directory. Never edit fingerprints to bypass a stale-artifact error.
+
+Common fixes:
+
+- **Stale prepared data:** review changes, run `python -m atlus.prepare_data --dataset-root dataset --rebuild`, and copy refreshed data to Drive. The experiment does not silently rebuild matching metadata.
+- **GitHub notebook/source missing:** commit/push the source and choose the published `REPO_REF`.
+- **Existing clone has another ref/local changes:** save your work and explicitly choose the correct checkout; the notebook does not reset it.
+- **CUDA out of memory:** reduce `BATCH_SIZE` to 1 and start a new run; do not silently drop larger cities.
+- **Missing torch locally:** install a PyTorch build appropriate for your CPU/GPU first. Colab already supplies it. Then install `requirements-gnn.txt`.
+- **Invalid graph/lengths:** inspect `exclusions.csv`; resolve the underlying source issue explicitly. Missing is not zero.
+
+Local execution uses the same source:
+
+```powershell
+python -m pip install -r requirements-gnn.txt
+$env:PYTHONPATH = "src"
+python -m unittest discover -s tests -v
+```
+
+Then run the notebook locally from the repository root with `DATASET_ROOT="dataset"` and `OUTPUT_ROOT="dataset/outputs/graph_gnn"`, or call `start_experiment` and `run_experiment` from `atlus.graph_experiment`. The tests use tiny synthetic graphs; local checks do not establish city-level performance.
 
 Source definitions: [GHSL UCDB R2024A](https://human-settlement.emergency.copernicus.eu/ghs_ucdb_2024.php), [Numbeo quality-of-life methodology](https://www.numbeo.com/quality-of-life/indices_explained.jsp), [Simplemaps worldcities fields](https://simplemaps.com/data/world-cities).

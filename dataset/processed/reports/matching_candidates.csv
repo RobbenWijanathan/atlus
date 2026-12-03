@@ -1,0 +1,216 @@
+city_id,source,candidate_id,candidate_name,country,status,evidence
+aachen__germany,worldcities,1276805572,Aachen,Germany,matched,country + exact/reviewed name + supplied region; map bounds checked
+abu_dhabi__united_arab_emirates,worldcities,1784176710,Abu Dhabi,United Arab Emirates,matched,country + exact/reviewed name + supplied region; map bounds checked
+adelaide__australia,worldcities,1036538171,Adelaide,Australia,matched,country + exact/reviewed name + supplied region; map bounds checked
+ahmedabad__india,worldcities,1356304381,Ahmedabad,India,matched,country + exact/reviewed name + supplied region; map bounds checked
+albuquerque__nm__united_states,worldcities,1840019176,Albuquerque,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+alexandria__egypt,worldcities,1818695837,Alexandria,Egypt,matched,country + exact/reviewed name + supplied region; map bounds checked
+almaty__kazakhstan,worldcities,1398351701,Almaty,Kazakhstan,matched,country + exact/reviewed name + supplied region; map bounds checked
+amman__jordan,worldcities,1400522593,Amman,Jordan,matched,country + exact/reviewed name + supplied region; map bounds checked
+amsterdam__netherlands,worldcities,1528355309,Amsterdam,Netherlands,matched,country + exact/reviewed name + supplied region; map bounds checked
+anchorage__ak__united_states,worldcities,1840023385,Anchorage,United States,point_outside_crop,country + exact/reviewed name + supplied region; map bounds checked
+anchorage__ak__united_states,ghsl,5244,Anchorage,United States,unverified_name_candidate,Exact name + country only; no current polygon available; NOT accepted
+antwerp__belgium,worldcities,1056168623,Antwerp,Belgium,matched,country + exact/reviewed name + supplied region; map bounds checked
+asheville__nc__united_states,worldcities,1840013411,Asheville,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+atlanta__ga__united_states,worldcities,1840013660,Atlanta,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+auckland__new_zealand,worldcities,1554435911,Auckland,New Zealand,matched,country + exact/reviewed name + supplied region; map bounds checked
+auckland__new_zealand,ghsl,1147,Auckland,New Zealand,unverified_name_candidate,Exact name + country only; no current polygon available; NOT accepted
+austin__tx__united_states,worldcities,1840019590,Austin,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+baku__azerbaijan,worldcities,1031946365,Baku,Azerbaijan,matched,country + exact/reviewed name + supplied region; map bounds checked
+baltimore__md__united_states,worldcities,1840001592,Baltimore,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+bandung__indonesia,worldcities,1360313023,Bandung,Indonesia,matched,country + exact/reviewed name + supplied region; map bounds checked
+bangalore__india,worldcities,1356410365,Bangalore,India,matched,country + exact/reviewed name + supplied region; map bounds checked
+bangkok__thailand,worldcities,1764068610,Bangkok,Thailand,matched,country + exact/reviewed name + supplied region; map bounds checked
+banja_luka__bosnia_and_herzegovina,worldcities,1070859064,Banja Luka,Bosnia and Herzegovina,matched,country + exact/reviewed name + supplied region; map bounds checked
+barcelona__spain,worldcities,1724594040,Barcelona,Spain,matched,country + exact/reviewed name + supplied region; map bounds checked
+beijing__china,worldcities,1156228865,Beijing,China,matched,country + exact/reviewed name + supplied region; map bounds checked
+beirut__lebanon,worldcities,1422847713,Beirut,Lebanon,matched,country + exact/reviewed name + supplied region; map bounds checked
+belfast__united_kingdom,worldcities,1826325087,Belfast,United Kingdom,matched,country + exact/reviewed name + supplied region; map bounds checked
+belgrade__serbia,worldcities,1688374696,Belgrade,Serbia,matched,country + exact/reviewed name + supplied region; map bounds checked
+berlin__germany,worldcities,1276451290,Berlin,Germany,matched,country + exact/reviewed name + supplied region; map bounds checked
+bern__switzerland,worldcities,1756374318,Bern,Switzerland,matched,country + exact/reviewed name + supplied region; map bounds checked
+birmingham__united_kingdom,worldcities,1826423213,Birmingham,United Kingdom,matched,country + exact/reviewed name + supplied region; map bounds checked
+bogota__colombia,worldcities,1170483426,Bogotá,Colombia,matched,country + exact/reviewed name + supplied region; map bounds checked
+bologna__italy,worldcities,1380202039,Bologna,Italy,matched,country + exact/reviewed name + supplied region; map bounds checked
+boston__ma__united_states,worldcities,1840000455,Boston,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+brasilia__brazil,worldcities,1076144436,Brasília,Brazil,matched,country + exact/reviewed name + supplied region; map bounds checked
+bratislava__slovakia,worldcities,1703195001,Bratislava,Slovakia,matched,country + exact/reviewed name + supplied region; map bounds checked
+bremen__germany,worldcities,1276376509,Bremen,Germany,matched,country + exact/reviewed name + supplied region; map bounds checked
+brisbane__australia,worldcities,1036192929,Brisbane,Australia,matched,country + exact/reviewed name + supplied region; map bounds checked
+bristol__united_kingdom,worldcities,1826921049,Bristol,United Kingdom,matched,country + exact/reviewed name + supplied region; map bounds checked
+brno__czech_republic,worldcities,1203676514,Brno,Czechia,matched,country + exact/reviewed name + supplied region; map bounds checked
+brooklyn__ny__united_states,worldcities,1840034030,Brooklyn,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+brussels__belgium,worldcities,1056469830,Brussels,Belgium,matched,country + exact/reviewed name + supplied region; map bounds checked
+bucharest__romania,worldcities,1642414442,Bucharest,Romania,matched,country + exact/reviewed name + supplied region; map bounds checked
+budapest__hungary,worldcities,1348611435,Budapest,Hungary,matched,country + exact/reviewed name + supplied region; map bounds checked
+buenos_aires__argentina,worldcities,1032717330,Buenos Aires,Argentina,matched,country + exact/reviewed name + supplied region; map bounds checked
+cairo__egypt,worldcities,1818253931,Cairo,Egypt,matched,country + exact/reviewed name + supplied region; map bounds checked
+calgary__canada,worldcities,1124690423,Calgary,Canada,matched,country + exact/reviewed name + supplied region; map bounds checked
+cambridge__united_kingdom,worldcities,1826229713,Cambridge,United Kingdom,matched,country + exact/reviewed name + supplied region; map bounds checked
+cape_town__south_africa,worldcities,1710680650,Cape Town,South Africa,matched,country + exact/reviewed name + supplied region; map bounds checked
+caracas__venezuela,worldcities,1862748204,Caracas,Venezuela,matched,country + exact/reviewed name + supplied region; map bounds checked
+casablanca__morocco,worldcities,1504175315,Casablanca,Morocco,matched,country + exact/reviewed name + supplied region; map bounds checked
+cebu__philippines,worldcities,1608136151,Cebu City,Philippines,matched,country + exact/reviewed name + supplied region; map bounds checked
+chennai__india,worldcities,1356374944,Chennai,India,matched,country + exact/reviewed name + supplied region; map bounds checked
+chiang_mai__thailand,worldcities,1764662886,Chiang Mai,Thailand,matched,country + exact/reviewed name + supplied region; map bounds checked
+chicago__il__united_states,worldcities,1840000494,Chicago,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+christchurch__new_zealand,worldcities,1554377228,Christchurch,New Zealand,matched,country + exact/reviewed name + supplied region; map bounds checked
+cincinnati__oh__united_states,worldcities,1840003814,Cincinnati,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+cluj_napoca__romania,worldcities,1642503974,Cluj-Napoca,Romania,matched,country + exact/reviewed name + supplied region; map bounds checked
+cologne__germany,worldcities,1276015998,Cologne,Germany,matched,country + exact/reviewed name + supplied region; map bounds checked
+colombo__sri_lanka,worldcities,1144251314,Colombo,Sri Lanka,matched,country + exact/reviewed name + supplied region; map bounds checked
+columbus__oh__united_states,worldcities,1840003760,Columbus,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+cork__ireland,worldcities,1372221853,Cork,Ireland,matched,country + exact/reviewed name + supplied region; map bounds checked
+cuenca__ecuador,worldcities,1218041020,Cuenca,Ecuador,matched,country + exact/reviewed name + supplied region; map bounds checked
+dallas__tx__united_states,worldcities,1840019440,Dallas,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+davao__philippines,worldcities,1608906877,Davao,Philippines,matched,country + exact/reviewed name + supplied region; map bounds checked
+delhi__india,worldcities,1356872604,Delhi,India,matched,country + exact/reviewed name + supplied region; map bounds checked
+denver__co__united_states,worldcities,1840018789,Denver,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+detroit__mi__united_states,worldcities,1840003971,Detroit,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+dhaka__bangladesh,worldcities,1050529279,Dhaka,Bangladesh,matched,country + exact/reviewed name + supplied region; map bounds checked
+dnipro__ukraine,worldcities,1804152933,Dnipro,Ukraine,matched,country + exact/reviewed name + supplied region; map bounds checked
+doha__qatar,worldcities,1634459660,Doha,Qatar,matched,country + exact/reviewed name + supplied region; map bounds checked
+dubai__united_arab_emirates,worldcities,1784736618,Dubai,United Arab Emirates,matched,country + exact/reviewed name + supplied region; map bounds checked
+dublin__ireland,worldcities,1372595407,Dublin,Ireland,matched,country + exact/reviewed name + supplied region; map bounds checked
+edinburgh__united_kingdom,worldcities,1826492520,Edinburgh,United Kingdom,matched,country + exact/reviewed name + supplied region; map bounds checked
+edmonton__canada,worldcities,1124290735,Edmonton,Canada,matched,country + exact/reviewed name + supplied region; map bounds checked
+frankfurt__germany,worldcities,1276054552,Frankfurt,Germany,matched,country + exact/reviewed name + supplied region; map bounds checked
+geneva__switzerland,worldcities,1756810813,Geneva,Switzerland,matched,country + exact/reviewed name + supplied region; map bounds checked
+gold_coast__australia,worldcities,1036153217,Gold Coast,Australia,matched,country + exact/reviewed name + supplied region; map bounds checked
+guadalajara__mexico,worldcities,1484950208,Guadalajara,Mexico,matched,country + exact/reviewed name + supplied region; map bounds checked
+guangzhou__china,worldcities,1156237133,Guangzhou,China,matched,country + exact/reviewed name + supplied region; map bounds checked
+guatemala_city__guatemala,worldcities,1320197916,Guatemala City,Guatemala,matched,country + exact/reviewed name + supplied region; map bounds checked
+gurgaon__india,worldcities,1356836043,Gurgaon,India,matched,country + exact/reviewed name + supplied region; map bounds checked
+haifa__israel,worldcities,1376133727,Haifa,Israel,matched,country + exact/reviewed name + supplied region; map bounds checked
+halifax__canada,worldcities,1124130981,Halifax,Canada,matched,country + exact/reviewed name + supplied region; map bounds checked
+hamburg__germany,worldcities,1276041799,Hamburg,Germany,matched,country + exact/reviewed name + supplied region; map bounds checked
+hanoi__vietnam,worldcities,1704413791,Hanoi,Vietnam,matched,country + exact/reviewed name + supplied region; map bounds checked
+helsinki__finland,worldcities,1246177997,Helsinki,Finland,matched,country + exact/reviewed name + supplied region; map bounds checked
+ho_chi_minh_city__vietnam,worldcities,1704774326,Ho Chi Minh City,Vietnam,matched,country + exact/reviewed name + supplied region; map bounds checked
+hobart__australia,worldcities,1036679838,Hobart,Australia,matched,country + exact/reviewed name + supplied region; map bounds checked
+hong_kong__hong_kong_china,worldcities,1344982653,Hong Kong,Hong Kong,matched,country + exact/reviewed name + supplied region; map bounds checked
+hong_kong__hong_kong_china,ghsl,11185,Hong Kong,China,unverified_name_candidate,Exact name + country only; no current polygon available; NOT accepted
+honolulu__hi__united_states,worldcities,1840013305,Honolulu,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+houston__tx__united_states,worldcities,1840020925,Houston,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+hyderabad__india,worldcities,1356871768,Hyderābād,India,matched,country + exact/reviewed name + supplied region; map bounds checked
+indianapolis__in__united_states,worldcities,1840030084,Indianapolis,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+islamabad__pakistan,worldcities,1586306717,Islamabad,Pakistan,matched,country + exact/reviewed name + supplied region; map bounds checked
+istanbul__turkey,worldcities,1792756324,Istanbul,Turkey,matched,country + exact/reviewed name + supplied region; map bounds checked
+istanbul__turkey,ghsl,2637,Istanbul,Turkey,unverified_name_candidate,Exact name + country only; no current polygon available; NOT accepted
+izmir__turkey,worldcities,1792725579,İzmir,Turkey,matched,country + exact/reviewed name + supplied region; map bounds checked
+jacksonville__fl__united_states,worldcities,1840015031,Jacksonville,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+jaipur__india,worldcities,1356293537,Jaipur,India,matched,country + exact/reviewed name + supplied region; map bounds checked
+jaipur__india,worldcities,1356450301,Jaipur,India,matched,country + exact/reviewed name + supplied region; map bounds checked
+jakarta__indonesia,worldcities,1360771077,Jakarta,Indonesia,matched,country + exact/reviewed name + supplied region; map bounds checked
+kansas_city__mo__united_states,worldcities,1840008535,Kansas City,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+karachi__pakistan,worldcities,1586129469,Karachi,Pakistan,matched,country + exact/reviewed name + supplied region; map bounds checked
+kathmandu__nepal,worldcities,1524589448,Kathmandu,Nepal,matched,country + exact/reviewed name + supplied region; map bounds checked
+kolkata__india,worldcities,1356060520,Kolkāta,India,matched,country + exact/reviewed name + supplied region; map bounds checked
+kuala_lumpur__malaysia,worldcities,1458988644,Kuala Lumpur,Malaysia,matched,country + exact/reviewed name + supplied region; map bounds checked
+lagos__nigeria,worldcities,1566593751,Lagos,Nigeria,matched,country + exact/reviewed name + supplied region; map bounds checked
+lahore__pakistan,worldcities,1586801463,Lahore,Pakistan,matched,country + exact/reviewed name + supplied region; map bounds checked
+las_vegas__nv__united_states,worldcities,1840020364,Las Vegas,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+leeds__united_kingdom,worldcities,1826343963,Leeds,United Kingdom,matched,country + exact/reviewed name + supplied region; map bounds checked
+leipzig__germany,worldcities,1276563678,Leipzig,Germany,matched,country + exact/reviewed name + supplied region; map bounds checked
+lima__peru,worldcities,1604728603,Lima,Peru,matched,country + exact/reviewed name + supplied region; map bounds checked
+lisbon__portugal,worldcities,1620619017,Lisbon,Portugal,matched,country + exact/reviewed name + supplied region; map bounds checked
+lisbon__portugal,ghsl,231,Lisbon,Portugal,unverified_name_candidate,Exact name + country only; no current polygon available; NOT accepted
+liverpool__united_kingdom,worldcities,1826558678,Liverpool,United Kingdom,matched,country + exact/reviewed name + supplied region; map bounds checked
+liverpool__united_kingdom,ghsl,2264,Liverpool,United Kingdom,unverified_name_candidate,Exact name + country only; no current polygon available; NOT accepted
+ljubljana__slovenia,worldcities,1705917455,Ljubljana,Slovenia,matched,country + exact/reviewed name + supplied region; map bounds checked
+london__united_kingdom,worldcities,1826645935,London,United Kingdom,matched,country + exact/reviewed name + supplied region; map bounds checked
+los_angeles__ca__united_states,worldcities,1840020491,Los Angeles,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+luxembourg__luxembourg,worldcities,1442262731,Luxembourg,Luxembourg,matched,country + exact/reviewed name + supplied region; map bounds checked
+lyon__france,worldcities,1250196189,Lyon,France,matched,country + exact/reviewed name + supplied region; map bounds checked
+madrid__spain,worldcities,1724616994,Madrid,Spain,matched,country + exact/reviewed name + supplied region; map bounds checked
+malaga__spain,worldcities,1724397372,Málaga,Spain,matched,country + exact/reviewed name + supplied region; map bounds checked
+manchester__united_kingdom,worldcities,1826246335,Manchester,United Kingdom,matched,country + exact/reviewed name + supplied region; map bounds checked
+manila__philippines,worldcities,1608618140,Manila,Philippines,matched,country + exact/reviewed name + supplied region; map bounds checked
+medellin__colombia,worldcities,1170680389,Medellín,Colombia,matched,country + exact/reviewed name + supplied region; map bounds checked
+melbourne__australia,worldcities,1036533631,Melbourne,Australia,matched,country + exact/reviewed name + supplied region; map bounds checked
+memphis__tn__united_states,worldcities,1840015457,Memphis,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+mexico_city__mexico,worldcities,1484247881,Mexico City,Mexico,matched,country + exact/reviewed name + supplied region; map bounds checked
+miami__fl__united_states,worldcities,1840015149,Miami,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+milan__italy,worldcities,1380724377,Milan,Italy,matched,country + exact/reviewed name + supplied region; map bounds checked
+minneapolis__mn__united_states,worldcities,1840007830,Minneapolis,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+minsk__belarus,worldcities,1112348503,Minsk,Belarus,matched,country + exact/reviewed name + supplied region; map bounds checked
+monterrey__mexico,worldcities,1484559591,Monterrey,Mexico,matched,country + exact/reviewed name + supplied region; map bounds checked
+montevideo__uruguay,worldcities,1858107000,Montevideo,Uruguay,matched,country + exact/reviewed name + supplied region; map bounds checked
+montreal__canada,worldcities,1124586170,Montréal,Canada,matched,country + exact/reviewed name + supplied region; map bounds checked
+moscow__russia,worldcities,1643318494,Moscow,Russia,matched,country + exact/reviewed name + supplied region; map bounds checked
+mumbai__india,worldcities,1356226629,Mumbai,India,matched,country + exact/reviewed name + supplied region; map bounds checked
+munich__germany,worldcities,1276692352,Munich,Germany,matched,country + exact/reviewed name + supplied region; map bounds checked
+muscat__oman,worldcities,1512035506,Muscat,Oman,matched,country + exact/reviewed name + supplied region; map bounds checked
+muscat__oman,ghsl,1124,Muscat,Oman,unverified_name_candidate,Exact name + country only; no current polygon available; NOT accepted
+nairobi__kenya,worldcities,1404000661,Nairobi,Kenya,matched,country + exact/reviewed name + supplied region; map bounds checked
+naples__italy,worldcities,1380646673,Naples,Italy,matched,country + exact/reviewed name + supplied region; map bounds checked
+nashville__tn__united_states,worldcities,1840036155,Nashville,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+new_orleans__la__united_states,worldcities,1840001839,New Orleans,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+new_york__ny__united_states,worldcities,1840034016,New York,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+new_york__ny__united_states,ghsl,8099,New York City,United States,unverified_name_candidate,Exact name + country only; no current polygon available; NOT accepted
+nicosia__cyprus,worldcities,1196944155,Nicosia,Cyprus,matched,country + exact/reviewed name + supplied region; map bounds checked
+oakland__ca__united_states,worldcities,1840020296,Oakland,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+oklahoma_city__ok__united_states,worldcities,1840020428,Oklahoma City,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+orlando__fl__united_states,worldcities,1840015099,Orlando,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+oslo__norway,worldcities,1578324706,Oslo,Norway,matched,country + exact/reviewed name + supplied region; map bounds checked
+ottawa__canada,worldcities,1124399363,Ottawa,Canada,matched,country + exact/reviewed name + supplied region; map bounds checked
+oxford__united_kingdom,worldcities,1826689568,Oxford,United Kingdom,matched,country + exact/reviewed name + supplied region; map bounds checked
+paris__france,worldcities,1250015082,Paris,France,matched,country + exact/reviewed name + supplied region; map bounds checked
+perth__australia,worldcities,1036178956,Perth,Australia,matched,country + exact/reviewed name + supplied region; map bounds checked
+philadelphia__pa__united_states,worldcities,1840000673,Philadelphia,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+phoenix__az__united_states,worldcities,1840020568,Phoenix,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+pittsburgh__pa__united_states,worldcities,1840001254,Pittsburgh,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+portland__or__united_states,worldcities,1840019941,Portland,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+porto__portugal,worldcities,1620356810,Porto,Portugal,matched,country + exact/reviewed name + supplied region; map bounds checked
+prague__czech_republic,worldcities,1203744823,Prague,Czechia,matched,country + exact/reviewed name + supplied region; map bounds checked
+pune__india,worldcities,1356081074,Pune,India,matched,country + exact/reviewed name + supplied region; map bounds checked
+qingdao__shandong__china,worldcities,1156112588,Qingdao,China,matched,country + exact/reviewed name + supplied region; map bounds checked
+quebec_city__canada,worldcities,1124823933,Quebec City,Canada,matched,country + exact/reviewed name + supplied region; map bounds checked
+quito__ecuador,worldcities,1218441993,Quito,Ecuador,matched,country + exact/reviewed name + supplied region; map bounds checked
+raleigh__nc__united_states,worldcities,1840014497,Raleigh,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+reykjavik__iceland,worldcities,1352327190,Reykjavík,Iceland,matched,country + exact/reviewed name + supplied region; map bounds checked
+riga__latvia,worldcities,1428586192,Riga,Latvia,matched,country + exact/reviewed name + supplied region; map bounds checked
+rio_de_janeiro__brazil,worldcities,1076887657,Rio de Janeiro,Brazil,matched,country + exact/reviewed name + supplied region; map bounds checked
+riyadh__saudi_arabia,worldcities,1682999334,Riyadh,Saudi Arabia,matched,country + exact/reviewed name + supplied region; map bounds checked
+rome__italy,worldcities,1380382862,Rome,Italy,matched,country + exact/reviewed name + supplied region; map bounds checked
+rotterdam__netherlands,worldcities,1528892850,Rotterdam,Netherlands,matched,country + exact/reviewed name + supplied region; map bounds checked
+sacramento__ca__united_states,worldcities,1840021491,Sacramento,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+saint_petersburg__russia,worldcities,1643616350,Saint Petersburg,Russia,matched,country + exact/reviewed name + supplied region; map bounds checked
+san_antonio__tx__united_states,worldcities,1840022220,San Antonio,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+san_diego__ca__united_states,worldcities,1840021990,San Diego,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+san_francisco__ca__united_states,worldcities,1840021543,San Francisco,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+san_jose__ca__united_states,worldcities,1840021570,San Jose,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+san_juan__puerto_rico,worldcities,1630035577,San Juan,Puerto Rico,matched,country + exact/reviewed name + supplied region; map bounds checked
+santiago__chile,worldcities,1152554349,Santiago,Chile,matched,country + exact/reviewed name + supplied region; map bounds checked
+sao_paulo__brazil,worldcities,1076532519,São Paulo,Brazil,matched,country + exact/reviewed name + supplied region; map bounds checked
+seattle__wa__united_states,worldcities,1840021117,Seattle,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+seoul__south_korea,worldcities,1410836482,Seoul,"Korea, South",matched,country + exact/reviewed name + supplied region; map bounds checked
+shanghai__china,worldcities,1156073548,Shanghai,China,matched,country + exact/reviewed name + supplied region; map bounds checked
+sharjah__united_arab_emirates,worldcities,1784152993,Sharjah,United Arab Emirates,matched,country + exact/reviewed name + supplied region; map bounds checked
+shenzhen__china,worldcities,1156158707,Shenzhen,China,matched,country + exact/reviewed name + supplied region; map bounds checked
+singapore__singapore,worldcities,1702341327,Singapore,Singapore,matched,country + exact/reviewed name + supplied region; map bounds checked
+sofia__bulgaria,worldcities,1100762037,Sofia,Bulgaria,matched,country + exact/reviewed name + supplied region; map bounds checked
+stockholm__sweden,worldcities,1752425602,Stockholm,Sweden,matched,country + exact/reviewed name + supplied region; map bounds checked
+stuttgart__germany,worldcities,1276171358,Stuttgart,Germany,matched,country + exact/reviewed name + supplied region; map bounds checked
+sydney__australia,worldcities,1036074917,Sydney,Australia,matched,country + exact/reviewed name + supplied region; map bounds checked
+sydney__australia,ghsl,2324,Sydney,Australia,unverified_name_candidate,Exact name + country only; no current polygon available; NOT accepted
+taipei__taiwan,worldcities,1158881289,Taipei,Taiwan,matched,country + exact/reviewed name + supplied region; map bounds checked
+taipei__taiwan,ghsl,1142,Taipei,Taiwan,unverified_name_candidate,Exact name + country only; no current polygon available; NOT accepted
+tallinn__estonia,worldcities,1233260021,Tallinn,Estonia,matched,country + exact/reviewed name + supplied region; map bounds checked
+tallinn__estonia,ghsl,99,Tallinn,Estonia,unverified_name_candidate,Exact name + country only; no current polygon available; NOT accepted
+tampa__fl__united_states,worldcities,1840015982,Tampa,United States,matched,country + exact/reviewed name + supplied region; map bounds checked
+tashkent__uzbekistan,worldcities,1860331871,Tashkent,Uzbekistan,matched,country + exact/reviewed name + supplied region; map bounds checked
+tbilisi__georgia,worldcities,1268203191,Tbilisi,Georgia,matched,country + exact/reviewed name + supplied region; map bounds checked
+tehran__iran,worldcities,1364305026,Tehran,Iran,matched,country + exact/reviewed name + supplied region; map bounds checked
+tokyo__japan,worldcities,1392685764,Tokyo,Japan,matched,country + exact/reviewed name + supplied region; map bounds checked
+toronto__canada,worldcities,1124279679,Toronto,Canada,matched,country + exact/reviewed name + supplied region; map bounds checked
+tunis__tunisia,worldcities,1788742103,Tunis,Tunisia,matched,country + exact/reviewed name + supplied region; map bounds checked
+vancouver__canada,worldcities,1124825478,Vancouver,Canada,matched,country + exact/reviewed name + supplied region; map bounds checked
+vienna__austria,worldcities,1040261752,Vienna,Austria,matched,country + exact/reviewed name + supplied region; map bounds checked
+vilnius__lithuania,worldcities,1440887149,Vilnius,Lithuania,matched,country + exact/reviewed name + supplied region; map bounds checked
+warsaw__poland,worldcities,1616024847,Warsaw,Poland,matched,country + exact/reviewed name + supplied region; map bounds checked
+wellington__new_zealand,worldcities,1554772152,Wellington,New Zealand,matched,country + exact/reviewed name + supplied region; map bounds checked
+yekaterinburg__russia,worldcities,1643582706,Yekaterinburg,Russia,matched,country + exact/reviewed name + supplied region; map bounds checked
+yerevan__armenia,worldcities,1051074169,Yerevan,Armenia,matched,country + exact/reviewed name + supplied region; map bounds checked
+zagreb__croatia,worldcities,1191233290,Zagreb,Croatia,matched,country + exact/reviewed name + supplied region; map bounds checked
+zurich__switzerland,worldcities,1756539143,Zürich,Switzerland,matched,country + exact/reviewed name + supplied region; map bounds checked

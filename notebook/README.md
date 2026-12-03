@@ -1,5 +1,3 @@
 # Graph-only notebook
 
-This folder is kept for the planned graph-only Traffic Index experiment. The previous notebook trained a CNN on rendered road tiles and used an older dataset layout, so it was removed along with the ResNet experiments. No graph-only prediction notebook or trained GNN is included yet.
-
-The current inputs are `dataset/roads/*.graphml` and `dataset/traffic_index.csv`. See the repository README for data preparation and the local GraphML viewer.
+Run [01_graph_traffic_index.ipynb](01_graph_traffic_index.ipynb) in Colab. It compares a small GraphSAGE regressor with mean, median, and graph-statistics Ridge baselines on common geographic folds. See the root README for setup, output locations, and inference.

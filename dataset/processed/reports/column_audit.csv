@@ -1,0 +1,36 @@
+source,column,rows,missing_markers,numeric_values,unique_values,role,reason
+city_quality_of_life.csv,Rank,305,0,305,305,excluded,rank/traffic-derived information or composite containing commute time
+city_quality_of_life.csv,City,305,0,0,305,matching_metadata,qualified city identity only
+city_quality_of_life.csv,Quality of Life Index,305,0,305,266,excluded,rank/traffic-derived information or composite containing commute time
+city_quality_of_life.csv,Purchasing Power Index,305,0,305,270,research_only,optional economic proxy; excluded from default X; source year unknown
+city_quality_of_life.csv,Safety Index,305,0,305,237,excluded,outside the road-graph question and the explicit context allowlist
+city_quality_of_life.csv,Health Care Index,305,0,305,189,excluded,outside the road-graph question and the explicit context allowlist
+city_quality_of_life.csv,Cost of Living Index,305,0,305,259,research_only,optional economic proxy; excluded from default X; source year unknown
+city_quality_of_life.csv,Property Price to Income Ratio,305,0,305,153,research_only,optional economic proxy; excluded from default X; source year unknown
+city_quality_of_life.csv,Traffic Commute Time Index,305,0,305,199,excluded,rank/traffic-derived information or composite containing commute time
+city_quality_of_life.csv,Pollution Index,305,0,305,257,excluded,outside the road-graph question and the explicit context allowlist
+city_quality_of_life.csv,Climate Index,305,0,305,239,excluded,outside the road-graph question and the explicit context allowlist
+ghs_urban.csv,Urban centre ID,11422,0,11422,11422,matching_or_quality_metadata,"GHSL identity, country, aliases, or plausibility; not a predictor"
+ghs_urban.csv,Urban centre main name - 2025,11422,14,0,11116,matching_or_quality_metadata,"GHSL identity, country, aliases, or plausibility; not a predictor"
+ghs_urban.csv,Urban centre list of city names - 2025,11422,317,0,10903,matching_or_quality_metadata,"GHSL identity, country, aliases, or plausibility; not a predictor"
+ghs_urban.csv,Country name (GADM) - 2025,11422,0,0,191,matching_or_quality_metadata,"GHSL identity, country, aliases, or plausibility; not a predictor"
+ghs_urban.csv,Country name (UN World Population Prospects) - 2025,11422,0,0,190,matching_or_quality_metadata,"GHSL identity, country, aliases, or plausibility; not a predictor"
+ghs_urban.csv,Urban centre area (km2) - 2025,11422,0,11422,531,derivation_metadata,km2; denominator for population density; not a separate predictor
+ghs_urban.csv,Urban centre population (people) - 2025,11422,0,11422,11422,optional_context,"people; GHSL 2025 urban-centre context, not map-footprint population"
+ghs_urban.csv,Country income group (World Bank) - 2025,11422,9,0,5,excluded,outside the initial context allowlist
+ghs_urban.csv,Country region (UN Sustainable Development Goals) - 2025,11422,0,0,9,excluded,outside the initial context allowlist
+ghs_urban.csv,Urban centre plausibility rating - 2025,11422,0,0,3,matching_or_quality_metadata,"GHSL identity, country, aliases, or plausibility; not a predictor"
+ghs_urban.csv,Urban centre first qualifying year (modelled) - 2025,11422,0,11422,11,excluded,outside the initial context allowlist
+ghs_urban.csv,Urban centre classification end year (modelled) - 2025,11422,0,11422,2,excluded,outside the initial context allowlist
+ghs_urban.csv,"Is national capital (0=no, 1=yes)",11422,0,11422,2,excluded,outside the initial context allowlist
+worldcities.csv,city,50250,1,0,46514,matching_metadata,location/administrative verification only; not a predictor
+worldcities.csv,city_ascii,50250,3,0,46263,matching_metadata,location/administrative verification only; not a predictor
+worldcities.csv,lat,50250,0,50250,42167,matching_metadata,location/administrative verification only; not a predictor
+worldcities.csv,lng,50250,0,50250,44569,matching_metadata,location/administrative verification only; not a predictor
+worldcities.csv,country,50250,0,0,242,matching_metadata,location/administrative verification only; not a predictor
+worldcities.csv,iso2,50250,0,0,241,matching_metadata,location/administrative verification only; not a predictor
+worldcities.csv,iso3,50250,0,0,241,matching_metadata,location/administrative verification only; not a predictor
+worldcities.csv,admin_name,50250,182,0,3886,matching_metadata,location/administrative verification only; not a predictor
+worldcities.csv,capital,50250,0,0,4,excluded,not needed for city verification; blank means not a capital
+worldcities.csv,population,50250,424,49826,32082,excluded,mixed urban/municipal population and unknown years; never substituted for GHSL
+worldcities.csv,id,50250,0,50250,50250,matching_metadata,location/administrative verification only; not a predictor

@@ -13,8 +13,17 @@
 Thumbs.db
 desktop.ini
 
-# Datasets, downloads, and temporary preparation folders stay local or on Drive.
-dataset/
+# Version the dataset inputs and prepared tables; keep generated runs local/on Drive.
+/dataset/*
+!/dataset/traffic_index.csv
+!/dataset/roads/
+!/dataset/raw/
+!/dataset/processed/
+# Never publish experiment results or temporary test environments.
+/dataset/outputs/
+/dataset/output/
+/dataset/.processed_*/
+# Downloads and temporary preparation folders.
 cache/
 .cache/
 atlus_dataset_*/

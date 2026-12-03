@@ -1,0 +1,97 @@
+{
+  "graph_cities": 203,
+  "groups": 195,
+  "raw_rows": {
+    "city_quality_of_life.csv": 305,
+    "ghs_urban.csv": 11422,
+    "worldcities.csv": 50250
+  },
+  "identical_duplicate_rows_removed": {
+    "city_quality_of_life.csv": 0,
+    "ghs_urban.csv": 0,
+    "worldcities.csv": 0
+  },
+  "clean_rows": {
+    "ghs_urban": 11422,
+    "worldcities": 50250,
+    "city_quality_of_life": 305
+  },
+  "quality_matches": 194,
+  "world_matches": {
+    "matched": 202,
+    "point_outside_crop": 1
+  },
+  "reviewed_context_matches": 190,
+  "context_complete_cities": 190,
+  "graph_only_exclusions": 0,
+  "context_exclusions": 13,
+  "context_exclusion_reasons": {
+    "Unapproved: unmatched: corresponding GHSL polygon is invalid or unavailable; no new polygon supplied for re-review": 9,
+    "Unapproved: unmatched: verification point exceeds 2 km polygon tolerance or map does not intersect; no new polygon supplied for re-review": 2,
+    "Unapproved: unmatched: no name/country or geographic candidate; no new polygon supplied for re-review": 1,
+    "Unapproved: Override failed geographic check: corresponding GHSL polygon is invalid or unavailable; no new polygon supplied for re-review": 1
+  },
+  "shared_urban_centres": 4,
+  "historical_splits_checked": true,
+  "split_conflict_cities": 0,
+  "iso2_NA_preserved": 36,
+  "world_population_missing": 424,
+  "world_population_nonpositive": 8,
+  "world_repeated_country_city_rows": 3867,
+  "ghsl_rows_with_review_flags": 266,
+  "invalid_ghsl_numeric_rows": 0,
+  "traffic_index_range": [
+    69.6,
+    348.5
+  ],
+  "repeated_ghsl_country_name_rows": 354,
+  "quality_zero_cities": [
+    "Lagos, Nigeria"
+  ],
+  "quality_zero_note": "Zeros in the excluded composite are preserved; the provider formula permits zero. No imputation.",
+  "feature_policy": {
+    "version": "city_metadata_v1",
+    "target": "traffic_index",
+    "target_units": "original Traffic Index units",
+    "graph_only": "All validated graph/target rows; no numeric context required",
+    "context_features": [
+      {
+        "name": "population",
+        "units": "people",
+        "source": "ghs_urban.csv",
+        "header": "Urban centre population (people) - 2025",
+        "year": 2025
+      },
+      {
+        "name": "population_density_people_per_km2",
+        "units": "people/km2",
+        "formula": "population / urban_area_km2",
+        "year": 2025
+      }
+    ],
+    "excluded_predictors": [
+      "traffic_index",
+      "Rank",
+      "Quality of Life Index",
+      "Traffic Commute Time Index",
+      "city_id",
+      "city",
+      "country",
+      "region",
+      "worldcity_id",
+      "ghsl_urban_centre_id",
+      "coordinates",
+      "matching flags"
+    ],
+    "economic_covariates": "Cleaned separately for future research; not in the default feature allowlist",
+    "missing_road_density": "No road length or road density in the supplied GHSL CSV; none invented",
+    "preprocessing": "No fitted preprocessing. Fit log1p/scaling or optional imputation inside training folds only.",
+    "boundary_note": "GHSL urban-centre context; not population inside the cropped road graph.",
+    "temporal_note": "GHSL reference year 2025; traffic/quality/worldcities source editions not established"
+  },
+  "notes": [
+    "No new evaluation splits, model training, global scaling, imputation or target-correlation feature selection.",
+    "Current GHSL CSV has no polygons: only recorded geographic matches for this exact source are accepted.",
+    "Worldcities population is excluded: mixed urban/municipal scope and unknown reference years."
+  ]
+}

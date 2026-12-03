@@ -1,0 +1,306 @@
+city_id,city,region,country,purchasing_power_index,cost_of_living_index,property_price_to_income_ratio,reference_year
+the_hague_den_haag__netherlands,The Hague (Den Haag),,Netherlands,137.0,74.9,6.5,unknown
+eindhoven__netherlands,Eindhoven,,Netherlands,131.9,71.1,7.3,unknown
+rotterdam__netherlands,Rotterdam,,Netherlands,124.6,77.2,6.1,unknown
+utrecht__netherlands,Utrecht,,Netherlands,134.4,76.3,7.5,unknown
+gent__belgium,Gent,,Belgium,135.3,71.7,6.1,unknown
+stuttgart__germany,Stuttgart,,Germany,156.1,70.3,7.0,unknown
+groningen__netherlands,Groningen,,Netherlands,113.2,71.3,7.6,unknown
+luxembourg__luxembourg,Luxembourg,,Luxembourg,140.8,80.8,10.6,unknown
+nuremberg__germany,Nuremberg,,Germany,149.8,67.8,7.3,unknown
+gothenburg__sweden,Gothenburg,,Sweden,147.7,64.6,6.8,unknown
+stavanger__norway,Stavanger,,Norway,144.4,87.6,5.6,unknown
+copenhagen__denmark,Copenhagen,,Denmark,130.6,87.1,10.7,unknown
+amsterdam__netherlands,Amsterdam,,Netherlands,123.5,81.6,9.9,unknown
+dusseldorf__germany,Dusseldorf,,Germany,136.5,71.9,9.7,unknown
+bergen__norway,Bergen,,Norway,130.9,89.6,7.0,unknown
+vienna__austria,Vienna,,Austria,116.1,74.7,15.8,unknown
+munich__germany,Munich,,Germany,129.7,77.6,13.1,unknown
+frankfurt__germany,Frankfurt,,Germany,142.3,71.7,7.7,unknown
+helsinki__finland,Helsinki,,Finland,109.8,74.1,11.4,unknown
+reykjavik__iceland,Reykjavik,,Iceland,111.7,98.6,7.8,unknown
+trondheim__norway,Trondheim,,Norway,127.8,87.1,6.6,unknown
+geneva__switzerland,Geneva,,Switzerland,155.1,111.5,13.1,unknown
+liverpool__united_kingdom,Liverpool,,United Kingdom,128.1,67.4,4.9,unknown
+zurich__switzerland,Zurich,,Switzerland,156.1,123.4,12.8,unknown
+bern__switzerland,Bern,,Switzerland,170.2,109.9,11.4,unknown
+edinburgh__united_kingdom,Edinburgh,,United Kingdom,115.2,73.6,8.1,unknown
+christchurch__new_zealand,Christchurch,,New Zealand,118.2,58.3,6.7,unknown
+villach__austria,Villach,,Austria,116.8,65.3,7.2,unknown
+hobart__australia,Hobart,,Australia,140.1,73.8,8.7,unknown
+adelaide__australia,Adelaide,,Australia,125.7,74.4,10.1,unknown
+gold_coast__australia,Gold Coast,,Australia,127.8,75.9,9.5,unknown
+perth__australia,Perth,,Australia,140.2,73.9,6.6,unknown
+canberra__australia,Canberra,,Australia,137.2,77.7,9.9,unknown
+cork__ireland,Cork,,Ireland,130.9,72.4,4.8,unknown
+brisbane__australia,Brisbane,,Australia,139.6,68.5,8.0,unknown
+newcastle_upon_tyne__united_kingdom,Newcastle upon Tyne,,United Kingdom,139.1,67.6,8.1,unknown
+graz__austria,Graz,,Austria,127.8,70.5,7.2,unknown
+basel__switzerland,Basel,,Switzerland,164.3,112.1,11.7,unknown
+glasgow__united_kingdom,Glasgow,,United Kingdom,121.4,68.1,5.3,unknown
+melbourne__australia,Melbourne,,Australia,134.4,77.3,7.6,unknown
+ottawa__canada,Ottawa,,Canada,136.9,62.5,6.5,unknown
+hamburg__germany,Hamburg,,Germany,127.1,71.0,11.1,unknown
+plzen__czech_republic,Plzen,,Czech Republic,103.8,51.1,12.0,unknown
+tallinn__estonia,Tallinn,,Estonia,91.4,63.7,10.1,unknown
+tampa__fl__united_states,Tampa,FL,United States,139.9,69.4,4.1,unknown
+oklahoma_city__ok__united_states,Oklahoma City,OK,United States,136.5,70.0,2.8,unknown
+tucson__az__united_states,Tucson,AZ,United States,154.0,64.4,3.7,unknown
+spokane__wa__united_states,Spokane,WA,United States,143.7,72.6,3.3,unknown
+orlando__fl__united_states,Orlando,FL,United States,145.0,72.0,3.1,unknown
+cincinnati__oh__united_states,Cincinnati,OH,United States,148.2,64.6,3.4,unknown
+jacksonville__fl__united_states,Jacksonville,FL,United States,145.5,66.0,2.8,unknown
+pittsburgh__pa__united_states,Pittsburgh,PA,United States,154.8,68.9,2.8,unknown
+austin__tx__united_states,Austin,TX,United States,160.1,71.2,5.1,unknown
+richmond__va__united_states,Richmond,VA,United States,149.9,70.2,3.2,unknown
+boise__id__united_states,Boise,ID,United States,154.5,69.1,6.0,unknown
+nanaimo__bc__canada,Nanaimo,BC,Canada,121.2,61.2,5.9,unknown
+raleigh__nc__united_states,Raleigh,NC,United States,152.1,67.0,3.5,unknown
+tulsa__ok__united_states,Tulsa,OK,United States,134.8,66.0,2.5,unknown
+lausanne__switzerland,Lausanne,,Switzerland,148.1,109.0,12.5,unknown
+cambridge__united_kingdom,Cambridge,,United Kingdom,136.1,74.4,8.6,unknown
+charlotte__nc__united_states,Charlotte,NC,United States,138.2,71.9,3.9,unknown
+seattle__wa__united_states,Seattle,WA,United States,160.7,91.4,4.8,unknown
+valencia__spain,Valencia,,Spain,87.2,52.4,11.6,unknown
+kansas_city__mo__united_states,Kansas City,MO,United States,142.5,67.7,2.9,unknown
+madison__wi__united_states,Madison,WI,United States,142.5,70.2,4.0,unknown
+victoria__canada,Victoria,,Canada,102.9,68.4,8.5,unknown
+omaha__ne__united_states,Omaha,NE,United States,138.5,67.4,2.4,unknown
+wellington__new_zealand,Wellington,,New Zealand,106.3,65.0,9.5,unknown
+vilnius__lithuania,Vilnius,,Lithuania,98.3,52.9,12.0,unknown
+colorado_springs__co__united_states,Colorado Springs,CO,United States,137.4,74.3,2.9,unknown
+oslo__norway,Oslo,,Norway,114.1,92.2,11.0,unknown
+fort_worth__tx__united_states,Fort Worth,TX,United States,149.0,72.5,3.3,unknown
+edmonton__canada,Edmonton,,Canada,138.3,63.1,3.4,unknown
+buffalo__ny__united_states,Buffalo,NY,United States,122.3,74.7,3.3,unknown
+muscat__oman,Muscat,,Oman,96.1,47.3,6.6,unknown
+belfast__united_kingdom,Belfast,,United Kingdom,112.4,69.5,5.6,unknown
+indianapolis__in__united_states,Indianapolis,IN,United States,152.5,69.9,2.6,unknown
+reno__nv__united_states,Reno,NV,United States,134.4,76.2,4.0,unknown
+rijeka__croatia,Rijeka,,Croatia,78.4,53.8,13.3,unknown
+san_antonio__tx__united_states,San Antonio,TX,United States,150.5,65.7,3.8,unknown
+san_diego__ca__united_states,San Diego,CA,United States,123.9,83.7,7.1,unknown
+portland__or__united_states,Portland,OR,United States,142.8,83.6,3.6,unknown
+sacramento__ca__united_states,Sacramento,CA,United States,136.0,79.0,4.6,unknown
+columbus__oh__united_states,Columbus,OH,United States,125.3,73.8,3.5,unknown
+qingdao__shandong__china,Qingdao,Shandong,China,109.2,30.0,12.1,unknown
+quebec_city__canada,Quebec City,,Canada,127.9,58.5,7.6,unknown
+leeds__united_kingdom,Leeds,,United Kingdom,122.9,66.8,5.6,unknown
+dallas__tx__united_states,Dallas,TX,United States,147.8,75.3,6.2,unknown
+porto__portugal,Porto,,Portugal,73.5,50.7,14.2,unknown
+washington__dc__united_states,Washington,DC,United States,161.4,92.1,4.3,unknown
+vancouver__canada,Vancouver,,Canada,109.0,68.7,11.7,unknown
+sydney__australia,Sydney,,Australia,109.2,79.2,12.5,unknown
+toulouse__france,Toulouse,,France,115.1,70.2,8.4,unknown
+kaunas__lithuania,Kaunas,,Lithuania,92.6,52.2,9.0,unknown
+auckland__new_zealand,Auckland,,New Zealand,119.4,64.3,10.5,unknown
+malaga__spain,Malaga,,Spain,88.0,51.7,10.3,unknown
+saint_louis__mo__united_states,Saint Louis,MO,United States,144.5,75.2,2.0,unknown
+haifa__israel,Haifa,,Israel,141.2,88.9,9.0,unknown
+boston__ma__united_states,Boston,MA,United States,139.7,89.0,7.9,unknown
+madrid__spain,Madrid,,Spain,98.1,59.3,13.2,unknown
+san_jose__ca__united_states,San Jose,CA,United States,144.7,87.7,7.3,unknown
+nashville__tn__united_states,Nashville,TN,United States,136.1,74.0,5.8,unknown
+calgary__canada,Calgary,,Canada,116.7,64.0,6.0,unknown
+ljubljana__slovenia,Ljubljana,,Slovenia,84.3,58.0,14.7,unknown
+anchorage__ak__united_states,Anchorage,AK,United States,137.0,87.4,3.7,unknown
+zagreb__croatia,Zagreb,,Croatia,93.1,54.4,10.8,unknown
+albuquerque__nm__united_states,Albuquerque,NM,United States,154.0,63.7,3.0,unknown
+atlanta__ga__united_states,Atlanta,GA,United States,155.4,78.0,3.2,unknown
+minneapolis__mn__united_states,Minneapolis,MN,United States,139.1,75.9,3.2,unknown
+halifax__canada,Halifax,,Canada,104.9,61.5,5.4,unknown
+bristol__united_kingdom,Bristol,,United Kingdom,120.4,70.6,8.2,unknown
+split__croatia,Split,,Croatia,73.1,57.3,18.7,unknown
+salt_lake_city__ut__united_states,Salt Lake City,UT,United States,150.1,65.9,4.2,unknown
+stockholm__sweden,Stockholm,,Sweden,113.6,79.3,12.5,unknown
+prague__czech_republic,Prague,,Czech Republic,99.1,57.5,18.2,unknown
+manama__bahrain,Manama,,Bahrain,122.1,45.3,5.0,unknown
+houston__tx__united_states,Houston,TX,United States,159.5,65.1,2.4,unknown
+kelowna__canada,Kelowna,,Canada,113.8,62.3,6.1,unknown
+san_francisco__ca__united_states,San Francisco,CA,United States,162.7,94.9,6.5,unknown
+brno__czech_republic,Brno,,Czech Republic,92.7,53.1,15.8,unknown
+tokyo__japan,Tokyo,,Japan,109.1,54.4,16.0,unknown
+mississauga__canada,Mississauga,,Canada,113.7,61.5,11.4,unknown
+cleveland__oh__united_states,Cleveland,OH,United States,123.7,65.6,2.3,unknown
+cologne__germany,Cologne,,Germany,114.4,71.4,10.5,unknown
+oakland__ca__united_states,Oakland,CA,United States,135.9,85.2,6.5,unknown
+milwaukee__wi__united_states,Milwaukee,WI,United States,131.7,67.3,3.0,unknown
+doha__qatar,Doha,,Qatar,124.3,52.2,5.3,unknown
+abu_dhabi__united_arab_emirates,Abu Dhabi,,United Arab Emirates,98.2,55.1,7.4,unknown
+birmingham__united_kingdom,Birmingham,,United Kingdom,142.7,70.4,6.1,unknown
+dubai__united_arab_emirates,Dubai,,United Arab Emirates,117.9,62.5,7.8,unknown
+montreal__canada,Montreal,,Canada,121.8,58.4,7.6,unknown
+bursa__turkey,Bursa,,Turkey,72.4,40.4,6.2,unknown
+trieste__italy,Trieste,,Italy,83.2,64.8,7.7,unknown
+hyderabad__india,Hyderabad,,India,164.7,21.5,4.3,unknown
+baltimore__md__united_states,Baltimore,MD,United States,143.1,74.7,2.8,unknown
+berlin__germany,Berlin,,Germany,113.1,72.7,11.1,unknown
+london__canada,London,,Canada,117.3,61.1,6.1,unknown
+antwerp__belgium,Antwerp,,Belgium,114.4,71.4,6.3,unknown
+denver__co__united_states,Denver,CO,United States,133.2,78.5,5.2,unknown
+toronto__canada,Toronto,,Canada,122.0,65.7,11.4,unknown
+timisoara__romania,Timisoara,,Romania,84.6,40.4,9.5,unknown
+port_elizabeth__south_africa,Port Elizabeth,,South Africa,114.0,39.1,2.0,unknown
+lyon__france,Lyon,,France,122.3,71.9,8.2,unknown
+genoa__italy,Genoa,,Italy,95.1,62.6,5.6,unknown
+new_orleans__la__united_states,New Orleans,LA,United States,126.1,78.0,4.1,unknown
+philadelphia__pa__united_states,Philadelphia,PA,United States,128.8,81.3,3.4,unknown
+tel_aviv_yafo__israel,Tel Aviv-Yafo,,Israel,102.9,103.6,20.0,unknown
+poznan__poland,Poznan,,Poland,104.8,46.2,8.6,unknown
+riga__latvia,Riga,,Latvia,78.8,55.7,8.6,unknown
+jeddah_jiddah__saudi_arabia,Jeddah (Jiddah),,Saudi Arabia,103.0,44.0,3.9,unknown
+cluj_napoca__romania,Cluj-Napoca,,Romania,77.6,46.4,15.1,unknown
+pune__india,Pune,,India,141.2,22.2,7.1,unknown
+honolulu__hi__united_states,Honolulu,HI,United States,89.8,105.4,9.6,unknown
+antalya__turkey,Antalya,,Turkey,61.5,41.1,10.1,unknown
+limassol__cyprus,Limassol,,Cyprus,98.6,63.4,8.7,unknown
+seoul__south_korea,Seoul,,South Korea,127.9,64.6,29.1,unknown
+chicago__il__united_states,Chicago,IL,United States,141.6,75.8,3.2,unknown
+plovdiv__bulgaria,Plovdiv,,Bulgaria,77.1,41.6,8.4,unknown
+miami__fl__united_states,Miami,FL,United States,103.8,85.1,6.2,unknown
+queretaro_santiago_de_queretaro__mexico,Queretaro (Santiago de Querétaro),,Mexico,51.5,47.5,9.7,unknown
+lisbon__portugal,Lisbon,,Portugal,65.6,55.3,18.7,unknown
+manchester__united_kingdom,Manchester,,United Kingdom,108.3,67.9,7.6,unknown
+brampton__canada,Brampton,,Canada,116.2,58.0,9.7,unknown
+bratislava__slovakia,Bratislava,,Slovakia,76.7,57.1,15.4,unknown
+windhoek__namibia,Windhoek,,Namibia,67.0,40.0,5.5,unknown
+cape_town__south_africa,Cape Town,,South Africa,92.2,42.0,5.9,unknown
+las_vegas__nv__united_states,Las Vegas,NV,United States,126.9,71.6,5.3,unknown
+phoenix__az__united_states,Phoenix,AZ,United States,131.5,75.9,4.7,unknown
+taipei__taiwan,Taipei,,Taiwan,86.1,54.4,31.4,unknown
+izmir__turkey,Izmir,,Turkey,69.3,43.7,5.9,unknown
+brasilia__brazil,Brasilia,,Brazil,68.4,35.4,11.7,unknown
+gdansk__poland,Gdansk,,Poland,96.4,50.5,11.6,unknown
+hamilton__canada,Hamilton,,Canada,119.2,57.8,4.8,unknown
+florence__italy,Florence,,Italy,71.7,71.2,12.5,unknown
+nicosia__cyprus,Nicosia,,Cyprus,83.7,57.8,7.4,unknown
+cuenca__ecuador,Cuenca,,Ecuador,48.9,30.6,9.5,unknown
+dublin__ireland,Dublin,,Ireland,108.3,76.6,9.0,unknown
+wroclaw__poland,Wroclaw,,Poland,95.8,49.4,11.0,unknown
+durban__south_africa,Durban,,South Africa,99.7,36.8,2.8,unknown
+warsaw__poland,Warsaw,,Poland,97.0,53.0,11.7,unknown
+lodz__poland,Lodz,,Poland,97.3,47.1,8.5,unknown
+brussels__belgium,Brussels,,Belgium,111.0,72.1,7.2,unknown
+winnipeg__canada,Winnipeg,,Canada,109.4,58.1,4.7,unknown
+regina__canada,Regina,,Canada,110.7,61.4,4.0,unknown
+sharjah__united_arab_emirates,Sharjah,,United Arab Emirates,113.9,49.6,12.1,unknown
+riyadh__saudi_arabia,Riyadh,,Saudi Arabia,99.9,50.0,6.1,unknown
+singapore__singapore,Singapore,,Singapore,93.3,91.0,24.9,unknown
+shenzhen__china,Shenzhen,,China,107.3,38.7,28.6,unknown
+kaliningrad__russia,Kaliningrad,,Russia,52.7,45.8,14.5,unknown
+ad_dammam__saudi_arabia,Ad Dammam,,Saudi Arabia,97.1,43.8,3.5,unknown
+rome__italy,Rome,,Italy,81.0,60.2,14.8,unknown
+florianopolis__brazil,Florianopolis,,Brazil,62.5,37.4,12.0,unknown
+barcelona__spain,Barcelona,,Spain,88.8,60.0,13.8,unknown
+bologna__italy,Bologna,,Italy,83.2,67.8,10.6,unknown
+varna__bulgaria,Varna,,Bulgaria,69.3,47.1,11.2,unknown
+krakow_cracow__poland,Krakow (Cracow),,Poland,97.0,51.0,12.5,unknown
+ankara__turkey,Ankara,,Turkey,68.5,41.7,6.5,unknown
+curitiba__brazil,Curitiba,,Brazil,50.7,35.8,15.9,unknown
+nizhny_novgorod__russia,Nizhny Novgorod,,Russia,56.0,42.7,18.4,unknown
+mangalore__india,Mangalore,,India,47.6,18.0,8.1,unknown
+turin__italy,Turin,,Italy,90.0,62.9,8.3,unknown
+islamabad__pakistan,Islamabad,,Pakistan,43.7,25.3,14.3,unknown
+pretoria__south_africa,Pretoria,,South Africa,97.1,42.1,2.7,unknown
+novi_sad__serbia,Novi Sad,,Serbia,63.0,47.3,15.1,unknown
+sofia__bulgaria,Sofia,,Bulgaria,90.6,50.9,11.0,unknown
+montevideo__uruguay,Montevideo,,Uruguay,63.8,57.9,11.1,unknown
+san_juan__puerto_rico,San Juan,,Puerto Rico,98.5,70.9,9.6,unknown
+iasi__romania,Iasi,,Romania,77.9,41.0,10.7,unknown
+paris__france,Paris,,France,112.3,78.6,17.0,unknown
+budapest__hungary,Budapest,,Hungary,82.8,56.0,14.6,unknown
+johannesburg__south_africa,Johannesburg,,South Africa,106.7,44.1,2.6,unknown
+minsk__belarus,Minsk,,Belarus,72.6,34.6,10.7,unknown
+guangzhou__china,Guangzhou,,China,95.5,36.7,23.3,unknown
+new_york__ny__united_states,New York,NY,United States,105.5,100.0,10.8,unknown
+tashkent__uzbekistan,Tashkent,,Uzbekistan,53.8,30.7,9.9,unknown
+detroit__mi__united_states,Detroit,MI,United States,122.8,68.4,3.8,unknown
+london__united_kingdom,London,,United Kingdom,105.0,88.2,16.2,unknown
+lviv__ukraine,Lviv,,Ukraine,53.2,31.5,13.2,unknown
+chiang_mai__thailand,Chiang Mai,,Thailand,50.2,32.3,14.4,unknown
+banja_luka__bosnia_and_herzegovina,Banja Luka,,Bosnia And Herzegovina,60.2,43.7,14.1,unknown
+kuala_lumpur__malaysia,Kuala Lumpur,,Malaysia,111.8,38.9,8.6,unknown
+campinas__brazil,Campinas,,Brazil,48.5,36.2,12.9,unknown
+los_angeles__ca__united_states,Los Angeles,CA,United States,111.0,84.5,8.2,unknown
+chennai__india,Chennai,,India,100.1,20.1,8.8,unknown
+kuwait_city__kuwait,Kuwait City,,Kuwait,110.0,46.0,9.3,unknown
+coimbatore__india,Coimbatore,,India,65.9,17.2,12.1,unknown
+jaipur__india,Jaipur,,India,56.6,19.3,8.5,unknown
+bucharest__romania,Bucharest,,Romania,84.4,45.5,11.0,unknown
+sarajevo__bosnia_and_herzegovina,Sarajevo,,Bosnia And Herzegovina,68.2,44.2,13.1,unknown
+thessaloniki__greece,Thessaloniki,,Greece,59.6,55.9,14.2,unknown
+athens__greece,Athens,,Greece,63.2,57.0,14.0,unknown
+astana_nur_sultan__kazakhstan,Astana (Nur-Sultan),,Kazakhstan,63.5,32.8,7.5,unknown
+ahmedabad__india,Ahmedabad,,India,68.4,21.4,7.4,unknown
+bangalore__india,Bangalore,,India,101.5,21.7,8.4,unknown
+shanghai__china,Shanghai,,China,95.2,40.5,31.2,unknown
+istanbul__turkey,Istanbul,,Turkey,62.0,46.6,10.1,unknown
+chisinau__moldova,Chisinau,,Moldova,57.4,38.1,13.4,unknown
+belo_horizonte__brazil,Belo Horizonte,,Brazil,47.9,34.8,13.8,unknown
+krasnodar__russia,Krasnodar,,Russia,58.4,40.5,12.4,unknown
+yerevan__armenia,Yerevan,,Armenia,40.0,43.7,17.5,unknown
+moscow__russia,Moscow,,Russia,79.6,51.7,21.1,unknown
+kharkiv__ukraine,Kharkiv,,Ukraine,55.6,26.7,8.3,unknown
+noida__india,Noida,,India,112.1,20.8,6.7,unknown
+thiruvananthapuram__india,Thiruvananthapuram,,India,38.5,18.5,11.4,unknown
+quito__ecuador,Quito,,Ecuador,48.2,34.9,10.1,unknown
+hong_kong__hong_kong_china,Hong Kong,,Hong Kong (China),87.9,76.4,35.2,unknown
+belgrade__serbia,Belgrade,,Serbia,65.8,48.7,17.2,unknown
+amman__jordan,Amman,,Jordan,46.5,44.8,9.5,unknown
+san_jose__costa_rica,San Jose,,Costa Rica,47.0,59.4,9.6,unknown
+milan__italy,Milan,,Italy,70.2,74.6,18.2,unknown
+kazan__russia,Kazan,,Russia,61.3,40.9,20.0,unknown
+porto_alegre__brazil,Porto Alegre,,Brazil,41.5,35.0,14.0,unknown
+saint_petersburg__russia,Saint Petersburg,,Russia,70.0,43.1,15.6,unknown
+tbilisi__georgia,Tbilisi,,Georgia,43.7,38.6,14.9,unknown
+naples__italy,Naples,,Italy,81.0,59.4,9.3,unknown
+buenos_aires__argentina,Buenos Aires,,Argentina,42.5,52.7,13.1,unknown
+medellin__colombia,Medellin,,Colombia,35.0,39.2,19.4,unknown
+kiev_kyiv__ukraine,Kiev (Kyiv),,Ukraine,60.6,32.7,12.4,unknown
+guadalajara__mexico,Guadalajara,,Mexico,44.5,44.8,16.6,unknown
+monterrey__mexico,Monterrey,,Mexico,54.1,50.8,16.3,unknown
+skopje__north_macedonia,Skopje,,North Macedonia,66.3,38.0,12.8,unknown
+panama_city__panama,Panama City,,Panama,44.3,49.1,13.2,unknown
+beijing__china,Beijing,,China,92.7,37.9,29.7,unknown
+baku__azerbaijan,Baku,,Azerbaijan,45.2,33.5,15.7,unknown
+odessa_odesa__ukraine,Odessa (Odesa),,Ukraine,46.0,30.2,12.9,unknown
+rostov_on_don_rostov_na_donu__russia,Rostov-on-Don (Rostov-na-donu),,Russia,65.6,36.7,12.0,unknown
+santiago__chile,Santiago,,Chile,52.3,42.8,16.9,unknown
+tunis__tunisia,Tunis,,Tunisia,33.8,31.6,14.9,unknown
+gurgaon__india,Gurgaon,,India,84.5,24.9,14.4,unknown
+dnipro__ukraine,Dnipro,,Ukraine,46.0,30.7,9.6,unknown
+bogota__colombia,Bogota,,Colombia,47.3,38.5,16.2,unknown
+davao__philippines,Davao,,Philippines,21.0,30.4,35.6,unknown
+pattaya__thailand,Pattaya,,Thailand,32.3,37.8,21.5,unknown
+kolkata__india,Kolkata,,India,59.8,19.5,11.0,unknown
+lahore__pakistan,Lahore,,Pakistan,25.8,21.8,19.7,unknown
+sao_paulo__brazil,Sao Paulo,,Brazil,53.1,41.2,13.8,unknown
+almaty__kazakhstan,Almaty,,Kazakhstan,52.5,38.8,11.6,unknown
+yekaterinburg__russia,Yekaterinburg,,Russia,56.6,42.4,12.1,unknown
+casablanca__morocco,Casablanca,,Morocco,47.0,34.9,14.6,unknown
+mexico_city__mexico,Mexico City,,Mexico,52.6,49.1,13.6,unknown
+tirana__albania,Tirana,,Albania,48.5,49.0,18.1,unknown
+nairobi__kenya,Nairobi,,Kenya,35.2,32.6,14.4,unknown
+novosibirsk__russia,Novosibirsk,,Russia,57.1,39.8,13.6,unknown
+alexandria__egypt,Alexandria,,Egypt,20.7,21.1,21.4,unknown
+lima__peru,Lima,,Peru,46.2,35.5,14.8,unknown
+santo_domingo__dominican_republic,Santo Domingo,,Dominican Republic,40.6,41.6,13.4,unknown
+beirut__lebanon,Beirut,,Lebanon,32.5,54.6,21.2,unknown
+recife__brazil,Recife,,Brazil,35.4,31.9,17.8,unknown
+hanoi__vietnam,Hanoi,,Vietnam,47.9,28.3,37.7,unknown
+mumbai__india,Mumbai,,India,63.1,25.8,30.1,unknown
+cairo__egypt,Cairo,,Egypt,33.2,24.4,12.7,unknown
+delhi__india,Delhi,,India,66.6,22.0,16.1,unknown
+kathmandu__nepal,Kathmandu,,Nepal,35.3,23.9,32.8,unknown
+bangkok__thailand,Bangkok,,Thailand,36.6,43.4,37.8,unknown
+rio_de_janeiro__brazil,Rio de Janeiro,,Brazil,39.1,36.7,22.1,unknown
+caracas__venezuela,Caracas,,Venezuela,17.4,48.3,17.7,unknown
+karachi__pakistan,Karachi,,Pakistan,25.2,21.8,19.1,unknown
+ho_chi_minh_city__vietnam,Ho Chi Minh City,,Vietnam,43.5,29.6,32.4,unknown
+jakarta__indonesia,Jakarta,,Indonesia,41.0,28.6,24.9,unknown
+cebu__philippines,Cebu,,Philippines,30.4,32.4,33.0,unknown
+tehran__iran,Tehran,,Iran,22.8,23.0,24.3,unknown
+colombo__sri_lanka,Colombo,,Sri Lanka,19.9,33.7,47.7,unknown
+dhaka__bangladesh,Dhaka,,Bangladesh,33.3,25.7,20.1,unknown
+manila__philippines,Manila,,Philippines,35.8,34.4,34.8,unknown
+lagos__nigeria,Lagos,,Nigeria,8.5,26.4,102.7,unknown

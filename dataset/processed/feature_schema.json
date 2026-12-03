@@ -1,0 +1,40 @@
+{
+  "version": "city_metadata_v1",
+  "target": "traffic_index",
+  "target_units": "original Traffic Index units",
+  "graph_only": "All validated graph/target rows; no numeric context required",
+  "context_features": [
+    {
+      "name": "population",
+      "units": "people",
+      "source": "ghs_urban.csv",
+      "header": "Urban centre population (people) - 2025",
+      "year": 2025
+    },
+    {
+      "name": "population_density_people_per_km2",
+      "units": "people/km2",
+      "formula": "population / urban_area_km2",
+      "year": 2025
+    }
+  ],
+  "excluded_predictors": [
+    "traffic_index",
+    "Rank",
+    "Quality of Life Index",
+    "Traffic Commute Time Index",
+    "city_id",
+    "city",
+    "country",
+    "region",
+    "worldcity_id",
+    "ghsl_urban_centre_id",
+    "coordinates",
+    "matching flags"
+  ],
+  "economic_covariates": "Cleaned separately for future research; not in the default feature allowlist",
+  "missing_road_density": "No road length or road density in the supplied GHSL CSV; none invented",
+  "preprocessing": "No fitted preprocessing. Fit log1p/scaling or optional imputation inside training folds only.",
+  "boundary_note": "GHSL urban-centre context; not population inside the cropped road graph.",
+  "temporal_note": "GHSL reference year 2025; traffic/quality/worldcities source editions not established"
+}
