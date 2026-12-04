@@ -165,4 +165,65 @@ python -m unittest discover -s tests -v
 
 Then run the notebook locally from the repository root with `DATASET_ROOT="dataset"` and `OUTPUT_ROOT="dataset/outputs/graph_gnn"`, or call `start_experiment` and `run_experiment` from `atlus.graph_experiment`. The tests use tiny synthetic graphs; local checks do not establish city-level performance.
 
-Source definitions: [GHSL UCDB R2024A](https://human-settlement.emergency.copernicus.eu/ghs_ucdb_2024.php), [Numbeo quality-of-life methodology](https://www.numbeo.com/quality-of-life/indices_explained.jsp), [Simplemaps worldcities fields](https://simplemaps.com/data/world-cities).
+## Engineered graph features and a small MLP
+
+[Open experiment 02 in Colab](https://colab.research.google.com/github/RobbenWijanathan/atlus/blob/main/notebook/02_graph_features_traffic_index.ipynb)
+
+This second notebook converts each main-road GraphML into **47 predefined graph statistics**, then compares mean/median, tuned Ridge, tuned ExtraTrees and a small feedforward MLP. It is graph-feature regression. The original executed GNN notebook, source and results are preserved.
+
+Source is in `graph_statistics.py`, `feature_models.py`, and `feature_experiment.py` under `src/atlus/`. The feature dictionary includes formulas, units, representations, transforms, missing rules and approximation definitions; it is saved with every run. Only the declared feature columns enter any estimator. City IDs, absolute coordinates, survey/demographic fields and grouping metadata do not enter X.
+
+| Feature family | Measurements |
+| --- | --- |
+| Size/density | Nodes, operational junctions, physical segments/length, covered-node hull area and densities |
+| Connectivity | Physical degree, dead ends, junction proportions, weak/strong components, topology bridges |
+| Geometry | Segment lengths, nearest-junction spacing, circuity, orientation entropy |
+| Accessibility | Seeded length-weighted incoming closeness/harmonic accessibility, reachability, reachable path distances and betweenness |
+| Local structure/hierarchy | Triangle clustering, transitivity, cycle rank, road-class length shares and known one-way tags |
+
+Geographic spacing uses projected metres; accessibility uses distances along directed roads. Existing conservative reciprocal pairing avoids counting a two-way road twice while preserving distinct parallel roads. The routing graph takes the minimum-length parallel arc for an ordered pair. Triangle/cycle metrics use a simple undirected copy without loops. Junctions mean existing nodes with physical degree >=3, without junction consolidation; grade-separated crossings are never joined. Hull area is a covered-node proxy, not official urban area. Crop boundaries can create artificial dead ends, and main-road measurements do not describe the complete city network.
+
+Centrality uses up to 128 reproducibly sampled source nodes per city. Sample IDs, seed and package versions are recorded. Closeness/harmonic measurements are incoming landmark estimates; unreachable pairs contribute zero accessibility, while path-distance summaries use reachable pairs and report reachability separately. No full all-pairs matrix is saved. Conventional clustering counts triangles, so rectangular grids can have low values. These statistics are structural proxies, not direct traffic demand/capacity measurements.
+
+Undefined measurements stay missing. Each training fit learns medians and scaling, after explicit `log1p` transforms for selected count/distance/ratio columns. There are 47 fixed missing indicators; the transformed width is 94. A column missing throughout training is disabled, including its indicator, while retaining that width. This prevents a newly observed inference value from activating untrained neural weights. No global imputation, scaling or target-based feature selection occurs.
+
+The MLP has hidden layers of 32 and 16 units, ReLU, dropout 0.1, L1 regression loss, and Adam with learning rate 0.001/weight decay 0.001. Target standardization is training-only. Its inner geographic stopping split selects epochs; the model and preprocessing are then refitted on all outer training cities. Ridge alpha and ExtraTrees depth/leaf size are selected with inner group CV that includes preprocessing. The small grids are fixed in source. Final fitted-all models use the mode of inner-selected conventional parameters and median inner-selected MLP epochs; their demonstrations are not independent evaluation.
+
+To run:
+
+1. Publish the new notebook, three modules, `requirements-graph-features.txt`, tests and README to the configured GitHub branch manually. Review changes, then commit and push; no training artifacts belong in that commit.
+2. Copy the complete prepared dataset to `MyDrive/atlus/dataset`. Keep the previous GNN run in its existing Drive `dataset/outputs/graph_gnn/run_5e60206772ed/` directory for the controlled comparison.
+3. Open the Colab link above and review the first settings cell. CPU is supported; GPU is optional. The install cell preserves Colab's torch/CUDA and does not require PyTorch Geometric.
+4. Run cells in order. `RUN_FULL=False` validates/extracts features without fitting models. Extraction is cached one city at a time, with progress messages.
+5. Read `model_comparison.csv`, paired fold differences, high/low-target bias, errors, and diagnostic plots. All generated files persist in **`MyDrive/atlus/dataset/outputs/graph_features/<run_id>/`**.
+
+When available, previous GNN input manifests/folds are checked for the same city IDs, graph hashes, targets and geographic groups. Compatible outer folds are reused. Its saved GNN OOF predictions enter the comparison only for the same full training/evaluation cohort and folds. Changed exclusions disable that direct comparison. Missing old artifacts produce a documented new deterministic group protocol; incompatible present artifacts raise an error. Set `PREVIOUS_GNN_RUN=None` explicitly to establish a new protocol after reviewing incompatibility. Historical notebook scores are never hardcoded into current results.
+
+These are iterative internal development estimates on previously inspected cities. Fold SD is descriptive, not a significance test. Exploratory tree permutation importance is computed on each outer validation fold but is not used to select features; correlated columns can obscure importance and no causal claim follows. Keep extreme/high-traffic cities even if prediction is poor. Report honestly whether the MLP beats conventional models; independent confirmation requires new cities or a separately justified design.
+
+Graph-only inference, after installing dependencies and putting `src` on `PYTHONPATH`:
+
+```python
+from atlus.feature_models import predict_traffic_index_from_graph_features
+
+value = predict_traffic_index_from_graph_features(
+    "dataset/roads/jakarta__indonesia.graphml",
+    "dataset/outputs/graph_features/<run_id>/final",
+    model_name="mlp",  # Also ridge, extra_trees, mean, median.
+)
+```
+
+Use a new compatible GraphML for an unseen city. Inference extracts the saved schema and uses the saved preprocessing/model; no label CSV, demographic table, city identity or online lookup is required. The notebook verifies the MLP prediction in a fresh Python process. Keep the matching source revision and the recorded extraction/scikit-learn package versions for reproducible reloads.
+
+For local use, install a suitable PyTorch build first, then `python -m pip install -r requirements-graph-features.txt`. Run the notebook from the repository root with local dataset/output paths, or call `start_feature_experiment` and `run_feature_experiment` from `atlus.feature_experiment`. Run `python -m unittest discover -s tests -v` with `src` on `PYTHONPATH`; tests use tiny synthetic graphs, not expensive city training.
+
+Resume with the same settings, source and data using `RESUME_RUN=True`. Completed cities/folds are verified; interrupted folds restart. Changed settings get a new automatic ID. For a fresh run, set `RESUME_RUN=False` and `RUN_ID=None`. Do not edit fingerprints to bypass mismatches. Common fixes:
+
+- **Stale prepared data:** review the change and explicitly rebuild preparation as documented above, then copy refreshed data to Drive.
+- **Old run incompatible:** inspect the mismatch, restore its correct input files, or explicitly start a new protocol with `PREVIOUS_GNN_RUN=None`.
+- **Feature extraction is slow:** preserve the partial run and resume; centrality is more expensive than the MLP. Reducing sample count creates a different experiment/run.
+- **Undefined feature:** inspect feature quality/audit reports; missing statistics are handled inside training, without arbitrary city removal.
+- **Missing source/ref or dirty clone:** publish the files/select the correct checkout after saving work; the notebook does not reset it.
+- **Reload version error:** restore versions recorded in `packages.json` and the model JSON rather than bypassing the check.
+
+Source definitions: [GHSL UCDB R2024A](https://human-settlement.emergency.copernicus.eu/ghs_ucdb_2024.php), [Numbeo quality-of-life methodology](https://www.numbeo.com/quality-of-life/indices_explained.jsp), [Simplemaps worldcities fields](https://simplemaps.com/data/world-cities). Graph measurement references: [NetworkX centrality](https://networkx.org/documentation/stable/reference/algorithms/centrality.html), [NetworkX clustering](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.cluster.clustering.html), [OSMnx reference](https://osmnx.readthedocs.io/en/stable/user-reference.html).
