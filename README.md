@@ -227,3 +227,85 @@ Resume with the same settings, source and data using `RESUME_RUN=True`. Complete
 - **Reload version error:** restore versions recorded in `packages.json` and the model JSON rather than bypassing the check.
 
 Source definitions: [GHSL UCDB R2024A](https://human-settlement.emergency.copernicus.eu/ghs_ucdb_2024.php), [Numbeo quality-of-life methodology](https://www.numbeo.com/quality-of-life/indices_explained.jsp), [Simplemaps worldcities fields](https://simplemaps.com/data/world-cities). Graph measurement references: [NetworkX centrality](https://networkx.org/documentation/stable/reference/algorithms/centrality.html), [NetworkX clustering](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.cluster.clustering.html), [OSMnx reference](https://osmnx.readthedocs.io/en/stable/user-reference.html).
+
+## Five relative Traffic Index levels (experiment 03)
+
+[Open experiment 03 in Colab](https://colab.research.google.com/github/RobbenWijanathan/atlus/blob/main/notebook/03_graph_ordinal_traffic_index.ipynb)
+
+This experiment asks whether main-road structure distinguishes cities with relatively lower/higher Traffic Index, and whether an ordinal MLP beats conventional classification and discretized regression. These are **experimental relative Traffic Index levels**, not official congestion categories. The source index is composite. Classification does not repair a weak graph/target relationship or create new information. Real classifier comparisons require executing this notebook; implementation and synthetic checks alone establish no predictive improvement.
+
+| ID | Relative level |
+| --- | --- |
+| 0 | Very low |
+| 1 | Low |
+| 2 | Moderate |
+| 3 | High |
+| 4 | Very high |
+
+The source remains `traffic_index.csv` (`City`, `Traffic Index`, `graph_file`), aligned to `processed/city_manifest.csv` by stable city ID. Original continuous targets, GraphML files, regression APIs, executed notebooks 01/02 and old results remain separate and unchanged. The checked local inputs contain **203 cities, 195 geographic groups and 47 graph features**, with no difference from the anticipated counts. Eligibility and extraction exclusions are always audited again at runtime.
+
+`src/atlus/ordinal_models.py` implements cutpoints, probability checks, both neural heads, metrics and offline inference. `ordinal_experiment.py` reuses existing extraction/preprocessing/fold/seal helpers. This is **graph-feature ordinal classification**, not a GNN. Only the 47 explicit graph columns enter predictors. Absolute coordinates, city/country/IDs/groups, population/GHSL values, survey indices, ranks, targets and class labels cannot enter X. Coordinates support graph measurement/validation only. No target-driven feature expansion is performed.
+
+The existing measurements retain directed-arc, physical-road and simple-topology distinctions. Genuine parallel roads remain; geometric crossings create no junctions. Spacing measures spatial proximity, while shortest paths measure accessibility along roads. Centrality is a structural proxy, not observed traffic volume; rectangular grids can have low triangle clustering. Covered-node hull area is not official urban area. Approximate city-centre crops, unequal coverage, crop-boundary dead ends, divided-road/intersection representation, city-label versus graph-footprint mismatch, unknown collection dates, unobserved demand and public transport limit interpretation. City-level labels do not validate road-level congestion maps.
+
+### Labels and geographic evaluation
+
+Cutpoints are the training partition's 20th/40th/60th/80th percentiles using `numpy.quantile(method="linear")`. Intervals are `(-inf,c0]`, `(c0,c1]`, `(c1,c2]`, `(c2,c3]`, `(c3,+inf)`. Values exactly on a cutpoint belong to the lower class; equal targets are never split. Duplicate cutpoints or a missing training class cause a clear failure; there is no jitter, class dropping or automatic fallback. The descriptive full-cohort equal-width/quantile count table never selects settings.
+
+Inner conventional selection derives cutpoints from inner-fit cities only. Neural stopping derives them from its fit subset only. Outer refits derive them from all outer training cities; the outer validation fold selects nothing. Final deployment cutpoints come from the complete retained development cohort and are frozen. All sets and their training city IDs are saved. Classes describe relative positions in each training distribution, so their absolute index boundaries differ across folds; pooled OOF metrics combine these fold-relative labels.
+
+Five group-disjoint outer folds are used where supported, preserving metropolitan/shared-centre groups. Exact compatible experiment 02 folds are preferred, then compatible GNN folds; otherwise a documented deterministic GroupKFold protocol is created. Changed cohorts are never silently restricted to old predictions. Every outer, conventional inner and neural stopping split checks geographic isolation. These are internal model-development estimates on previously inspected cities, not a fresh untouched test set.
+
+Models share one eligible cohort and folds: training-majority, training-median class (lower integer on a median tie), logistic regression, ExtraTrees, softmax MLP and rank-consistent ordinal MLP. Small fixed conventional grids use group-aware inner validation with training-only labels/preprocessing. Selection maximizes mean macro-F1, then minimizes class-rank MAE, then uses deterministic parameter order. Both MLPs use 32/16 ReLU hidden units, dropout 0.1 and Adam (lr 0.001, weight decay 0.001). Softmax uses five logits and cross entropy. Ordinal uses one shared score minus four ordered learned thresholds (positive softplus gaps), with cumulative binary cross entropy. These **learned neural score thresholds are distinct from Traffic Index cutpoints**. Monotonic cumulative probabilities yield five nonnegative class probabilities by adjacent differences; primary prediction is argmax for both MLPs, with lower-class ties.
+
+Both neural models share each outer fold's group-disjoint stopping split. Fit-only preprocessing/cutpoints select epochs by stopping macro-F1, then lower class-rank MAE, then fewer epochs. A newly initialized model and new preprocessing are fitted on all outer training cities for that epoch count. Labels are never standardized. The reused preprocessing applies documented log transforms, training medians, fixed missing indicators and training scaling, with stable handling of entirely missing columns.
+
+Compatible previous Ridge/ExtraTrees/MLP regression and GNN OOF predictions are binned with exactly the classifier's outer-training cutpoints. Matching city IDs, exact targets/graph hashes/groups/folds, run manifests, completed fold seals and saved predictions are required. Missing/incompatible runs remain historical context, with evidence recorded. A fixed Ridge(alpha=100) is also refitted on the current folds and binned, ensuring a modest regression comparator without manufacturing old predictions. Binned regression has no class probabilities; probability cells are blank with a reason.
+
+Macro-F1 is primary, averaging fixed labels 0..4 with zero contributions for undefined class F1. Accuracy, balanced accuracy, class-rank MAE, quadratic weighted kappa, within-one-class accuracy and per-class precision/recall/F1/support are saved. Undefined per-class values, balanced accuracy when a true class is absent, and undefined kappa are null with reasons in JSON (blank in CSV). Fold summaries include defined-score counts, means/SD, pooled OOF scores and paired fold differences. Class-rank MAE is not Traffic Index MAE. Fold SD is descriptive; no independent-sample significance claim or probability calibration claim is made. Actual results generate an interpretation that states when the ordinal MLP loses to a conventional or binned-regression model.
+
+### Publish and run manually
+
+1. Review `git status` and `git diff`. Stage only `README.md`, `src/atlus/ordinal_models.py`, `src/atlus/ordinal_experiment.py`, `tests/test_ordinal_experiment.py` and `notebook/03_graph_ordinal_traffic_index.ipynb`. Commit and push yourself to the branch selected by `REPO_REF` (default `main`); no automatic publishing occurs. Existing requirements and Git ignore rules already cover this experiment.
+2. Copy the complete prepared input dataset to `/content/drive/MyDrive/atlus/dataset`. For historical comparisons, copy the complete prior runs to `outputs/graph_features/run_9d6a95d3a722` and `outputs/graph_gnn/run_5e60206772ed` under that dataset. Partial review exports are insufficient for direct comparison.
+3. Open the Colab link, optionally select GPU, review the settings near the top and run cells in order: runtime/source/dependencies, Drive validation, cohort/cache audit, label explanation, outer evaluation, diagnostics, final models, inference/reload. CPU is supported. Existing Colab torch/CUDA is preserved; install only `requirements-graph-features.txt`. PyTorch Geometric is not required.
+4. `SEED=42`, `CV_FOLDS=5`, five quantile classes, `BATCH_SIZE=16`, `MAX_EPOCHS=300`, `PATIENCE=30`, and `CENTRALITY_SAMPLES=128` are the defaults. `RUN_FULL=False` performs preparation only. The checkout lives at `/content/atlus`; wrong remotes/refs or local changes cause a clear error without reset/deletion.
+
+Every generated experiment artifact goes under **`/content/drive/MyDrive/atlus/dataset/outputs/graph_ordinal/<run_id>/`**, locally **`dataset/outputs/graph_ordinal/<run_id>/`**. Source datasets stay trackable and generated outputs remain ignored. `run.json` locks settings, source commit/dirty status, code fingerprints, packages, input hashes and prior references. `preparation/` contains audit/exclusions, feature schema/order/quality, raw features, graph audits, cache provenance, prepared provenance, common manifest/folds and old-result compatibility. Each `fold_N/` contains inner/stopping assignments, every cutpoint set, class counts, selections, model artifacts, histories and OOF rows. `reports/` contains fold/pooled/per-class metrics, comparisons, paired differences, cutpoint/class distributions, ordered raw/normalized confusion matrices, recall, rank/error plots, extreme-level errors, largest errors and predicted frequencies. `final/` contains all six deployment classifiers, frozen label cutpoints, mode/median selections and save/reload checks. The notebook also checks a fresh Python process.
+
+Resume unchanged source/data/settings/packages/prior references with `RESUME_RUN=True`. Completed preparation/folds/reports/final models are checksum-verified; interrupted phases restart, rather than resuming individual epochs. Changed automatic fingerprints select a separate directory. A mismatched explicit `RUN_ID`, stale cache or modified completed artifact fails. For a fresh run set `RESUME_RUN=False`, `RUN_ID=None`. Never edit fingerprints to force compatibility. Old feature caches are reused only after per-city schema/code/package/graph/hash/sample/seed checks; rejected old caches are reported and extracted afresh inside the new run.
+
+### Offline graph-only category inference
+
+Final models use the deterministic mode of inner-selected conventional parameters and median selected neural epochs (rounded down, minimum one). Keep the recorded source/package versions and complete `final/` folder. Only load trusted estimator artifacts.
+
+```python
+from atlus.ordinal_models import predict_traffic_level_from_graph_features
+
+model_dir = "dataset/outputs/graph_ordinal/<run_id>/final"
+# Existing-city fitted-model demonstration, not independent evaluation.
+result = predict_traffic_level_from_graph_features(
+    "dataset/roads/jakarta__indonesia.graphml", model_dir, "ordinal_mlp")
+print(result)  # class_id/name, ordered five probabilities/names, frozen label cutpoints
+
+# New comparable main-road GraphML, offline after dependencies/artifacts are available:
+result = predict_traffic_level_from_graph_features("new_city.graphml", model_dir)
+```
+
+Inference loads one compatible directed EPSG:4326 graph with x/y node coordinates and finite positive lengths in metres, extracts the saved features and applies fitted preprocessing. It requires no traffic CSV, identity, demographics or online lookup. It predicts a relative category, not an exact numeric Traffic Index; the existing regression APIs remain available separately. A fresh-process example, with `src` on `PYTHONPATH`:
+
+```powershell
+python -c "from atlus.ordinal_models import predict_traffic_level_from_graph_features as p; print(p('new_city.graphml', 'dataset/outputs/graph_ordinal/<run_id>/final'))"
+```
+
+For local notebook execution, use the repository root, `DATASET_ROOT="dataset"`, `OUTPUT_ROOT="dataset/outputs/graph_ordinal"`, and set previous paths to the local runs. Install a suitable PyTorch build first and `python -m pip install -r requirements-graph-features.txt`. Alternatively call `start_ordinal_experiment` and `run_ordinal_experiment` from `atlus.ordinal_experiment`. Run synthetic checks with `$env:PYTHONPATH="src"; python -m unittest discover -s tests -p test_ordinal_experiment.py -v`. Full city training is intentionally left for the actual experiment.
+
+Common fixes:
+
+- **Missing source/ref:** manually publish the new files and select the correct branch/tag; the Colab link works after publication.
+- **Missing input:** copy `traffic_index.csv`, `roads/`, `raw/`, and the complete `processed/` directory, including provenance.
+- **Stale prepared provenance:** review changes, explicitly rebuild preparation using the earlier command, and copy refreshed data to Drive. Do not edit its fingerprints.
+- **Incompatible old features/results:** inspect `preparation/cache_provenance.json` and `previous_comparisons.json`. Restore complete original runs for controlled reuse. Invalid old features are re-extracted; mismatched OOF rows remain historical only.
+- **Stale current run/model or reload package mismatch:** restore recorded inputs/source/versions or start a fresh directory. Do not overwrite a completed incompatible run.
+- **Missing dependencies:** install the feature requirements; install a suitable torch build locally, preserving Colab's existing matched torch/CUDA.
+- **Insufficient groups/classes or duplicate quantiles:** inspect the saved city/split/cutpoint records and review the data explicitly. The experiment does not retry seeds or quietly alter the five-class task.
