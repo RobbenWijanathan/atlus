@@ -16,6 +16,10 @@ desktop.ini
 # Version the dataset inputs and prepared tables; keep generated runs local/on Drive.
 /dataset/*
 !/dataset/traffic_index.csv
+!/dataset/numbeo_traffic_index.csv
+!/dataset/city_catalog.csv
+!/dataset/README.md
+!/dataset/reports/
 !/dataset/roads/
 !/dataset/raw/
 !/dataset/processed/

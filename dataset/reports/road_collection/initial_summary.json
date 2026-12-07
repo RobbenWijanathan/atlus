@@ -1,0 +1,20 @@
+{
+  "updated_utc": "2026-12-07T15:13:37.432900+00:00",
+  "source": "numbeo_traffic_index.csv",
+  "source_sha256": "c0657cd6820058ff0c50bfb792a3100c113473b069c28ef03ded8348fe23e242",
+  "supplied_records": 342,
+  "valid_road_and_label_records": 202,
+  "valid_road_records": 202,
+  "valid_label_records": 342,
+  "missing_road_records": 140,
+  "invalid_road_records": 0,
+  "unresolved_location_records": 0,
+  "complete": false,
+  "preserved_extra_graphs": [
+    "lagos__nigeria.graphml"
+  ],
+  "failures": {},
+  "boundary_note": "Established 20 km by 20 km city-centre sample, not a full urban extent or administrative polygon. Existing smaller coverage is preserved.",
+  "validation_version": "urban_major_validation_v1",
+  "matching_review_note": "Seoul country alias and documented Anchorage urban-centre override resolved without modifying any existing graph."
+}

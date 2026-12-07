@@ -1,0 +1,18 @@
+city_id,worldcity_id,country,region,longitude,latitude,evidence
+astana_nur_sultan__kazakhstan,1398516045,Kazakhstan,,,,Supplied Astana (Nur-Sultan) alias; worldcities Astana in Nur-Sultan Kazakhstan
+hanover__germany,1276457707,Germany,,,,English Hanover is worldcities Hannover Lower Saxony Germany
+jeddah_jiddah__saudi_arabia,1682926944,Saudi Arabia,,,,Supplied Jeddah (Jiddah) alias; worldcities Jeddah Saudi Arabia
+kiev_kyiv__ukraine,1804382913,Ukraine,,,,Supplied Kiev (Kyiv) alias; worldcities Kyiv Ukraine
+krakow_cracow__poland,1616172264,Poland,,,,Supplied Krakow (Cracow) alias; worldcities Krakow Poland
+newcastle_upon_tyne__united_kingdom,1826292220,United Kingdom,,,,worldcities Newcastle in Newcastle upon Tyne United Kingdom; excludes Australian and South African namesakes
+nizhny_novgorod__russia,1643012126,Russia,,,,Transliteration alias Nizhniy Novgorod in Nizhegorodskaya Oblast Russia
+odessa_odesa__ukraine,1804178102,Ukraine,,,,Supplied Odessa (Odesa) alias; worldcities Odesa Ukraine
+port_elizabeth__south_africa,1710000082,South Africa,,,,Port Elizabeth also named Gqeberha; selected country-qualified coastal city point -33.9581 25.6000; duplicate worldcities record 1710918997 is at -33.9180 25.5701
+queretaro_santiago_de_queretaro__mexico,1484604775,Mexico,,,,Supplied Queretaro (Santiago de Queretaro) alias; worldcities Queretaro in Queretaro Mexico
+rostov_on_don_rostov_na_donu__russia,1643013518,Russia,,,,worldcities Rostov in Rostovskaya Oblast Russia on the Don; excludes Rostov in Yaroslavskaya Oblast
+saint_louis__mo__united_states,1840001651,United States,MO,,,Saint Louis is worldcities St. Louis Missouri United States
+tel_aviv_yafo__israel,1376401542,Israel,,,,Tel Aviv-Yafo is worldcities Tel Aviv Israel
+the_hague_den_haag__netherlands,1528799905,Netherlands,,,,Supplied The Hague (Den Haag) alias; worldcities The Hague Netherlands
+leuven__belgium,,Belgium,,4.70078,50.87967,https://www.geonames.org/2792483/leuven.html ; Leuven Flanders Belgium; absent from supplied worldcities; excludes Louvain-la-Neuve
+pattaya__thailand,,Thailand,,100.88333,12.93333,https://www.geonames.org/1614295/pattaya.html ; Pattaya Chon Buri Thailand; absent from supplied worldcities
+anchorage__ak__united_states,,United States,AK,-149.9003,61.2181,Existing reviewed urban-centre override; Alaska DCRA Anchorage community profile reproduced at https://dec.alaska.gov/media/4674/2014-spenardareawidepacp1.pdf ; municipality centroid lies 43 km from urban centre

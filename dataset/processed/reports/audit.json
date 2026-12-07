@@ -1,6 +1,6 @@
 {
-  "graph_cities": 203,
-  "groups": 195,
+  "graph_cities": 342,
+  "groups": 334,
   "raw_rows": {
     "city_quality_of_life.csv": 305,
     "ghs_urban.csv": 11422,
@@ -16,23 +16,25 @@
     "worldcities": 50250,
     "city_quality_of_life": 305
   },
-  "quality_matches": 194,
+  "quality_matches": 302,
   "world_matches": {
-    "matched": 202,
+    "matched": 313,
+    "unmatched": 28,
     "point_outside_crop": 1
   },
-  "reviewed_context_matches": 190,
-  "context_complete_cities": 190,
+  "reviewed_context_matches": 189,
+  "context_complete_cities": 189,
   "graph_only_exclusions": 0,
-  "context_exclusions": 13,
+  "context_exclusions": 153,
   "context_exclusion_reasons": {
+    "No reviewed geographic GHSL match": 140,
     "Unapproved: unmatched: corresponding GHSL polygon is invalid or unavailable; no new polygon supplied for re-review": 9,
     "Unapproved: unmatched: verification point exceeds 2 km polygon tolerance or map does not intersect; no new polygon supplied for re-review": 2,
     "Unapproved: unmatched: no name/country or geographic candidate; no new polygon supplied for re-review": 1,
     "Unapproved: Override failed geographic check: corresponding GHSL polygon is invalid or unavailable; no new polygon supplied for re-review": 1
   },
   "shared_urban_centres": 4,
-  "historical_splits_checked": true,
+  "historical_splits_checked": false,
   "split_conflict_cities": 0,
   "iso2_NA_preserved": 36,
   "world_population_missing": 424,
@@ -41,8 +43,8 @@
   "ghsl_rows_with_review_flags": 266,
   "invalid_ghsl_numeric_rows": 0,
   "traffic_index_range": [
-    69.6,
-    348.5
+    47.8,
+    327.6
   ],
   "repeated_ghsl_country_name_rows": 354,
   "quality_zero_cities": [

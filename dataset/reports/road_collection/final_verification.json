@@ -1,0 +1,26 @@
+{
+  "verified_utc": "2026-12-07T15:55:56.401342+00:00",
+  "complete": true,
+  "supplied_city_records": 342,
+  "valid_matching_road_and_traffic_pairs": 342,
+  "missing_cities": [],
+  "unresolved_road_failures": {},
+  "new_city_graphs": 140,
+  "preserved_original_graphs": 203,
+  "preserved_extra_legacy_graphs": [
+    "lagos__nigeria.graphml"
+  ],
+  "prepared_manifest_rows": 342,
+  "prepared_geographic_groups": 334,
+  "source_preserved_byte_for_byte": true,
+  "labels_match_supplied_strings_exactly": true,
+  "osmnx_loads_passed": 342,
+  "unit_tests_passed": {
+    "collector": 16,
+    "metadata_preparation": 8,
+    "graph_dataset": 6
+  },
+  "legacy_splits_preserved": "raw/legacy_splits.csv",
+  "legacy_splits_reused": false,
+  "scope": "Established 10 km half-width urban-centre main-road crops; not official complete urban-area boundaries."
+}

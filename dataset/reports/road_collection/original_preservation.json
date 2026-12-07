@@ -1,0 +1,20 @@
+{
+  "checked_utc": "2026-12-07T15:51:11.723176+00:00",
+  "original_graphs": 203,
+  "unchanged_original_graphs": 203,
+  "changed_original_graphs": [],
+  "raw_source_checks": {
+    "raw/city_quality_of_life.csv": true,
+    "raw/ghs_urban.csv": true,
+    "raw/worldcities.csv": true
+  },
+  "legacy_traffic_backup_matches_original_sha256": true,
+  "all_342_labels_exactly_match_supplied_source": true,
+  "source_sha256": "c0657cd6820058ff0c50bfb792a3100c113473b069c28ef03ded8348fe23e242",
+  "legacy_processed_archive": "outputs/road_collection/legacy_processed",
+  "legacy_processed_archive_validated": true,
+  "new_road_files": 140,
+  "legacy_splits_backup": "raw/legacy_splits.csv",
+  "legacy_splits_preserved_sha256": "b7bb087ef0ad88d38bac0e7928e3c17fc37d0dc70cc0a452af95c755b1f822c5",
+  "legacy_splits_note": "Original 203-city cohort; incompatible with the new 342-city cohort; no new splits generated."
+}

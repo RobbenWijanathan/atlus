@@ -4,10 +4,12 @@ The main research question is whether a city's **main-road network graph** can p
 
 ## Data layout
 
+The supplied `dataset/numbeo_traffic_index.csv` defines the authoritative **342-city** cohort. All 342 supplied traffic labels now have validated matching road graphs, and `processed/` has been rebuilt for this cohort. See [dataset collection instructions](dataset/README.md) for the resumable OSM scraper, commentable city queue, strict urban major-road scope, original-data backups, and coverage reports. `dataset/traffic_index.csv` always retains every supplied record, including explicit paths if a graph later goes missing; `dataset/reports/road_collection/summary.json` records current coverage. Historical experiment counts below describe the older cohort. Its original split assignments are preserved in `dataset/raw/legacy_splits.csv` and cannot be reused unchanged for 342 cities.
+
 | Path | Purpose |
 | --- | --- |
 | `dataset/roads/` | Existing cropped, directed city road GraphML files |
-| `dataset/traffic_index.csv` | Original city labels, Traffic Index values, and relative graph paths |
+| `dataset/traffic_index.csv` | All 342 supplied city labels, exact Traffic Index values, stable IDs, and relative graph paths |
 | `dataset/raw/` | The three source CSVs, preserved byte-for-byte |
 | `dataset/processed/city_manifest.csv` | One row per graph, with stable city ID, target, grouping and matching metadata |
 | `dataset/processed/context_features.csv` | Explicit complete-case context cohort: city ID and two numeric predictors |
@@ -242,7 +244,7 @@ This experiment asks whether main-road structure distinguishes cities with relat
 | 3 | High |
 | 4 | Very high |
 
-The source remains `traffic_index.csv` (`City`, `Traffic Index`, `graph_file`), aligned to `processed/city_manifest.csv` by stable city ID. Original continuous targets, GraphML files, regression APIs, executed notebooks 01/02 and old results remain separate and unchanged. The checked local inputs contain **203 cities, 195 geographic groups and 47 graph features**, with no difference from the anticipated counts. Eligibility and extraction exclusions are always audited again at runtime.
+The source is `traffic_index.csv` (`City`, `Traffic Index`, `graph_file`), aligned to `processed/city_manifest.csv` by stable city ID. The recorded historical run used **203 cities, 195 geographic groups and 47 graph features**. Its executed notebooks and results remain preserved. The authoritative 342-city refresh changes the cohort and some source labels, with the original table backed up in `raw/legacy_traffic_index.csv`; rebuild preparation and start compatible new experiments before using it. Eligibility and extraction exclusions are always audited again at runtime.
 
 `src/atlus/ordinal_models.py` implements cutpoints, probability checks, both neural heads, metrics and offline inference. `ordinal_experiment.py` reuses existing extraction/preprocessing/fold/seal helpers. This is **graph-feature ordinal classification**, not a GNN. Only the 47 explicit graph columns enter predictors. Absolute coordinates, city/country/IDs/groups, population/GHSL values, survey indices, ranks, targets and class labels cannot enter X. Coordinates support graph measurement/validation only. No target-driven feature expansion is performed.
 
