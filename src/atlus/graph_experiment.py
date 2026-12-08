@@ -99,6 +99,87 @@ def inner_split(train, seed, fraction):
     return fit, stop
 
 
+def find_compatible_run(root, kind, manifest, settings):
+    """Find the newest matching run by provenance, never by model performance."""
+    columns = ["city_id", "graph_path", "graph_sha256", "traffic_index", "split_group"]
+    expected = manifest[columns].sort_values("city_id").reset_index(drop=True)
+    expected_folds = make_folds(expected, settings["cv_folds"])
+    candidates = sorted((Path(root) / "outputs" / kind).glob("*/run.json"),
+                        key=lambda p: (p.stat().st_mtime_ns, str(p)), reverse=True)
+    for config_path in candidates:
+        directory = config_path.parent
+        try:
+            config = json.loads(config_path.read_text())
+            for table in (pd.DataFrame(config["manifest"]),
+                          pd.read_csv(directory / "comparison_manifest.csv", keep_default_na=False)):
+                actual = table[columns].sort_values("city_id").reset_index(drop=True)
+                if not actual.equals(expected):
+                    raise ValueError("Changed cohort, graphs, targets or groups")
+            folds = pd.read_csv(directory / "folds.csv", keep_default_na=False)
+            folds = folds[expected_folds.columns].sort_values("city_id").reset_index(drop=True)
+            if not folds.equals(expected_folds):
+                raise ValueError("Different outer folds")
+            if any(config["settings"][key] != settings[key] for key in ("seed", "inner_fraction")):
+                continue
+            return directory
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    return None
+
+
+def enforce_shared_protocol(experiment, expected_cities):
+    """Require the full labeled cohort and persist identical folds for all notebooks."""
+    root, run = experiment["root"], experiment["run"]
+    manifest = align_manifest(root, pd.read_csv(root / "processed/city_manifest.csv", keep_default_na=False))
+    rows, settings = experiment["cohort"], experiment["settings"]
+    if len(manifest) != expected_cities:
+        raise ValueError(f"Expected {expected_cities} labeled cities, found {len(manifest)}; copy the updated dataset folder.")
+    actual = rows[manifest.columns].sort_values("city_id").reset_index(drop=True)
+    if not actual.equals(manifest):
+        raise ValueError("Full-cohort comparison requires every labeled city with unchanged targets/graphs/groups; inspect exclusions.csv.")
+    folds = make_folds(manifest, settings["cv_folds"])
+    actual_folds = experiment["folds"][folds.columns].sort_values("city_id").reset_index(drop=True)
+    if not actual_folds.equals(folds) or folds.fold.nunique() != settings["cv_folds"]:
+        raise ValueError("Outer folds differ from the shared full-cohort protocol; use matching settings and previous runs.")
+    protocol = dict(version="full_cohort_group_cv_v1", manifest=manifest.to_dict("records"),
+        folds=folds.to_dict("records"), seed=settings["seed"], inner_fraction=settings["inner_fraction"],
+        sklearn=importlib.metadata.version("scikit-learn"),
+        evaluation="Internal group CV; no untouched test set; all preprocessing/selection is training-only")
+    directory = root / "outputs/comparison" / ("protocol_" + fingerprint(protocol)[:12])
+    directory.mkdir(parents=True, exist_ok=True)
+    lock_json(directory / "protocol.json", protocol)
+    folds.to_csv(directory / "folds.csv", index=False)
+    stopping = []
+    for fold in sorted(folds.fold.unique()):
+        train = manifest.loc[folds.fold.ne(fold)]
+        fit, _ = inner_split(train, settings["seed"] + int(fold), settings["inner_fraction"])
+        fit_ids = set(fit.city_id)
+        stopping.extend(dict(city_id=row.city_id, split_group=row.split_group, outer_fold=int(fold),
+                             role="fit" if row.city_id in fit_ids else "early_stop")
+                        for row in train.itertuples())
+    pd.DataFrame(stopping).to_csv(directory / "stopping_splits.csv", index=False)
+    lock_json(run / "comparison_protocol.json", dict(protocol_id=directory.name, **protocol))
+    print(f"Shared protocol: {len(rows)} cities, {rows.split_group.nunique()} groups, {folds.fold.nunique()} folds ({directory.name})")
+    return directory
+
+
+def write_regression_interpretation(summary, rows, run, neural):
+    """Write conclusions only from this run's out-of-fold results."""
+    ranked = summary.sort_values("mae_mean")
+    best = ranked.index[0]
+    lines = [f"Evaluated {len(rows)} cities in {rows.split_group.nunique()} geographic groups using internal group CV.",
+             f"{best} has the lowest mean fold MAE: {ranked.iloc[0].mae_mean:.2f} Traffic Index units."]
+    score = summary.loc[neural, "mae_mean"]
+    for name in summary.index:
+        if name != neural:
+            other = summary.loc[name, "mae_mean"]
+            relation = "lower than" if score < other else "higher than" if score > other else "equal to"
+            lines.append(f"{neural} mean fold MAE ({score:.2f}) is {relation} {name} ({other:.2f}).")
+    lines.extend(["MAE/RMSE are in original Traffic Index units; R² can be negative. Pooled OOF scores and mean fold scores use different weighting. Fold SD is descriptive; folds are not independent samples.",
+        "These are new estimates for the expanded cohort. Older-cohort scores cannot establish improvement. Road crops and city-wide labels differ in coverage and dates; travel demand and public transport are unobserved. Final fitted-all models have no independent test score."])
+    (Path(run) / "interpretation.md").write_text("\n\n".join(lines) + "\n", encoding="utf-8")
+
+
 def metrics(actual, predicted):
     if not np.isfinite(predicted).all():
         raise ValueError("Nonfinite predictions")
@@ -300,6 +381,7 @@ def run_experiment(experiment):
             rule="Median inner-selected epochs, refit on all retained cities; this fit has no independent evaluation"))
         seal(final)
     diagnostic_plots(rows, predictions, summary, run)
+    write_regression_interpretation(summary, rows, run, "gnn")
     print(summary.round(3).to_string())
     if any(summary.loc["gnn", "mae_mean"] >= summary.loc[name, "mae_mean"] for name in MODELS[:-1]):
         print("The GNN did not beat every baseline in internal CV. Learned topology has not demonstrated added value over any baseline it failed to beat.")
@@ -339,7 +421,7 @@ def diagnostic_plots(rows, predictions, summary, run):
     plt.close(fig)
     fig, ax = plt.subplots(figsize=(7, 3.5))
     ax.bar(summary.index, summary.mae_mean, yerr=summary.mae_std, capsize=4, color="steelblue")
-    ax.set(ylabel="CV MAE (Traffic Index units)", title="Internal group CV: mean ± fold SD")
+    ax.set(ylabel="CV MAE (Traffic Index units)", title=f"Internal group CV: {len(rows)} cities; mean ± fold SD")
     fig.tight_layout()
     fig.savefig(plots / "model_comparison.png", dpi=150)
     plt.close(fig)

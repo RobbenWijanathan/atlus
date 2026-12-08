@@ -20,6 +20,16 @@ The supplied `dataset/numbeo_traffic_index.csv` defines the authoritative **342-
 
 Road GraphML files, original source CSVs, target labels and prepared tables are tracked in Git alongside the source code. Model artifacts, caches, generated outputs and temporary environments remain ignored, including everything in `dataset/outputs/`. Colab reads the same dataset structure from Drive at `/content/drive/MyDrive/atlus/dataset`.
 
+## Rerun all three experiments on 342 cities
+
+Use the [notebook guide](notebook/README.md) and run **01 → 02 → 03** in fresh Colab runtimes after publishing the updated notebooks and source to GitHub. Copy this project's complete `dataset/` folder to `MyDrive/atlus/dataset`; the default Drive paths are unchanged. Preparation already describes the expanded cohort.
+
+All notebooks require **342 labeled cities (334 geographic groups)** and verify identical five-fold geographic assignments, seed 42 and a 20% group-disjoint neural stopping split. Shared manifests/outer folds/inner assignments are recorded in `dataset/outputs/comparison/`. Every labeled city must survive validation before training. Missing population/context and undefined numeric graph statistics do not remove cities; imputation, scaling, tuning and ordinal cutpoints stay inside training partitions.
+
+Original models, features, tuning grids and scoring rules are retained. Optional previous-run settings now default to `"auto"`: discover the newest run matching the complete cohort, targets, graph hashes, groups, folds and split settings, never the best score. Old-cohort runs are skipped. Pin an exact compatible path for repeat comparisons. No old predictions are reduced to a city intersection.
+
+Older notebook outputs have been cleared. New runs regenerate all metrics, diagnostics and interpretations; no 342-city performance is claimed before execution. Changed data/source fingerprints create separate run directories without overwriting old results. Regression MAE/RMSE and class-rank MAE have different units; cross-approach category comparisons bin compatible continuous OOF predictions using the classifier's training-only cutpoints. These remain internal development estimates, not an untouched test set.
+
 ## Prepare or refresh the tables
 
 From the repository root in PowerShell:
@@ -171,7 +181,7 @@ Then run the notebook locally from the repository root with `DATASET_ROOT="datas
 
 [Open experiment 02 in Colab](https://colab.research.google.com/github/RobbenWijanathan/atlus/blob/main/notebook/02_graph_features_traffic_index.ipynb)
 
-This second notebook converts each main-road GraphML into **47 predefined graph statistics**, then compares mean/median, tuned Ridge, tuned ExtraTrees and a small feedforward MLP. It is graph-feature regression. The original executed GNN notebook, source and results are preserved.
+This second notebook converts each main-road GraphML into **47 predefined graph statistics**, then compares mean/median, tuned Ridge, tuned ExtraTrees and a small feedforward MLP. It is graph-feature regression. The GNN approach is unchanged; previous run directories remain available, while notebook outputs are cleared for rerunning.
 
 Source is in `graph_statistics.py`, `feature_models.py`, and `feature_experiment.py` under `src/atlus/`. The feature dictionary includes formulas, units, representations, transforms, missing rules and approximation definitions; it is saved with every run. Only the declared feature columns enter any estimator. City IDs, absolute coordinates, survey/demographic fields and grouping metadata do not enter X.
 
@@ -194,12 +204,12 @@ The MLP has hidden layers of 32 and 16 units, ReLU, dropout 0.1, L1 regression l
 To run:
 
 1. Publish the new notebook, three modules, `requirements-graph-features.txt`, tests and README to the configured GitHub branch manually. Review changes, then commit and push; no training artifacts belong in that commit.
-2. Copy the complete prepared dataset to `MyDrive/atlus/dataset`. Keep the previous GNN run in its existing Drive `dataset/outputs/graph_gnn/run_5e60206772ed/` directory for the controlled comparison.
+2. Copy the complete prepared dataset to `MyDrive/atlus/dataset`. Run notebook 01 on the expanded cohort first if you want its matching GNN predictions included; automatic discovery reads its Drive `dataset/outputs/graph_gnn/<run_id>/` directory.
 3. Open the Colab link above and review the first settings cell. CPU is supported; GPU is optional. The install cell preserves Colab's torch/CUDA and does not require PyTorch Geometric.
 4. Run cells in order. `RUN_FULL=False` validates/extracts features without fitting models. Extraction is cached one city at a time, with progress messages.
 5. Read `model_comparison.csv`, paired fold differences, high/low-target bias, errors, and diagnostic plots. All generated files persist in **`MyDrive/atlus/dataset/outputs/graph_features/<run_id>/`**.
 
-When available, previous GNN input manifests/folds are checked for the same city IDs, graph hashes, targets and geographic groups. Compatible outer folds are reused. Its saved GNN OOF predictions enter the comparison only for the same full training/evaluation cohort and folds. Changed exclusions disable that direct comparison. Missing old artifacts produce a documented new deterministic group protocol; incompatible present artifacts raise an error. Set `PREVIOUS_GNN_RUN=None` explicitly to establish a new protocol after reviewing incompatibility. Historical notebook scores are never hardcoded into current results.
+Previous GNN input manifests/folds must match all city IDs, graph hashes, targets, geographic groups and split settings. Its saved OOF predictions enter comparison only for the same full training/evaluation cohort and folds. With `PREVIOUS_GNN_RUN="auto"`, incompatible old cohorts are skipped; an explicitly supplied incompatible path raises an error. Missing artifacts use the same deterministic full-cohort folds without a GNN comparison. Set `PREVIOUS_GNN_RUN=None` to disable optional reuse. Historical notebook scores are never hardcoded into current results.
 
 These are iterative internal development estimates on previously inspected cities. Fold SD is descriptive, not a significance test. Exploratory tree permutation importance is computed on each outer validation fold but is not used to select features; correlated columns can obscure importance and no causal claim follows. Keep extreme/high-traffic cities even if prediction is poor. Report honestly whether the MLP beats conventional models; independent confirmation requires new cities or a separately justified design.
 
@@ -244,7 +254,7 @@ This experiment asks whether main-road structure distinguishes cities with relat
 | 3 | High |
 | 4 | Very high |
 
-The source is `traffic_index.csv` (`City`, `Traffic Index`, `graph_file`), aligned to `processed/city_manifest.csv` by stable city ID. The recorded historical run used **203 cities, 195 geographic groups and 47 graph features**. Its executed notebooks and results remain preserved. The authoritative 342-city refresh changes the cohort and some source labels, with the original table backed up in `raw/legacy_traffic_index.csv`; rebuild preparation and start compatible new experiments before using it. Eligibility and extraction exclusions are always audited again at runtime.
+The source is `traffic_index.csv` (`City`, `Traffic Index`, `graph_file`), aligned to `processed/city_manifest.csv` by stable city ID. The recorded historical run used **203 cities, 195 geographic groups and 47 graph features**. Previous run directories remain available, while notebook outputs have been cleared. The current prepared data covers 342 cities and 334 groups; the original target table is backed up in `raw/legacy_traffic_index.csv`. All three notebooks validate the complete new cohort at runtime.
 
 `src/atlus/ordinal_models.py` implements cutpoints, probability checks, both neural heads, metrics and offline inference. `ordinal_experiment.py` reuses existing extraction/preprocessing/fold/seal helpers. This is **graph-feature ordinal classification**, not a GNN. Only the 47 explicit graph columns enter predictors. Absolute coordinates, city/country/IDs/groups, population/GHSL values, survey indices, ranks, targets and class labels cannot enter X. Coordinates support graph measurement/validation only. No target-driven feature expansion is performed.
 
@@ -268,8 +278,8 @@ Macro-F1 is primary, averaging fixed labels 0..4 with zero contributions for und
 
 ### Publish and run manually
 
-1. Review `git status` and `git diff`. Stage only `README.md`, `src/atlus/ordinal_models.py`, `src/atlus/ordinal_experiment.py`, `tests/test_ordinal_experiment.py` and `notebook/03_graph_ordinal_traffic_index.ipynb`. Commit and push yourself to the branch selected by `REPO_REF` (default `main`); no automatic publishing occurs. Existing requirements and Git ignore rules already cover this experiment.
-2. Copy the complete prepared input dataset to `/content/drive/MyDrive/atlus/dataset`. For historical comparisons, copy the complete prior runs to `outputs/graph_features/run_9d6a95d3a722` and `outputs/graph_gnn/run_5e60206772ed` under that dataset. Partial review exports are insufficient for direct comparison.
+1. Review `git status` and `git diff`, then publish the updated notebooks, source, configuration and requirements to the branch selected by `REPO_REF` (default `main`). Keep the same revision across the three runs.
+2. Copy the complete prepared input dataset to `/content/drive/MyDrive/atlus/dataset`. Run notebooks 01 and 02 first to include their matching 342-city predictions and feature caches. Automatic discovery reads their complete `outputs/graph_gnn/<run_id>/` and `outputs/graph_features/<run_id>/` directories. Older-cohort results are skipped; partial exports are insufficient for direct comparison.
 3. Open the Colab link, optionally select GPU, review the settings near the top and run cells in order: runtime/source/dependencies, Drive validation, cohort/cache audit, label explanation, outer evaluation, diagnostics, final models, inference/reload. CPU is supported. Existing Colab torch/CUDA is preserved; install only `requirements-graph-features.txt`. PyTorch Geometric is not required.
 4. `SEED=42`, `CV_FOLDS=5`, five quantile classes, `BATCH_SIZE=16`, `MAX_EPOCHS=300`, `PATIENCE=30`, and `CENTRALITY_SAMPLES=128` are the defaults. `RUN_FULL=False` performs preparation only. The checkout lives at `/content/atlus`; wrong remotes/refs or local changes cause a clear error without reset/deletion.
 

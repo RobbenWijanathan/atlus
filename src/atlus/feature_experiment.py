@@ -19,7 +19,8 @@ from sklearn.pipeline import Pipeline
 from .data import file_hash, fingerprint, write_json
 from .feature_models import FeaturePreprocessor, predict_mlp, save_feature_model, train_mlp
 from .graph_data import GraphValidationError, align_manifest
-from .graph_experiment import inner_split, lock_json, make_folds, metrics, prediction_table, seal, source_info, verify_seal
+from .graph_experiment import (find_compatible_run, inner_split, lock_json, make_folds, metrics,
+                               prediction_table, seal, source_info, verify_seal, write_regression_interpretation)
 from .graph_statistics import (FEATURE_NAMES, cached_features, extraction_code_hash, extraction_versions,
                                feature_matrix, feature_schema)
 from .prepare_data import load_prepared_dataset
@@ -140,7 +141,7 @@ def start_feature_experiment(dataset_root, output_root=None, settings=None, resu
         raise ValueError("Invalid importance/inner-split settings")
     manifest = align_manifest(root, load_prepared_dataset(root))
     if previous_gnn_run == "auto":
-        previous_gnn_run = root / "outputs/graph_gnn/run_5e60206772ed"
+        previous_gnn_run = find_compatible_run(root, "graph_gnn", manifest, settings)
     prior_folds, prior_predictions, prior_info = previous_gnn(manifest, previous_gnn_run, settings["cv_folds"])
     if device is None:
         try:
@@ -359,6 +360,7 @@ def run_feature_experiment(experiment):
             rule="MLP median inner-selected epochs; conventional model parameters use mode of inner selections; no independent evaluation of final fitted-all models"))
         seal(final)
     diagnostic_plots(experiment, predictions, summary)
+    write_regression_interpretation(summary, rows, run, "mlp")
     print(summary.round(3).to_string())
     print("These are internal development estimates. Read paired errors and all baselines; improvement is not assumed.")
     return summary, predictions
@@ -395,7 +397,7 @@ def diagnostic_plots(experiment, predictions, summary):
     plt.close(fig)
     fig, ax = plt.subplots(figsize=(9, 4))
     ax.bar(summary.index, summary.mae_mean, yerr=summary.mae_std, capsize=4, color="steelblue")
-    ax.set(ylabel="CV MAE (Traffic Index units)", title="Internal group CV: mean +/- fold SD")
+    ax.set(ylabel="CV MAE (Traffic Index units)", title=f"Internal group CV: {len(experiment['cohort'])} cities; mean +/- fold SD")
     fig.tight_layout()
     fig.savefig(plots / "model_comparison.png", dpi=150)
     plt.close(fig)

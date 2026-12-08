@@ -23,7 +23,7 @@ from .data import file_hash, fingerprint, write_json
 from .feature_experiment import check_predictions, feature_quality, packages, validate_folds
 from .feature_models import FeaturePreprocessor
 from .graph_data import GraphValidationError, align_manifest
-from .graph_experiment import inner_split, lock_json, make_folds, seal, source_info, verify_seal
+from .graph_experiment import find_compatible_run, inner_split, lock_json, make_folds, seal, source_info, verify_seal
 from .graph_statistics import (FEATURE_NAMES, cached_features, extraction_code_hash,
                                extraction_versions, feature_matrix, feature_schema)
 from .ordinal_models import (CLASSIFIERS, CLASS_NAMES, LABEL_PROTOCOL, NEURAL_NAMES, class_ids,
@@ -161,11 +161,11 @@ def start_ordinal_experiment(dataset_root, output_root=None, settings=None, resu
             raise ValueError(f"Invalid setting {name}")
     if settings["cv_folds"] < 3 or not 0 < settings["inner_fraction"] < 1:
         raise ValueError("Need at least three outer folds and a valid stopping fraction")
-    if previous_feature_run == "auto":
-        previous_feature_run = root / "outputs/graph_features/run_9d6a95d3a722"
-    if previous_gnn_run == "auto":
-        previous_gnn_run = root / "outputs/graph_gnn/run_5e60206772ed"
     manifest = align_manifest(root, load_prepared_dataset(root))
+    if previous_feature_run == "auto":
+        previous_feature_run = find_compatible_run(root, "graph_features", manifest, settings)
+    if previous_gnn_run == "auto":
+        previous_gnn_run = find_compatible_run(root, "graph_gnn", manifest, settings)
     if device is None:
         import torch
         device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -261,8 +261,8 @@ def start_ordinal_experiment(dataset_root, output_root=None, settings=None, resu
         write_json(prep / "model_definitions.json", MODEL_RULES)
         write_json(prep / "audit.json", dict(input_cities=len(manifest), cities=len(rows),
             geographic_groups=int(rows.split_group.nunique()), features=len(FEATURE_NAMES), exclusions=exclusions,
-            expected_cities=203, expected_groups=195, city_difference=len(rows)-203,
-            group_difference=int(rows.split_group.nunique())-195, outer_folds=int(folds.fold.nunique()),
+            excluded_cities=len(manifest)-len(rows), input_groups=int(manifest.split_group.nunique()),
+            outer_folds=int(folds.fold.nunique()),
             fold_source="graph_features" if prior_folds is not None else "graph_gnn" if gnn_folds is not None else "new deterministic GroupKFold",
             evaluation="Internal development estimates on previously inspected cities; no fresh untouched test"))
         rows.to_csv(prep / "comparison_manifest.csv", index=False)
@@ -549,7 +549,7 @@ def summarize_predictions(predictions, rows, run):
     pd.DataFrame(extremes).to_csv(report / "extreme_levels.csv", index=False)
     plots(predictions, rows, run, report, summary)
     ordinal = summary.loc["ordinal_mlp", "macro_f1_mean"]
-    comparisons = []
+    comparisons = [f"Evaluated {len(rows)} cities in {rows.split_group.nunique()} geographic groups using internal group CV. Older-cohort scores cannot establish improvement."]
     for name in models:
         if name != "ordinal_mlp":
             other = summary.loc[name, "macro_f1_mean"]
@@ -591,7 +591,7 @@ def plots(predictions, rows, run, report, summary):
     fig, axes = plt.subplots(1, 2, figsize=(11, 4))
     ordered = summary.sort_values("macro_f1_mean")
     axes[0].barh(ordered.index, ordered.macro_f1_mean, xerr=ordered.macro_f1_std.fillna(0))
-    axes[0].set(xlabel="Macro-F1 (fold mean and SD)", xlim=(0, 1))
+    axes[0].set(xlabel="Macro-F1 (fold mean and SD)", xlim=(0, 1), title=f"{len(rows)} cities; {rows.split_group.nunique()} groups")
     for name, part in predictions.groupby("model"):
         axes[1].plot(range(5), np.bincount(part.predicted_class_id, minlength=5), marker="o", label=name)
     axes[1].set(xlabel="Predicted class", ylabel="OOF cities", xticks=range(5))

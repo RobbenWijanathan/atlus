@@ -10,7 +10,7 @@ from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg, NavigationToolb
 from matplotlib.figure import Figure
 
 
-DEFAULT_GRAPH = Path(__file__).resolve().parents[1] / "dataset/roads/bandung__indonesia.graphml"
+DEFAULT_GRAPH = Path(__file__).resolve().parents[1] / "dataset/roads/richmond__va__united_states.graphml"
 
 
 def draw_graph(path, axes):
