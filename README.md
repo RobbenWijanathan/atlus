@@ -1,6 +1,46 @@
-# Atlus: Traffic Index from city road graphs
+# Atlus: Road Networks and Commuting
 
-The main research question is whether a city's **main-road network graph** can predict its original numeric **Traffic Index**. Population context is prepared separately for optional comparisons; the primary graph-only dataset keeps every valid graph/target pair.
+Atlus studies which main-road network characteristics are associated with longer average commutes, and whether connectivity, geometry and accessibility add predictive information beyond basic network size. **Time Index (average one-way commute minutes)** is the primary target; **Traffic Index** is a reference. All predictors come from road graphs. Population and survey context support provenance/grouping only in this experiment.
+
+## Current experiment: road structure and commute time
+
+Run [04_road_structure_commute_time.ipynb](notebook/04_road_structure_commute_time.ipynb), or [open it in Colab after publishing the source](https://colab.research.google.com/github/RobbenWijanathan/atlus/blob/main/notebook/04_road_structure_commute_time.ipynb). It works independently of notebooks 01-03, which retain their original Traffic Index approaches and historical results.
+
+Both targets use all **342 cities / 334 geographic groups**, the same five outer geographic folds, seed 42 and 20% group-disjoint neural stopping splits. Targets are joined from `dataset/numbeo_traffic_index.csv` by stable city identity; existing Traffic Index values must agree with the prepared manifest. Source datasets, metadata and old results are never rewritten. Invalid graphs generate an exclusion report and stop the full-cohort comparison.
+
+| Comparison, repeated for both targets | Predictors |
+| --- | --- |
+| Training-median baseline | No learned feature relationship; fitted once per target/fold |
+| Ridge and ExtraTrees | Size only: node count, physical segment count, physical road length, covered-node hull area |
+| Ridge and ExtraTrees | All 47 existing graph measurements |
+| Small MLP | All 47 measurements; existing 32/16 architecture and training settings |
+
+The full-versus-size ablation asks whether additional engineered features add predictive information beyond four size/coverage summaries. Covered-node area is a crop proxy, not official urban area. Existing small grids are selected by inner group CV. Every fit learns its own log-transform/imputation/scaling pipeline; MLP target scaling and stopping are training-only. Final parameter modes and median epochs come from inner selections, never outer scores.
+
+**Run:** publish the updated source/notebook to the configured GitHub ref, copy this project's entire `dataset/` folder unchanged to `MyDrive/atlus/dataset`, open a fresh Colab runtime, and run all cells. CPU works; GPU is optional. Use `requirements-graph-features.txt` and preserve Colab's PyTorch/CUDA installation. No PyG dependency is needed. `RUN_FULL=False` prepares data without model training. Compatible raw-feature caches can be reused after hash/schema/code/package/sample/seed validation; historical caches are read-only.
+
+Outputs live in `dataset/outputs/commute_structure/<run_id>/` (under `/content/drive/MyDrive/atlus/` on Colab). `preparation/` stores aligned targets, raw features, quality/audit reports, cache provenance and folds. Each `fold_N/` stores common inner/stopping assignments and separate target/feature-set/model artifacts. `reports/` contains city OOF predictions, fold/pooled MAE, RMSE and R², paired ablations, held-out importance, largest errors, graph case studies, plots and an interpretation generated from actual results. `final/<target>/<feature_set>/<model>/` stores fitted models and preprocessing with correct target names/units. `fresh_process_reload.json` records the notebook's tree/MLP reload checks.
+
+MAE skill is `1 - model MAE / median-baseline MAE`, using matching validation cities. Positive values improve on the baseline; zero baseline MAE makes skill undefined. Compare targets using skill/R², not raw MAE with different units. Fold SD is descriptive, and these remain internal development estimates. Importance and ablations describe associations; correlated features, cropped main roads, label boundaries, uncertain dates, user-contributed Numbeo responses and missing travel demand limit interpretation. Editing a drawn graph does not establish the causal effect of building a road. No predictive improvement is assumed.
+
+Resume unchanged inputs/source/settings/packages/device with `RESUME_RUN=True`; completed preparation and individual model tasks are integrity-checked. Changed automatic fingerprints create separate runs; incompatible explicit IDs fail. Interrupted tasks restart. Input-alignment errors are recorded as `input_validation_error.json` under the output root; graph failures and rejected old caches are recorded in preparation reports. Do not edit fingerprints to force reuse.
+
+Offline inference, with matching source/packages and `src` on `PYTHONPATH`:
+
+```python
+from atlus.commute_models import predict_commute_from_graph
+
+result = predict_commute_from_graph(
+    "new_city.graphml",
+    "dataset/outputs/commute_structure/<run_id>/final/time_index/full/extra_trees",
+    "extra_trees",
+)
+print(result)  # target, name, units="minutes", prediction, model, feature_set
+```
+
+Use `final/traffic_index/...` for the reference target. Inference needs a comparable directed EPSG:4326 main-road graph with coordinates and positive observed edge lengths, plus saved artifacts; it requires no label or demographic CSV. Existing-city demonstrations are fitted-model checks, not generalization tests.
+
+Implementation: `commute_experiment.py` handles target alignment, caching, nested evaluation and final fitting; `commute_models.py` adapts the existing preprocessing/save-load code; `commute_reports.py` produces metrics and diagnostics. Local checks: `python -m unittest discover -s tests -p test_commute_experiment.py -v` with `PYTHONPATH=src`. Tests use synthetic graphs; full city training is left to Colab.
 
 ## Data layout
 

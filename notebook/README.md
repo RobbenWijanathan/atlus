@@ -1,5 +1,9 @@
 # Road-graph experiments: 342 cities
 
+**Current approach:** [04_road_structure_commute_time.ipynb](04_road_structure_commute_time.ipynb) predicts average one-way commute time (primary) and Traffic Index (reference), comparing four size/coverage features against all 47 graph measurements. It evaluates a median baseline, Ridge/ExtraTrees with both feature sets, and a full-feature MLP. It runs independently; notebooks 01-03 below preserve the earlier approaches.
+
+For experiment 04, upload the complete unchanged `dataset/` folder to `MyDrive/atlus/dataset`, publish the updated source and notebook to the configured GitHub ref, and run all cells in a fresh Colab runtime. Outputs go to `dataset/outputs/commute_structure/<run_id>/`. The notebook checks all 342 cities/334 groups and common folds, supports preparation-only mode/resume, generates target-aware metrics and interpretations, saves final models, and checks offline inference. See the root README for details.
+
 Copy this project's complete `dataset/` folder to `MyDrive/atlus/dataset`. Publish the updated notebooks, `src/`, `configs/` and requirements to the GitHub ref selected by `REPO_REF`. Open each notebook in a fresh Colab runtime, keep the default paths, and run all cells in order.
 
 | Order | Notebook | Original approach |
