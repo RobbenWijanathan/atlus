@@ -2,7 +2,41 @@
 
 Atlus studies which main-road network characteristics are associated with longer average commutes, and whether connectivity, geometry and accessibility add predictive information beyond basic network size. **Time Index (average one-way commute minutes)** is the primary target; **Traffic Index** is a reference. All predictors come from road graphs. Population and survey context support provenance/grouping only in this experiment.
 
-## Current experiment: road structure and commute time
+## Follow-up experiments: audit, objectives, road attributes and small networks
+
+Notebooks **05-08** investigate four predefined questions without assuming lower error. They preserve 01-04, every original input and every historical result. Time Index remains primary and Traffic Index remains a reference, regardless of which score looks better.
+
+| Order | Notebook | Question |
+| --- | --- | --- |
+| 05 | [05_graph_data_audit.ipynb](notebook/05_graph_data_audit.ipynb) | Could measurement/coverage issues or unusual inputs help explain large errors? No predictor is fitted. |
+| 06 | [06_robust_graph_regression.ipynb](notebook/06_robust_graph_regression.ipynb) | Compare squared/absolute-error ExtraTrees, absolute-error gradient boosting, Ridge, a fixed equal-weight Ridge/tree blend, and a median baseline on the original features. |
+| 07 | [07_road_attribute_features.ipynb](notebook/07_road_attribute_features.ipynb) | Compare original versus observed-attribute enrichment with the original ExtraTrees and 32/16 MLP setups. |
+| 08 | [08_small_neural_models.ipynb](notebook/08_small_neural_models.ipynb) | Report all six small neural presets, an inner-selected single model, a fixed three-seed ensemble, and a median baseline. |
+
+Publish the new notebooks and `src/atlus/` files to the configured GitHub ref, upload the **complete unchanged `dataset/` folder** to `MyDrive/atlus/dataset`, then run 05, 06, 07 and 08 in fresh Colab runtimes. Each can prepare its own inputs. Reuse `requirements-graph-features.txt`; Colab's PyTorch/CUDA is preserved. CPU works and no new boosting library is required. `RUN_FULL=False` prepares inputs without predictive training; 05 is an audit even when `RUN_FULL=True`.
+
+The same 342 cities/334 geographic groups and five outer folds are enforced. Feature preparation is shared under `dataset/outputs/followup_preparation/`, with strict per-city reuse of compatible original caches. Separate runs live under `graph_data_audit/`, `robust_graph_regression/`, `road_attribute_features/` and `small_neural_models/`, beneath `dataset/outputs/`. Outputs include source/input/package/configuration fingerprints, full comparison declarations, inner/stopping splits, every candidate history/selection, OOF predictions, metrics, paired differences, tail and named-city errors, negative-prediction counts, permutation importance, plots, interpretations and final models. Source/matching/old model files are unchanged.
+
+Road attributes are conservative: reciprocal members must agree on a scalar observed lane count or speed; mph is converted to km/h, ambiguous tags stay missing. City means require at least 50% known physical-length coverage; a family is eligible when at least 70% of cities meet that rule. Every training fit additionally disables a family if its own training coverage fails the same rule, preventing held-out observations from activating unsupported inputs. Missing values are imputed only inside training. `known_lane_km` is a partial observed sum, not whole-network capacity; nominal speed is not measured travel speed. Coverage decisions and exact formulas are saved. Inadequate families are explicitly skipped; no data is fabricated and cities are never removed for poor prediction.
+
+Both ExtraTrees objectives use the original six-configuration grid. Boosting has eight fixed configurations and random internal stopping disabled. All conventional tuning uses inner geographic CV. The six neural presets are fixed in `followup_models.py`; each receives outer predictions, including presets that lose inner selection. Only the group-disjoint stopping subset chooses configurations/epochs. The ensemble averages seeds 42/43/44 without seed selection. Final parameters/architectures use inner-selection modes and epochs use training-selected medians. No outer result selects features, weights, seeds or epochs.
+
+Every notebook refreshes `dataset/outputs/followup_comparison/protocol_<id>/`. It includes **all completed compatible runs**, including 04 when its full artifacts are available. It checks exact cohorts, targets, graph hashes, groups, folds, settings, packages, report seals and individual task predictions; it never intersects changed cohorts or chooses a run by score. `run_compatibility.csv` lists missing/incomplete/incompatible sources; `all_model_comparisons.csv` retains the full matrix with descriptive ranks. The executed notebook alone is insufficient for this integrity-checked comparison: preserve 04's complete Drive run folder.
+
+The audit records training-range flags, missingness/redundancy, geometry review evidence and graph examples for San Jose, Dhaka and Skopje. Range/negative-prediction associations are diagnostic hypotheses, not proof of bad data. No label, graph or feature is automatically changed based on audit outcomes. Paired reports state improvement, ties or worsening; fixed tail thresholds are diagnostic only. MAE skill and R² support cross-target comparison; native-unit MAE does not. Fold SD is descriptive, related targets are not independent replications, and choosing a winner from repeated internal experiments does not establish unbiased confirmation or causal road-edit effects.
+
+Resume with unchanged inputs/source/settings/packages/device. Completed preparation, neural searches and individual model tasks are verified; interruptions restart the unfinished task. Changed automatic fingerprints create separate runs, and incompatible explicit IDs fail. Final models live at `<run>/final/<target>/<model>/`; the notebook performs a fresh-process reload. Graph-only inference returns the target name and units:
+
+```python
+from atlus.followup_models import predict_graph
+
+result = predict_graph("new_city.graphml",
+    "dataset/outputs/robust_graph_regression/<run_id>/final/time_index/et_absolute")
+```
+
+Inference requires a comparable directed EPSG:4326 city graph with positive observed edge lengths and matching saved source/packages, but no labels or demographic table. New code is split between `road_attributes.py`, `followup_models.py`, `followup_experiment.py`, `followup_audit.py` and `followup_reports.py`. With `PYTHONPATH=src`, run `python -m unittest discover -s tests -p test_followup_experiments.py -v`; tests use tiny synthetic graphs, with actual neural fitting/reload checks when a working PyTorch installation is available. Full city-level training is left to Colab.
+
+## Experiment 04: road structure and commute time
 
 Run [04_road_structure_commute_time.ipynb](notebook/04_road_structure_commute_time.ipynb), or [open it in Colab after publishing the source](https://colab.research.google.com/github/RobbenWijanathan/atlus/blob/main/notebook/04_road_structure_commute_time.ipynb). It works independently of notebooks 01-03, which retain their original Traffic Index approaches and historical results.
 
