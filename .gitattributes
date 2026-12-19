@@ -1,0 +1,3 @@
+# Preserve bytes used in experiment and input checksums.
+src/atlus/simulation/*.py -text
+dataset/reports/mobility_data_pilot/** -text

@@ -1,0 +1,32 @@
+{
+ "analysis": "fbf93367c8610485240da5dca223cabb216c92784cbd6dda38838cd691c1cbaf",
+ "cases": 616,
+ "counts": {
+  "arrived": 923381,
+  "coincident": 0,
+  "conversion_warnings": 48,
+  "no_path": 0,
+  "not_inserted": 9953,
+  "unfinished": 30747,
+  "unsnappable": 5919
+ },
+ "eligible_axes": [],
+ "files": {
+  "r4_3b_curves.csv": "dd08b1863a382c512ec85d5b69429477a2b4f37fbfe56a133126e7a4dad0a43e",
+  "r4_3b_edits.csv": "faba18e4224725310e98bb070e4a6b02a17805b06dad290981d9152dd4c9147d",
+  "r4_3b_labels.csv": "e31f4503af7c98c8e7d438365082d778c7555b9def652178f5844fe9fa9bf82d",
+  "r4_3b_normalization.csv": "4647fa79d2f8f95fda1bf242a0c9cc85d9a43488d5878a224b387904b7f357a2",
+  "r4_3b_plan.csv": "1df3d6450e4b43ce49d35073898a4e7ab150c452292671a327a1e5bd505545da",
+  "r4_3b_protocol.md": "c813e604d4257f24919acea7542c66d65a54e70fb8397bb5e11b188e1d809543",
+  "r4_3b_screen.csv": "5328f4af92ef78f0d776615b14100876c26c28ad220b21aa13630d082bfc8545",
+  "r4_3b_transfer.csv": "1303092d5d7c0897da7a1a0f3c092543d2205a99a150b2088ac1666d82927ceb",
+  "r4_p3_screen.csv": "937d357779a243a024d6ca0322f0589c3c30251b01e9df707d2c502a17778363"
+ },
+ "offered": 970000,
+ "scope": "synthetic_development",
+ "verifier": {
+  "r4_3b": "c90c0aee033183211e32ba9dac055b7f3a388652037edf83f1bbe682359ad9a4",
+  "r4_p3_data": "55d6aefffe109c56214b9839c263859808c0a1ddf1624f7be0dc16c9a32cc14d",
+  "r4_verify": "e7517ca7829221c6c8cdb5e29f2f2f1c82faaf997d359b10e1eb0b49c2f4d100"
+ }
+}

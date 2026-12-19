@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 320" font-family="Arial,sans-serif" fill="#19334b">
+<title>Closing a road under heavy demand</title>
+<desc>Change in service points after closure. Positive values indicate improvement. Each row is one city.</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="24" y="34" fill="#19334b" font-size="23" text-anchor="start">Closing a road under heavy demand</text>
+<text x="24" y="61" fill="#19334b" font-size="15" text-anchor="start">Change in service points after closure. Positive values indicate improvement. Each row is one city.</text>
+<path d="M190.00 95 L190.00 269" stroke="#dee6ea" stroke-width="1"/>
+<text x="190.0" y="87" fill="#19334b" font-size="13" text-anchor="middle">-15</text>
+<path d="M260.00 95 L260.00 269" stroke="#dee6ea" stroke-width="1"/>
+<text x="260.0" y="87" fill="#19334b" font-size="13" text-anchor="middle">-10</text>
+<path d="M330.00 95 L330.00 269" stroke="#dee6ea" stroke-width="1"/>
+<text x="330.0" y="87" fill="#19334b" font-size="13" text-anchor="middle">-5</text>
+<path d="M400.00 95 L400.00 269" stroke="#19334b" stroke-width="1"/>
+<text x="400.0" y="87" fill="#19334b" font-size="13" text-anchor="middle">0</text>
+<path d="M470.00 95 L470.00 269" stroke="#dee6ea" stroke-width="1"/>
+<text x="470.0" y="87" fill="#19334b" font-size="13" text-anchor="middle">5</text>
+<path d="M540.00 95 L540.00 269" stroke="#dee6ea" stroke-width="1"/>
+<text x="540.0" y="87" fill="#19334b" font-size="13" text-anchor="middle">10</text>
+<path d="M610.00 95 L610.00 269" stroke="#dee6ea" stroke-width="1"/>
+<text x="610.0" y="87" fill="#19334b" font-size="13" text-anchor="middle">15</text>
+<path d="M680.00 95 L680.00 269" stroke="#dee6ea" stroke-width="1"/>
+<text x="680.0" y="87" fill="#19334b" font-size="13" text-anchor="middle">20</text>
+<path d="M750.00 95 L750.00 269" stroke="#dee6ea" stroke-width="1"/>
+<text x="750.0" y="87" fill="#19334b" font-size="13" text-anchor="middle">25</text>
+<text x="24" y="129" fill="#19334b" font-size="17" text-anchor="start">Chișinău</text>
+<path d="M464.54 117 L743.84 117" stroke="#006e77" stroke-width="2"/>
+<circle cx="464.54" cy="117" r="5" fill="#006e77"/>
+<circle cx="743.84" cy="117" r="5" fill="#006e77"/>
+<circle cx="374.80" cy="133" r="5" fill="#af4124"/>
+<text x="805" y="129" fill="#006e77" font-size="15" text-anchor="end">+14.59</text>
+<text x="24" y="187" fill="#19334b" font-size="17" text-anchor="start">Yerevan</text>
+<path d="M310.82 175 L213.38 175" stroke="#006e77" stroke-width="2"/>
+<circle cx="310.82" cy="175" r="5" fill="#006e77"/>
+<circle cx="213.38" cy="175" r="5" fill="#006e77"/>
+<circle cx="398.88" cy="191" r="5" fill="#af4124"/>
+<text x="805" y="187" fill="#006e77" font-size="15" text-anchor="end">-9.85</text>
+<text x="24" y="245" fill="#19334b" font-size="17" text-anchor="start">Riga</text>
+<path d="M398.46 233 L369.06 233" stroke="#006e77" stroke-width="2"/>
+<circle cx="398.46" cy="233" r="5" fill="#006e77"/>
+<circle cx="369.06" cy="233" r="5" fill="#006e77"/>
+<circle cx="398.74" cy="249" r="5" fill="#af4124"/>
+<text x="805" y="245" fill="#006e77" font-size="15" text-anchor="end">-1.16</text>
+<text x="805" y="87" fill="#006e77" font-size="13" text-anchor="end">Mean</text>
+<text x="24" y="299" fill="#006e77" font-size="15" text-anchor="start">●  Two paired SUMO effects and their mean at right</text>
+<text x="474" y="299" fill="#af4124" font-size="15" text-anchor="start">●  Numerical ANN trained on real layouts</text>
+</svg>

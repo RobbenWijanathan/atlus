@@ -15,3 +15,13 @@ Notebooks work independently. Running **01 → 02 → 03** lets automatic discov
 Results stay in separate `dataset/outputs/graph_gnn/`, `graph_features/` and `graph_ordinal/` run directories. Data/source changes create new automatic run IDs; unchanged runs can resume. Keep the same source revision, packages, settings and dataset across all three. Set `RUN_FULL=False` for preparation only.
 
 Old notebook outputs have been cleared. Rerunning regenerates metrics, plots, error tables and result-based interpretations. Regression reports original-unit MAE/RMSE/R²; classification reports macro-F1, accuracy, balanced accuracy, class-rank MAE, quadratic kappa and per-class results. Binned regressors use each classifier fold's training-only cutpoints. Continuous and class-rank errors have different units. All results remain internal development estimates; older-cohort scores do not establish improvement on the expanded cohort.
+
+## Simulation notebooks
+
+| Notebook | Purpose | Additional input |
+|---|---|---|
+| [04](04_sumo_inbound.ipynb) | First inbound comparison | atlus_inbound_v1.npz |
+| [05](05_road_network_v2.ipynb) | Grouped road model training | Verified inbound-v2.zip and digest |
+| [06](06_sumo_results_analysis.ipynb) | R1 comparison and diagnostic plots | R1 prediction archive, manifest and aggregate metrics |
+
+The notebooks are source files. Generated outputs and local GPU archives are excluded. The [results tables](../results/tables.md) can be read without those inputs.

@@ -1,0 +1,26 @@
+{
+  "scope": "pre-fit development design",
+  "bundle": "8474701fea751eb55d331d2241383f065c4463facf6322258d7b394b002547ea",
+  "files": {
+    "dataset/reports/mobility_data_pilot/r4_phase4.md": "a6ab03e09fae14ccee9b21483f341e293dd05c5eeef13d1d9a1e30f4c7ac202b",
+    "dataset/reports/mobility_data_pilot/r4_phase4_audit.json": "04752ca677b4e9908beaecb5cf14d9d3ef652a7a3178b953b03e1c8845515bfd",
+    "dataset/reports/mobility_data_pilot/r4_phase4_contrasts.csv": "5f6d6aede6406a29caa3921ef3f4e96b4ce82de2e9720d41d971d3a984707fbf",
+    "dataset/reports/mobility_data_pilot/r4_phase4_design.json": "6f1a645342b3aee32f61b4aa725ef963402f94ba8309dab1d54cb1214750273f",
+    "dataset/reports/mobility_data_pilot/r4_phase4_folds.csv": "6704d3a2bc3ae71068f8937ee901a1b0228ab80a8e416ab81dfdf158fbb735db",
+    "dataset/reports/mobility_data_pilot/r4_phase4_models.md": "36ad9ba0a4d50c1adc6d4a04335ed0967cf4c4560e9344cc72405ab9c4e7443e",
+    "dataset/reports/mobility_data_pilot/r4_phase4_plan.md": "bad8c2fea2bba49847ab27a12ba3ebcea3aeccabad2aa32aecd1edf866d70547",
+    "dataset/reports/mobility_data_pilot/r4_phase4_probe.json": "19a6bff74b9b1635f7b19ed5e073a94ab0969f47c600587a880e36d9ce7be6c3",
+    "dataset/reports/mobility_data_pilot/r4_phase4_probe_protocol.md": "7a4defaa9b58c05d92ac4ca1767da5d3d010834ebd664c729f41b4a966a473b2",
+    "dataset/reports/mobility_data_pilot/r4_phase4_probes.csv": "0a265f4d6915acdb48151e9d440d88fd7da642cfa9671d78f551f2d8b33cf7de",
+    "dataset/reports/mobility_data_pilot/r4_phase4_support.csv": "6d28cdd9f07d4ad9df2df9da912ad3d5fe659adba40e7fb64c09ed08ec34b8f1",
+    "src/atlus/simulation/geometry.py": "49f1f3f87ebc697b4253909aa721c00bb19b108f5c4016856dcf6acebd774fe9",
+    "src/atlus/simulation/graph_v2.py": "1d151796108f632aebdd63e5082c59d4adca945d79f07cea1b71d694b108955d",
+    "src/atlus/simulation/r4_demand.py": "de536304614f192ecdf83980fdecb89504357c0da59ba79bddb3f0affe819205",
+    "src/atlus/simulation/r4_phase4.py": "ae9213f717e217ac3f3f2ab596ebd3f6cb3099dfef3121336e896a15e7196475",
+    "src/atlus/simulation/r4_phase4_contrasts.py": "2c2d5d610869286f9b4e6162f940b5d44b93fe8f2832df090c97a235c43cde91",
+    "src/atlus/simulation/r4_phase4_probe.py": "f6d470ae3a667641dd4f622f281c448dbc083a5dd068ce60fdad118e64299430",
+    "src/atlus/simulation/r4_score.py": "addf0a462716507f9616f51524ba7499a7d4f6f320c1e1750a3ca0b0d3a82a8d",
+    "src/atlus/simulation/routing_v2.py": "c461e6eea4c8b77330d71b03ff992c148e0978102c131a990200e71f102e1471",
+    "tests/test_simulation_r4_phase4.py": "b767fe8ca7a0961e6ae56d85dc9e0d26f0089c72a452c2186639dbd3fb0c81e6"
+  }
+}
