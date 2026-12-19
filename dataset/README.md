@@ -1,11 +1,11 @@
 # City road dataset
 
-`numbeo_traffic_index.csv` is the authoritative, unmodified list of **342 supplied cities and traffic labels**. The requested `dataset/numbeo_traffic_index/` is supplied here as a CSV, rather than a directory. No online traffic labels are scraped or estimated.
+`numbeo_traffic_index.csv` is the authoritative, unmodified list of **342 supplied cities and all five Numbeo labels**. The current study uses **Time Index (average one-way commute minutes)** as its primary target and Traffic Index as a reference. No online traffic labels are scraped or estimated.
 
 | Path | Contents |
 | --- | --- |
 | `numbeo_traffic_index.csv` | Original supplied records, including all original survey columns |
-| `traffic_index.csv` | All 342 supplied city labels and exact Traffic Index strings, `graph_file`, and stable `city_id`; includes paths whose files are still missing |
+| `traffic_index.csv` | All 342 supplied city labels and exact Traffic Index strings, `graph_file`, and stable `city_id`; retains every labeled city even if a file later becomes missing or invalid |
 | `city_catalog.csv` | All 342 qualified identities, coordinates, matching evidence, road validation status and last error |
 | `roads/<city_id>.graphml` | Directed OSMnx-compatible EPSG:4326 road graphs |
 | `raw/legacy_traffic_index.csv` | Byte-for-byte backup of the older 203-row traffic table, made before updating labels |
@@ -19,6 +19,18 @@
 | `processed/` | Derived model/context tables; their existing provenance checks reject a stale build after labels or graphs change |
 
 The original Lagos, Nigeria graph is retained. It is outside the new supplied list and does not count toward 342-city coverage. Of the original 203 files, **202 match this list**. Collection added **140** graphs, giving **342/342 valid matching graph/label pairs**, with zero missing cities and zero unresolved road failures. All original 203 graphs remain byte-for-byte unchanged. All 342 supplied Traffic Index values are present. The old table differs from the supplied value in 101 overlapping cities; the source values are used without blending editions or inventing labels.
+
+## Current modeling status
+
+All notebooks 01-08 contain executed 342-city outputs. The prepared manifest contains **334 geographic groups** and 189 cities with separately reviewed population context. Current predictors use road graphs only; missing population context does not remove a city. City IDs, absolute coordinates, demographics, rankings and all Numbeo target columns are excluded from X. Coordinates are used to validate graphs and derive relative GIS measurements. Time Index is joined by stable identity with one-to-one checks; Traffic Index values remain unchanged.
+
+The folder holds **343 GraphML files**: 342 matched cities and preserved Lagos outside the labeled cohort. Current collection reports record 342/342 valid pairs with no missing/invalid roads. These are source-data counts, not evidence that every real road or travel condition was measured.
+
+Experiments 05/07 audited observed lane and speed tags. The eligibility rule requires at least 50% known physical-road-length coverage per city and at least 70% eligible cities per family (240/342). Lanes pass in **188 cities (54.97%)**; speeds pass in **235 (68.71%)**. Both families were skipped before enriched models were trained. This is an availability limitation, not a finding that capacity/speed attributes lack predictive information. Numeric speeds are km/h; mph is converted. Ambiguous or conflicting values remain unknown, and no values are inferred from road class. Known lane-km is a partial observed sum; nominal speed is not observed congestion or travel speed. Thresholds were not relaxed after evaluation.
+
+Current CPU and GPU runs have different package fingerprints and actual fold assignments: 01/02/05/06/07 use protocol B, while 03/04/08 use protocol A. See the [notebook guide](../notebook/README.md) for exact protocol/run IDs. Geographic isolation is checked within each run, but equal city counts and seed values do not guarantee cross-environment identical folds. Compare only compatible saved cohorts, packages and fold manifests; never compare intersections of changed cohorts or treat archived 203-city scores as current estimates.
+
+Generated caches and fitted models stay in `outputs/` and are ignored by Git. The completed notebooks preserve result tables in the repository; full artifact directories remain on Drive. Notebook 07 rebuilds incomplete cache pairs into its own run-local `attribute_cache_recovery/`, logs them in `attributes/cache_recoveries.json`, and leaves shared files untouched. Graph hashes, schema, settings, code and packages are still verified. Do not delete source files or edit prepared fingerprints to repair a cache.
 
 ## Urban scope and matching
 
@@ -73,12 +85,12 @@ The query downloads a 10.5 km half-width box, including complete selected OSM wa
 
 The graph audit checks complete XML, directed topology, every node coordinate, edge endpoint references, positive finite lengths, strict highway classes, city/country/state identity, EPSG:4326, the existing crop convention and proximity to the qualified urban point. A structural audit cannot prove that OSM maps every real road or that a centre crop exactly matches Numbeo's survey boundary. Complete road/traffic coverage does not imply every city has reviewed GHSL population context; that optional matching remains separate and conservative.
 
-After collection reaches 342/342, refresh the derived tables before running model notebooks:
+The prepared tables are already current. After reviewing an intentional change to labels, graphs or matching configuration, refresh derived tables explicitly:
 
 ```powershell
 python -m atlus.prepare_data --dataset-root dataset --rebuild
 ```
 
-The prepared tables have been rebuilt for all 342 cities (334 current geographic groups); 189 cities have separately reviewed complete population context. The previous model results used the older labels/cohort. The original 203-city split assignments are preserved byte-for-byte in `raw/legacy_splits.csv`. The existing preparation check correctly rejects those assignments for a different city set; no replacement assignments are invented during collection. A refreshed dataset must not be presented as the same historical experiment or evaluated with incompatible saved caches or splits. Source fingerprints already prevent silent reuse. No model is trained as part of road collection.
+The prepared tables have been rebuilt for all 342 cities (334 current geographic groups); 189 cities have separately reviewed complete population context. The archived 203-city model results used older labels/cohort; the checked-in notebooks also contain the completed current 342-city experiments. The original 203-city split assignments are preserved byte-for-byte in `raw/legacy_splits.csv`. The existing preparation check correctly rejects those assignments for a different city set; no replacement assignments are invented during collection. A refreshed dataset must not be presented as the same historical experiment or evaluated with incompatible saved caches or splits. Source fingerprints already prevent silent reuse. No model is trained as part of road collection.
 
 Road source: [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. Leuven point: [GeoNames 2792483](https://www.geonames.org/2792483/leuven.html). Pattaya point: [GeoNames 1614295](https://www.geonames.org/1614295/pattaya.html). Anchorage's original point evidence is recorded in both the graph metadata and the reviewed match configuration.
