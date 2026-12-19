@@ -1,0 +1,218 @@
+{
+  "site": "kingsland",
+  "date": "2025-01-01T21:21:00Z",
+  "timezone": "Europe/London",
+  "side": "left",
+  "archive": "dataset/outputs/mobility-data-pilot/driveable-2025/archives/london.osm.pbf",
+  "sha256": "507cb534a12af5a82ac7dae1619472f2eda6848b72afd271f3981173033f8ace",
+  "bounds": [
+    -0.085,
+    51.525,
+    -0.065,
+    51.545
+  ],
+  "core": [
+    -0.0774,
+    51.5386,
+    -0.0754,
+    51.5427
+  ],
+  "movements": [
+    {
+      "junction": "108586",
+      "from": "-195361748#3",
+      "to": "-1340069302#8",
+      "restriction": null
+    },
+    {
+      "junction": "108586",
+      "from": "-195361748#3",
+      "to": "-195361748#2",
+      "restriction": null
+    },
+    {
+      "junction": "108586",
+      "from": "1340069302#8",
+      "to": "195361748#3",
+      "restriction": null
+    },
+    {
+      "junction": "108586",
+      "from": "1340069302#8",
+      "to": "-195361748#2",
+      "restriction": null
+    },
+    {
+      "junction": "108586",
+      "from": "195361748#2",
+      "to": "195361748#3",
+      "restriction": null
+    },
+    {
+      "junction": "108586",
+      "from": "195361748#2",
+      "to": "-1340069302#8",
+      "restriction": null
+    },
+    {
+      "junction": "4685500739",
+      "from": "-1068558754",
+      "to": "6277960#0",
+      "restriction": null
+    },
+    {
+      "junction": "4685500739",
+      "from": "-1068558754",
+      "to": "-1068558753#1",
+      "restriction": null
+    },
+    {
+      "junction": "4685500739",
+      "from": "-1068558754",
+      "to": "-195361778#3",
+      "restriction": null
+    },
+    {
+      "junction": "4685500739",
+      "from": "-6277960#0",
+      "to": "1068558754",
+      "restriction": null
+    },
+    {
+      "junction": "4685500739",
+      "from": "-6277960#0",
+      "to": "-1068558753#1",
+      "restriction": null
+    },
+    {
+      "junction": "4685500739",
+      "from": "-6277960#0",
+      "to": "-195361778#3",
+      "restriction": null
+    },
+    {
+      "junction": "4685500739",
+      "from": "1068558753#1",
+      "to": "1068558754",
+      "restriction": null
+    },
+    {
+      "junction": "4685500739",
+      "from": "1068558753#1",
+      "to": "6277960#0",
+      "restriction": null
+    },
+    {
+      "junction": "4685500739",
+      "from": "1068558753#1",
+      "to": "-195361778#3",
+      "restriction": null
+    },
+    {
+      "junction": "4685500739",
+      "from": "195361778#3",
+      "to": "1068558754",
+      "restriction": null
+    },
+    {
+      "junction": "4685500739",
+      "from": "195361778#3",
+      "to": "6277960#0",
+      "restriction": null
+    },
+    {
+      "junction": "4685500739",
+      "from": "195361778#3",
+      "to": "-1068558753#1",
+      "restriction": null
+    },
+    {
+      "junction": "7833019505",
+      "from": "-1191329263#0",
+      "to": "188436004#0",
+      "restriction": null
+    },
+    {
+      "junction": "7833019505",
+      "from": "-1191329263#0",
+      "to": "6277968#0",
+      "restriction": null
+    },
+    {
+      "junction": "7833019505",
+      "from": "-1191329263#0",
+      "to": "-839400073#1",
+      "restriction": null
+    },
+    {
+      "junction": "7833019505",
+      "from": "-188436004#0",
+      "to": "1191329263#0",
+      "restriction": null
+    },
+    {
+      "junction": "7833019505",
+      "from": "-188436004#0",
+      "to": "6277968#0",
+      "restriction": null
+    },
+    {
+      "junction": "7833019505",
+      "from": "-188436004#0",
+      "to": "-839400073#1",
+      "restriction": null
+    },
+    {
+      "junction": "7833019505",
+      "from": "-6277968#0",
+      "to": "1191329263#0",
+      "restriction": "2819340"
+    },
+    {
+      "junction": "7833019505",
+      "from": "-6277968#0",
+      "to": "188436004#0",
+      "restriction": null
+    },
+    {
+      "junction": "7833019505",
+      "from": "-6277968#0",
+      "to": "-839400073#1",
+      "restriction": null
+    },
+    {
+      "junction": "7833019505",
+      "from": "839400073#1",
+      "to": "1191329263#0",
+      "restriction": null
+    },
+    {
+      "junction": "7833019505",
+      "from": "839400073#1",
+      "to": "188436004#0",
+      "restriction": "5734714"
+    },
+    {
+      "junction": "7833019505",
+      "from": "839400073#1",
+      "to": "6277968#0",
+      "restriction": null
+    }
+  ],
+  "junctions": {
+    "108586": "Downham Road",
+    "4685500739": "Middleton Road",
+    "7833019505": "Richmond Road"
+  },
+  "corridor": [
+    [
+      "-403397513",
+      "1191329263#1"
+    ],
+    [
+      "-1191329263#1",
+      "403397513"
+    ]
+  ],
+  "scope": "Synthetic passenger-car reconstruction only. No reserved observations."
+}

@@ -1,0 +1,161 @@
+{
+  "experiment": "R4/phase4/development/1",
+  "bundle_sha256": "8474701fea751eb55d331d2241383f065c4463facf6322258d7b394b002547ea",
+  "roles": [
+    "fit",
+    "stop",
+    "assess"
+  ],
+  "outer": [
+    1,
+    2,
+    3
+  ],
+  "unit": "base",
+  "primary": {
+    "rule": "PFA",
+    "workload": "inbound",
+    "loads": [
+      125,
+      2000
+    ],
+    "weights": [
+      0.5,
+      0.5
+    ],
+    "endpoints": [
+      "service_mae",
+      "edit_mae"
+    ]
+  },
+  "stress": {
+    "phase": "3f",
+    "loads": [
+      125,
+      2000,
+      4000
+    ]
+  },
+  "probes": {
+    "seeds": [
+      4100001,
+      4100002
+    ],
+    "n_per_seed": 1024,
+    "cell_seed": 4100003,
+    "cell_locations": 65536
+  },
+  "T": {
+    "model": "CatBoost",
+    "depth": 5,
+    "iterations": 800,
+    "l2_leaf_reg": 5,
+    "learning_rate": 0.04,
+    "eval_interval": 10,
+    "seed": 71,
+    "heads": [
+      "standalone",
+      "origin",
+      "pair"
+    ]
+  },
+  "V": {
+    "raster": 256,
+    "channels": 32,
+    "stem": 4,
+    "widths": [
+      32,
+      64,
+      96
+    ],
+    "depths": [
+      2,
+      2,
+      2
+    ],
+    "kernel": 7,
+    "expansion": 2
+  },
+  "G": {
+    "arc_width": 64,
+    "sparse_heads": 4,
+    "rounds": 3,
+    "path_after": 1,
+    "regional_after": 2
+  },
+  "shared_neural": {
+    "region_side": 8,
+    "region_width": 64,
+    "attention_blocks": 2,
+    "heads": 4,
+    "origin_side": 4,
+    "global_hidden": 96,
+    "local_hidden": 64,
+    "loss": {
+      "service": 1,
+      "vehicle": 0.5,
+      "completion": 1,
+      "backlog": 0.25,
+      "delta": 1,
+      "completion_delta": 0.5,
+      "gross": 0.25,
+      "cell": 0.5
+    }
+  },
+  "optimization": {
+    "optimizer": "AdamW",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "peak": 0.0006,
+    "floor": 0.00003,
+    "weight_decay": 0.01,
+    "dropout": 0.1,
+    "clip": 1,
+    "warmup": 5,
+    "bases_per_step": 8,
+    "checkpoint": 5,
+    "stop": {
+      "minimum": 60,
+      "patience": 30,
+      "relative_improvement": 0.005,
+      "train_window": 10,
+      "train_plateau": 0.01,
+      "maximum": 120,
+      "extension": 40,
+      "late_window": 15,
+      "improvement_over_epoch_100": 0.01,
+      "scales": [
+        10,
+        3,
+        5,
+        3
+      ]
+    }
+  },
+  "screen": {
+    "seed": 71,
+    "replications": [
+      72,
+      73
+    ],
+    "bootstrap": 10000,
+    "seed_bootstrap": 414,
+    "relative_gain": 0.05,
+    "service_min_points": 0.5,
+    "edit_min_points": 0.1,
+    "max_completion_degradation_pp": 0.5,
+    "max_service_p90_degradation": 1,
+    "one_sided_validation_alpha": 0.0125,
+    "selection": "per_endpoint",
+    "validation_openings": 1
+  },
+  "exclusions": [
+    "real_confirmation",
+    "training_on_validation",
+    "label_derived_features",
+    "select_best_seed",
+    "unregistered_architecture_sweep"
+  ]
+}

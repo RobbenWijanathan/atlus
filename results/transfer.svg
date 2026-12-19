@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 552" font-family="Arial,sans-serif" fill="#19334b">
+<title>Performance depends on source and workload</title>
+<desc>Mean absolute error in service points. Lower is better. The right panel uses four whole footprints.</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="24" y="34" fill="#19334b" font-size="23" text-anchor="start">Performance depends on source and workload</text>
+<text x="24" y="61" fill="#19334b" font-size="15" text-anchor="start">Mean absolute error in service points. Lower is better. The right panel uses four whole footprints.</text>
+<text x="296" y="98" fill="#19334b" font-size="17" text-anchor="start">C1 development</text>
+<text x="561" y="98" fill="#19334b" font-size="17" text-anchor="start">Whole footprints</text>
+<text x="26" y="126" fill="#19334b" font-size="14" text-anchor="start">Model</text>
+<text x="171" y="126" fill="#19334b" font-size="14" text-anchor="start">Trained on</text>
+<text x="310" y="126" fill="#19334b" font-size="14" text-anchor="middle">Real</text>
+<text x="392" y="126" fill="#19334b" font-size="14" text-anchor="middle">Synthetic</text>
+<text x="477" y="126" fill="#19334b" font-size="14" text-anchor="middle">50/50</text>
+<text x="584" y="126" fill="#19334b" font-size="14" text-anchor="middle">Low</text>
+<text x="670" y="126" fill="#19334b" font-size="14" text-anchor="middle">High</text>
+<text x="763" y="126" fill="#19334b" font-size="14" text-anchor="middle">Mean</text>
+<path d="M24.00 133 L810.00 133" stroke="#cddae0" stroke-width="1"/>
+<text x="26" y="153" fill="#19334b" font-size="15" text-anchor="start">Numerical ANN</text>
+<text x="171" y="153" fill="#19334b" font-size="15" text-anchor="start">real</text>
+<rect x="276" y="136" width="68" height="23" fill="#006e77"/>
+<text x="310" y="153" fill="#fff" font-size="16" text-anchor="middle">2.13</text>
+<text x="392" y="153" fill="#19334b" font-size="16" text-anchor="middle">3.08</text>
+<text x="477" y="153" fill="#19334b" font-size="16" text-anchor="middle">2.60</text>
+<text x="584" y="153" fill="#19334b" font-size="16" text-anchor="middle">1.97</text>
+<text x="670" y="153" fill="#19334b" font-size="16" text-anchor="middle">12.19</text>
+<text x="763" y="153" fill="#19334b" font-size="16" text-anchor="middle">7.08</text>
+<text x="171" y="184" fill="#19334b" font-size="15" text-anchor="start">synthetic</text>
+<text x="310" y="184" fill="#19334b" font-size="16" text-anchor="middle">2.95</text>
+<text x="392" y="184" fill="#19334b" font-size="16" text-anchor="middle">2.47</text>
+<text x="477" y="184" fill="#19334b" font-size="16" text-anchor="middle">2.71</text>
+<text x="584" y="184" fill="#19334b" font-size="16" text-anchor="middle">2.43</text>
+<text x="670" y="184" fill="#19334b" font-size="16" text-anchor="middle">11.50</text>
+<text x="763" y="184" fill="#19334b" font-size="16" text-anchor="middle">6.96</text>
+<text x="171" y="215" fill="#19334b" font-size="15" text-anchor="start">mixed</text>
+<text x="310" y="215" fill="#19334b" font-size="16" text-anchor="middle">2.21</text>
+<text x="392" y="215" fill="#19334b" font-size="16" text-anchor="middle">2.34</text>
+<rect x="443" y="198" width="68" height="23" fill="#006e77"/>
+<text x="477" y="215" fill="#fff" font-size="16" text-anchor="middle">2.28</text>
+<text x="584" y="215" fill="#19334b" font-size="16" text-anchor="middle">1.92</text>
+<rect x="636" y="198" width="68" height="23" fill="#006e77"/>
+<text x="670" y="215" fill="#fff" font-size="16" text-anchor="middle">10.94</text>
+<rect x="729" y="198" width="68" height="23" fill="#006e77"/>
+<text x="763" y="215" fill="#fff" font-size="16" text-anchor="middle">6.43</text>
+<path d="M24.00 226 L810.00 226" stroke="#cddae0" stroke-width="1"/>
+<text x="26" y="246" fill="#19334b" font-size="15" text-anchor="start">CNN</text>
+<text x="171" y="246" fill="#19334b" font-size="15" text-anchor="start">real</text>
+<text x="310" y="246" fill="#19334b" font-size="16" text-anchor="middle">2.54</text>
+<text x="392" y="246" fill="#19334b" font-size="16" text-anchor="middle">3.77</text>
+<text x="477" y="246" fill="#19334b" font-size="16" text-anchor="middle">3.16</text>
+<text x="584" y="246" fill="#19334b" font-size="16" text-anchor="middle">1.09</text>
+<text x="670" y="246" fill="#19334b" font-size="16" text-anchor="middle">17.40</text>
+<text x="763" y="246" fill="#19334b" font-size="16" text-anchor="middle">9.24</text>
+<text x="171" y="277" fill="#19334b" font-size="15" text-anchor="start">synthetic</text>
+<text x="310" y="277" fill="#19334b" font-size="16" text-anchor="middle">4.98</text>
+<text x="392" y="277" fill="#19334b" font-size="16" text-anchor="middle">3.14</text>
+<text x="477" y="277" fill="#19334b" font-size="16" text-anchor="middle">4.06</text>
+<text x="584" y="277" fill="#19334b" font-size="16" text-anchor="middle">3.02</text>
+<text x="670" y="277" fill="#19334b" font-size="16" text-anchor="middle">20.84</text>
+<text x="763" y="277" fill="#19334b" font-size="16" text-anchor="middle">11.93</text>
+<text x="171" y="308" fill="#19334b" font-size="15" text-anchor="start">mixed</text>
+<text x="310" y="308" fill="#19334b" font-size="16" text-anchor="middle">2.53</text>
+<text x="392" y="308" fill="#19334b" font-size="16" text-anchor="middle">2.83</text>
+<text x="477" y="308" fill="#19334b" font-size="16" text-anchor="middle">2.68</text>
+<text x="584" y="308" fill="#19334b" font-size="16" text-anchor="middle">1.07</text>
+<text x="670" y="308" fill="#19334b" font-size="16" text-anchor="middle">18.60</text>
+<text x="763" y="308" fill="#19334b" font-size="16" text-anchor="middle">9.83</text>
+<path d="M24.00 319 L810.00 319" stroke="#cddae0" stroke-width="1"/>
+<text x="26" y="339" fill="#19334b" font-size="15" text-anchor="start">GNN</text>
+<text x="171" y="339" fill="#19334b" font-size="15" text-anchor="start">real</text>
+<text x="310" y="339" fill="#19334b" font-size="16" text-anchor="middle">2.40</text>
+<text x="392" y="339" fill="#19334b" font-size="16" text-anchor="middle">3.01</text>
+<text x="477" y="339" fill="#19334b" font-size="16" text-anchor="middle">2.70</text>
+<rect x="550" y="322" width="68" height="23" fill="#006e77"/>
+<text x="584" y="339" fill="#fff" font-size="16" text-anchor="middle">0.73</text>
+<text x="670" y="339" fill="#19334b" font-size="16" text-anchor="middle">21.62</text>
+<text x="763" y="339" fill="#19334b" font-size="16" text-anchor="middle">11.18</text>
+<text x="171" y="370" fill="#19334b" font-size="15" text-anchor="start">synthetic</text>
+<text x="310" y="370" fill="#19334b" font-size="16" text-anchor="middle">3.68</text>
+<text x="392" y="370" fill="#19334b" font-size="16" text-anchor="middle">2.11</text>
+<text x="477" y="370" fill="#19334b" font-size="16" text-anchor="middle">2.89</text>
+<text x="584" y="370" fill="#19334b" font-size="16" text-anchor="middle">0.84</text>
+<text x="670" y="370" fill="#19334b" font-size="16" text-anchor="middle">21.34</text>
+<text x="763" y="370" fill="#19334b" font-size="16" text-anchor="middle">11.09</text>
+<text x="171" y="401" fill="#19334b" font-size="15" text-anchor="start">mixed</text>
+<text x="310" y="401" fill="#19334b" font-size="16" text-anchor="middle">2.73</text>
+<rect x="358" y="384" width="68" height="23" fill="#006e77"/>
+<text x="392" y="401" fill="#fff" font-size="16" text-anchor="middle">1.93</text>
+<text x="477" y="401" fill="#19334b" font-size="16" text-anchor="middle">2.33</text>
+<text x="584" y="401" fill="#19334b" font-size="16" text-anchor="middle">0.85</text>
+<text x="670" y="401" fill="#19334b" font-size="16" text-anchor="middle">16.15</text>
+<text x="763" y="401" fill="#19334b" font-size="16" text-anchor="middle">8.50</text>
+<path d="M24.00 412 L810.00 412" stroke="#cddae0" stroke-width="1"/>
+<text x="26" y="432" fill="#19334b" font-size="15" text-anchor="start">CatBoost</text>
+<text x="171" y="432" fill="#19334b" font-size="15" text-anchor="start">real</text>
+<text x="310" y="432" fill="#19334b" font-size="16" text-anchor="middle">2.89</text>
+<text x="392" y="432" fill="#19334b" font-size="16" text-anchor="middle">4.58</text>
+<text x="477" y="432" fill="#19334b" font-size="16" text-anchor="middle">3.74</text>
+<text x="584" y="432" fill="#19334b" font-size="16" text-anchor="middle">1.14</text>
+<text x="670" y="432" fill="#19334b" font-size="16" text-anchor="middle">13.28</text>
+<text x="763" y="432" fill="#19334b" font-size="16" text-anchor="middle">7.21</text>
+<text x="171" y="463" fill="#19334b" font-size="15" text-anchor="start">synthetic</text>
+<text x="310" y="463" fill="#19334b" font-size="16" text-anchor="middle">3.31</text>
+<text x="392" y="463" fill="#19334b" font-size="16" text-anchor="middle">3.66</text>
+<text x="477" y="463" fill="#19334b" font-size="16" text-anchor="middle">3.49</text>
+<text x="584" y="463" fill="#19334b" font-size="16" text-anchor="middle">1.42</text>
+<text x="670" y="463" fill="#19334b" font-size="16" text-anchor="middle">13.89</text>
+<text x="763" y="463" fill="#19334b" font-size="16" text-anchor="middle">7.66</text>
+<text x="171" y="494" fill="#19334b" font-size="15" text-anchor="start">mixed</text>
+<text x="310" y="494" fill="#19334b" font-size="16" text-anchor="middle">3.01</text>
+<text x="392" y="494" fill="#19334b" font-size="16" text-anchor="middle">3.61</text>
+<text x="477" y="494" fill="#19334b" font-size="16" text-anchor="middle">3.31</text>
+<text x="584" y="494" fill="#19334b" font-size="16" text-anchor="middle">1.33</text>
+<text x="670" y="494" fill="#19334b" font-size="16" text-anchor="middle">13.29</text>
+<text x="763" y="494" fill="#19334b" font-size="16" text-anchor="middle">7.31</text>
+<text x="24" y="532" fill="#19334b" font-size="14" text-anchor="start">Shading marks the smallest observed error in each column. Differences may reflect sampling variation.</text>
+</svg>

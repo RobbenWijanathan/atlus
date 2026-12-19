@@ -50,4 +50,14 @@ All paths are relative to `DATASET_ROOT/outputs/`:
 
 `followup_comparison/protocol_2be623b6e5c8/` contains the current 06/07 comparison; `protocol_46278010f249/` contains 04/08. Reports refresh as runs finish, so earlier notebook snapshots can list a then-unfinished run. Compatibility tables retain missing/incompatible runs with reasons; changed cohorts are never intersected.
 
-Reports include fold and pooled MAE/RMSE/R2, baseline-relative MAE skill, paired differences, tail errors, negative counts and held-out importance where applicable. Some displayed diagnostics show only the first rows: use full Drive CSVs for a complete city-level or feature-importance analysis. Related targets are not independent replications. Fold SD and ranking are descriptive internal development results, not significance tests or unbiased final model-selection scores. Graph editing does not predict the causal effect of road construction.
+Old notebook outputs have been cleared. Rerunning regenerates metrics, plots, error tables and result-based interpretations. Regression reports original-unit MAE/RMSE/R²; classification reports macro-F1, accuracy, balanced accuracy, class-rank MAE, quadratic kappa and per-class results. Binned regressors use each classifier fold's training-only cutpoints. Continuous and class-rank errors have different units. All results remain internal development estimates; older-cohort scores do not establish improvement on the expanded cohort.
+
+## Simulation notebooks
+
+| Notebook | Purpose | Additional input |
+|---|---|---|
+| [04](04_sumo_inbound.ipynb) | First inbound comparison | atlus_inbound_v1.npz |
+| [05](05_road_network_v2.ipynb) | Grouped road model training | Verified inbound-v2.zip and digest |
+| [06](06_sumo_results_analysis.ipynb) | R1 comparison and diagnostic plots | R1 prediction archive, manifest and aggregate metrics |
+
+The notebooks are source files. Generated outputs and local GPU archives are excluded. The [results tables](../results/tables.md) can be read without those inputs.

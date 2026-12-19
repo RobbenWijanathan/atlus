@@ -1,0 +1,7 @@
+a,b,role_a,role_b,same_group,alignment,lower_a,upper_a,lower_b,upper_b,status,conflict
+brampton__canada,mississauga__canada,development,development,1,geographic,0.0,0.40815834361192793,0.0,0.34554293935005176,below,0
+brooklyn__ny__united_states,new_york__ny__united_states,development,development,1,geographic,0.0,0.8076794894530873,0.0,0.3808298940238592,below,0
+delhi__india,noida__india,confirmation,confirmation,1,geographic,0.0,0.38427430915248423,0.0,0.4593141541793096,below,0
+dubai__united_arab_emirates,sharjah__united_arab_emirates,pilot_train,pilot_train,1,geographic,0.0,0.12475396312820626,0.0,0.24020070236894334,below,0
+islamabad__pakistan,rawalpindi__pakistan,development,development,1,geographic,0.0,0.6330157515639053,0.0,0.5241899420845695,below,0
+portland__or__united_states,vancouver__wa__united_states,development,development,1,geographic,0.0,0.2584378941112173,0.0,0.26725594272052755,below,0

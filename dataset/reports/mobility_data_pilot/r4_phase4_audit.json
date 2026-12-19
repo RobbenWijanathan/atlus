@@ -1,0 +1,194 @@
+{
+ "bounds": {
+  "arcs": [
+   130.0,
+   733.0,
+   7592.0
+  ],
+  "km": [
+   2.5,
+   10.0,
+   20.0
+  ],
+  "movements": [
+   318.0,
+   2237.0,
+   23614.0
+  ],
+  "nodes": [
+   58.0,
+   256.0,
+   2601.0
+  ],
+  "roads": [
+   65.0,
+   379.0,
+   3996.0
+  ],
+  "shortest_arc_m": [
+   73.07600000000002,
+   380.0,
+   1900.0
+  ]
+ },
+ "common": [
+  [
+   "PFA",
+   "inbound",
+   "125"
+  ],
+  [
+   "PFA",
+   "inbound",
+   "2000"
+  ]
+ ],
+ "distinct_masks_by_graph": 504,
+ "folds": {
+  "(1, 'assess')": 60,
+  "(1, 'fit')": 98,
+  "(1, 'stop')": 20,
+  "(2, 'assess')": 59,
+  "(2, 'fit')": 99,
+  "(2, 'stop')": 20,
+  "(3, 'assess')": 59,
+  "(3, 'fit')": 99,
+  "(3, 'stop')": 20
+ },
+ "graphs": 464,
+ "support": {
+  "all": {
+   "abs_delta_at_least_two": 167,
+   "any_nonarrival": 96,
+   "bases": 178,
+   "completion_zero_change_mae": 1.31969218164794,
+   "gain_two_loss_two": 5,
+   "pairs": 757,
+   "repeat_pairs": 419,
+   "service_up_completion_down": 11,
+   "typical_abs_delta": 0.16004151994071947,
+   "zero_change_mae": 2.6315019952560688
+  },
+  "assess_1": {
+   "abs_delta_at_least_two": 71,
+   "any_nonarrival": 30,
+   "bases": 60,
+   "completion_zero_change_mae": 1.0124305555555557,
+   "gain_two_loss_two": 1,
+   "pairs": 255,
+   "repeat_pairs": 141,
+   "service_up_completion_down": 3,
+   "typical_abs_delta": 0.2204922531194633,
+   "zero_change_mae": 3.2177623800248463
+  },
+  "assess_2": {
+   "abs_delta_at_least_two": 50,
+   "any_nonarrival": 33,
+   "bases": 59,
+   "completion_zero_change_mae": 1.6352577683615819,
+   "gain_two_loss_two": 1,
+   "pairs": 251,
+   "repeat_pairs": 139,
+   "service_up_completion_down": 5,
+   "typical_abs_delta": 0.11582924415139217,
+   "zero_change_mae": 2.7202587888358116
+  },
+  "assess_3": {
+   "abs_delta_at_least_two": 46,
+   "any_nonarrival": 33,
+   "bases": 59,
+   "completion_zero_change_mae": 1.3165960451977397,
+   "gain_two_loss_two": 3,
+   "pairs": 251,
+   "repeat_pairs": 139,
+   "service_up_completion_down": 3,
+   "typical_abs_delta": 0.15548526300722187,
+   "zero_change_mae": 1.946548200216552
+  },
+  "common": {
+   "abs_delta_at_least_two": 103,
+   "any_nonarrival": 18,
+   "bases": 178,
+   "completion_zero_change_mae": 0.49492626404494383,
+   "gain_two_loss_two": 2,
+   "pairs": 464,
+   "repeat_pairs": 392,
+   "service_up_completion_down": 3,
+   "typical_abs_delta": 0.09970241478885455,
+   "zero_change_mae": 2.841454842324279
+  },
+  "load_125": {
+   "abs_delta_at_least_two": 50,
+   "any_nonarrival": 1,
+   "bases": 178,
+   "completion_zero_change_mae": 0.026966292134831444,
+   "gain_two_loss_two": 0,
+   "pairs": 232,
+   "repeat_pairs": 160,
+   "service_up_completion_down": 0,
+   "typical_abs_delta": 0.062425524602581106,
+   "zero_change_mae": 2.6892330477236412
+  },
+  "load_2000": {
+   "abs_delta_at_least_two": 101,
+   "any_nonarrival": 68,
+   "bases": 178,
+   "completion_zero_change_mae": 1.1832045880149813,
+   "gain_two_loss_two": 2,
+   "pairs": 498,
+   "repeat_pairs": 232,
+   "service_up_completion_down": 4,
+   "typical_abs_delta": 0.17956001555695522,
+   "zero_change_mae": 2.9120073602654784
+  },
+  "load_4000": {
+   "abs_delta_at_least_two": 16,
+   "any_nonarrival": 27,
+   "bases": 27,
+   "completion_zero_change_mae": 15.832870370370372,
+   "gain_two_loss_two": 3,
+   "pairs": 27,
+   "repeat_pairs": 27,
+   "service_up_completion_down": 7,
+   "typical_abs_delta": 3.6908299887982885,
+   "zero_change_mae": 5.30233837452186
+  },
+  "phase_3d": {
+   "abs_delta_at_least_two": 100,
+   "any_nonarrival": 60,
+   "bases": 133,
+   "completion_zero_change_mae": 0.2896616541353383,
+   "gain_two_loss_two": 0,
+   "pairs": 532,
+   "repeat_pairs": 266,
+   "service_up_completion_down": 2,
+   "typical_abs_delta": 0.17956001555695522,
+   "zero_change_mae": 1.7769055647107808
+  },
+  "phase_3e": {
+   "abs_delta_at_least_two": 16,
+   "any_nonarrival": 0,
+   "bases": 18,
+   "completion_zero_change_mae": 0.0005208333333332544,
+   "gain_two_loss_two": 0,
+   "pairs": 144,
+   "repeat_pairs": 72,
+   "service_up_completion_down": 0,
+   "typical_abs_delta": 0.01854426078507032,
+   "zero_change_mae": 1.591980257921386
+  },
+  "phase_3f": {
+   "abs_delta_at_least_two": 51,
+   "any_nonarrival": 36,
+   "bases": 27,
+   "completion_zero_change_mae": 7.272993827160494,
+   "gain_two_loss_two": 5,
+   "pairs": 81,
+   "repeat_pairs": 81,
+   "service_up_completion_down": 9,
+   "typical_abs_delta": 3.828604233705617,
+   "zero_change_mae": 7.5341952002393136
+  }
+ },
+ "unreachable_inputs": 0
+}

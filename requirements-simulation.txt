@@ -1,0 +1,8 @@
+eclipse-sumo==1.29.0
+sumo-data==1.29.0
+sumolib==1.29.0
+osmium==4.4.0
+pytest==9.2.0
+pyproj==3.8.0
+filelock==4.0.4
+networkx==3.7
