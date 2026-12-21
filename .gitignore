@@ -78,3 +78,10 @@ build/
 dist/
 
 # Keep graph research notes in notebook/ tracked; ignore generated checkpoints.
+
+# Local tools and generated folders
+/graph_viewer/
+/presentation/
+/tmp/
+/.chart-data-*/
+/chart-data-*/
