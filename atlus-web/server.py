@@ -19,9 +19,15 @@ else:
     samples={r['key']:r for r in e.read(e.HERE/'samples/index.json')}
 state={}
 guard=Lock()
-port=8765
+port=int(os.environ.get('ATLUS_PORT','8765'))
 
 def generated(spec):
+    if spec.get('generator')=='grown':
+        import street_map
+        return street_map.scenario(spec)
+    if spec.get('generator')=='city':
+        import city
+        return city.scenario(spec)
     if spec.get('generator')=='metro':
         return metro.scenario(spec)
     if spec.get('generator')=='spatial':
@@ -39,6 +45,8 @@ def display(g,row,domain,pattern):
     data['paths']=illustration(g,domain,pattern)
     data['directions']={i:-1 if g.arcs[r.arcs[0]].reverse else 1
                         for i,r in enumerate(g.roads) if len(r.arcs)==1}
+    if row['kind'] in ('city','grown'):
+        return dict(data,crossings=row['info']['bridges'],stats=row['info'])
     if row['kind'] in ('spatial','metro'):
         return dict(data,crossings=row['info']['orbital'],stats=row['info'])
     design=row['design']
@@ -105,7 +113,7 @@ class API(BaseHTTPRequestHandler):
         self.send({},404)
     def do_POST(self):
         host=self.headers.get('Host','')
-        if (self.path not in ('/start','/preview') or host.split(':')[0] not in ('127.0.0.1','localhost')
+        if (self.path not in ('/start','/preview','/distribution','/growth') or host.split(':')[0] not in ('127.0.0.1','localhost')
                 or self.headers.get('Origin')!='http://'+host or self.headers.get('Content-Type')!='application/json'):
             return self.send({},403)
         try:
@@ -113,6 +121,16 @@ class API(BaseHTTPRequestHandler):
             if not 0<size<8192:raise ValueError()
             spec=json.loads(self.rfile.read(size))
             if not isinstance(spec,dict):raise ValueError()
+            if self.path=='/distribution':
+                import street_map
+                return self.send(street_map.distribution(spec))
+            if self.path=='/growth':
+                import street_map
+                row=street_map.scenario(spec)
+                street_map.network(row)
+                # Coordinates from the frozen generator's quarter-budget snapshots.
+                return self.send([[[[round(x-1250,1),round(y-1250,1)] for x,y in road]
+                                   for road in stage] for stage in row['stages']])
             if self.path=='/preview':
                 row=generated(spec)
                 g,d=e.network(row)

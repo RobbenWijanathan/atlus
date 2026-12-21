@@ -1,18 +1,69 @@
 """Check display order and export permitted movement along every real polyline."""
-import json
 import engine as e
+import json
+import numpy as np
+from scipy.ndimage import gaussian_filter, maximum_filter
+from scipy.spatial import cKDTree
+
 from library import shape
 
 from atlus.simulation.r4_demand import snap, sample
 from atlus.simulation.policy_v2 import realize
 from atlus.simulation.routing_v2 import assign, Bank, Trip, Position
 
+def neighbourhoods(g,domain):
+    """Estimate activity from accessible street length, counting each road once."""
+    x,y,u,v=domain.polygon.bounds
+    cell=max(u-x,v-y)/64
+    grid=np.zeros((64,64))
+    starts=np.concatenate([np.asarray(r.points[:-1]) for r in g.roads if r.access])
+    ends=np.concatenate([np.asarray(r.points[1:]) for r in g.roads if r.access])
+    delta=ends-starts
+    length=np.linalg.norm(delta,axis=1)
+    n=np.maximum(1,np.ceil(length/(cell*.5)).astype(int))
+    t=(np.arange(n.sum())-np.repeat(n.cumsum()-n,n)+.5)/np.repeat(n,n)
+    xy=np.repeat(starts,n,axis=0)+np.repeat(delta,n,axis=0)*t[:,None]
+    cells=np.clip(((xy-[x,y])/cell).astype(int),0,63)
+    np.add.at(grid,tuple(cells.T),np.repeat(length/n,n))
+    density=gaussian_filter(grid,3.8,mode='constant')
+    density/=max(density.max(),1e-9)
+    peaks=np.argwhere((density==maximum_filter(density,11)) & (density>=.38))
+    hubs=[]
+    for i,j in sorted(peaks,key=lambda p:-density[tuple(p)]):
+        if all((i-a)**2+(j-b)**2>=13**2 for a,b in hubs):
+            hubs.append((i,j))
+    return density,np.array(hubs),np.array([x,y]),cell
+
+def visual_trips(g,domain,pattern):
+    # Visual choices only. Preserve the distance bands and favour endpoints near streets.
+    offers=sample(domain,'distributed' if pattern=='inbound' else pattern,91827364,4096)
+    grid,hubs,origin,cell=neighbourhoods(g,domain)
+    xy=(offers.xy-origin)/cell
+    dist,zone=cKDTree(hubs+.5).query(xy)
+    density=grid[tuple(np.clip(xy.astype(int),0,63).transpose(2,0,1))]
+    access=np.sqrt((density[:,0]+.04)*(density[:,1]+.04))
+    if pattern=='inbound':
+        # Keep a sharper focus than Distributed, with stronger centres drawing more arrivals.
+        strength=grid[tuple(hubs.T)][zone[:,1]]
+        weights=(.2+density[:,0])*strength**1.5*np.exp(-.5*(dist[:,1]/3.4)**2)
+    elif pattern=='local':
+        weights=access*(1+4*(zone[:,0]==zone[:,1]))/(1+(offers.metres/(9*cell))**2)
+    elif pattern=='cross':
+        middle=(xy[:,0]+xy[:,1])*.5
+        centre=(np.array(domain.polygon.bounds[2:])-origin)/(2*cell)
+        weights=access*(1+2*(zone[:,0]!=zone[:,1]))/(1+np.sum((middle-centre)**2,axis=1)/144)
+    else:
+        # A gentler bias gives less built-up districts a chance to appear.
+        weights=access**.55
+    rng=np.random.default_rng(91827365)
+    chosen=rng.choice(len(weights),384,replace=False,p=weights/weights.sum())
+    ids,pos,_=snap(g,offers.xy[chosen],500)
+    metres=offers.metres[chosen]
+    return tuple(Trip(Position(int(ids[i,0]),pos[i,0]),Position(int(ids[i,1]),pos[i,1]),
+                      float(metres[i]),0) for i in np.flatnonzero(ids.min(axis=1)>=0))
+
 def illustration(g,domain,pattern):
-    # Fixed illustration seed, independent of every presentation run.
-    offers=sample(domain,pattern,91827364,192)
-    ids,pos,_=snap(g,offers.xy,500)
-    trips=tuple(Trip(Position(int(ids[i,0]),pos[i,0]),Position(int(ids[i,1]),pos[i,1]),
-                     float(offers.metres[i]),0) for i in e.np.flatnonzero(ids.min(axis=1)>=0))
+    trips=visual_trips(g,domain,pattern)
     mask=realize(g,'PFA').movement_mask
     turns={pair for pair,legal in zip(g.movements,mask) if legal}
     paths=[]
@@ -25,8 +76,16 @@ def illustration(g,domain,pattern):
         # Signed one-based road indices, with partial start/end in travel direction.
         paths.append([round(route.depart_m/arcs[0].length,7),round(route.arrival_m/arcs[-1].length,7),
                       *[(-1 if a.reverse else 1)*(a.road+1) for a in arcs]])
-        if len(paths)==48:break
-    return paths
+    # Front-load paths reaching streets missed by earlier samples within each
+    # small block. Keep every route so common corridors still get repeat traffic.
+    seen=set()
+    groups=[[] for _ in range(6)]
+    for i in range(0,len(paths),6):
+        block=paths[i:i+6]
+        for j,path in enumerate(sorted(block,key=lambda p: -len(set(map(abs,p[2:]))-seen))):
+            groups[j].append(path)
+            seen.update(map(abs,path[2:]))
+    return [path for group in groups for path in group]
 
 def build():
     import catalog

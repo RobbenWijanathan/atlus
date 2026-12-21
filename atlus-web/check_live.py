@@ -58,10 +58,16 @@ if __name__=='__main__':
         for metric in ('service','completion'):
             assert abs(state['ref'][metric]-saved['ref'][metric])<.001,(key,metric)
         print(key,'matched all 12 predictions and SUMO')
-    spec=dict(key='new',generator='spatial',seed=83126,pattern='inbound',level=0,km=2.5,
-              nodes=145,degree=2.9,centers=1,density=55,rings=2,radial=60,axes=10,
-              warp=85,branches=40,direction=3)
+    spec=dict(key='new',generator='city',seed=83126,pattern='inbound',level=0,km=2.5,
+              terrain='River',streets='Mixed',centers=3,density=2,rings=1,bridges=2,
+              connectivity=50,direction=0)
     preview=request('/preview',spec)
     state=run(spec)
     assert preview['roads']==request('/shape')['roads']
     print('Generated a new network and ran 12 models and SUMO:',state['ref']['service'])
+
+    spec=dict(key='new',generator='grown',seed=73412,pattern='distributed',level=0)
+    preview=request('/preview',spec)
+    state=run(spec)
+    assert preview['roads']==request('/shape')['roads']
+    print('Street growth passed with all 12 models and SUMO',state['ref']['service'])

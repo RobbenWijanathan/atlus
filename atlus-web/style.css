@@ -7,10 +7,8 @@ header{height:50px}main{min-height:calc(100vh - 50px)}.map{height:calc(100vh - 5
 @media(min-width:841px) and (max-height:710px){
 aside{padding:10px 16px}header{height:42px}.map{height:calc(100vh - 42px)}label{margin-top:6px}td,th{padding:6px 4px}#run{margin:9px 0 3px}.heading{margin-top:6px;padding-top:6px}#times,#status{font-size:12px}
 }
-.designbar,.sliders{display:flex;align-items:center;gap:10px;font-size:13px}.designbar{margin-top:13px}.designbar strong{margin-right:auto}.designbar button{padding:5px 8px;font-size:12px;color:#076554}.sliders label{display:block;font-size:12px;margin-top:9px}.sliders input{display:block;accent-color:#087562;padding:0;margin:5px 0 0;height:16px;cursor:pointer}output{float:right;color:#087562}#hint{font-size:12px;color:#895318;margin-top:4px}#hint:empty{display:none}@media(max-width:480px){.sliders label{font-size:11px}.sliders output{float:none;display:block}.designbar{gap:4px}.designbar button{font-size:11px}}
 @media(min-width:841px) and (max-height:810px){
 aside:has(#generate:not([hidden])){padding:9px 19px}
-#generate .designbar{margin-top:7px}
 #generate label,.cols label{margin-top:6px;gap:2px}
 #generate select,#generate input:not([type=range]),.cols select,#random{padding:5px 7px}
 #run{margin:8px 0 4px;padding:7px 12px}
@@ -22,32 +20,13 @@ td,th{padding:6px 4px}
 .knobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 15px;margin:9px 0}
 .knobs label{margin:0;display:block;color:#334e57;font-size:12px}
 .knobs input{display:block;margin:4px 0 0;height:14px;cursor:pointer;padding:0;accent-color:#087562}
-#mix{align-self:flex-end;color:#076554;font-size:13px;background:#eff8f5;border-color:#d3e6df}
 
-@media(min-width:841px) and (max-height:850px){
-aside:has(#generate:not([hidden]) #spatial:not([hidden])){padding:8px 18px}
-#spatial .knobs{margin:6px 0;gap:5px 11px}
-#spatial .knobs label{margin:0}
-#spatial .knobs input{margin-top:2px;height:12px}
-
-#mix{padding:6px 10px}
-}
 @media(max-width:450px){.knobs{grid-template-columns:1fr 1fr}}
 #type{color:#99efd1;font-size:15px}
 #runInfo{margin-top:10px;font-size:14px;line-height:1.5}
 #runSummary{color:#076452}
 
 @media(max-width:840px){.mapfoot{gap:10px;flex-wrap:wrap}}
-@media(min-width:841px) and (max-height:810px){
-aside:has(#generate:not([hidden]) #spatial:not([hidden])) :is(td,th){padding:4px 5px}
-aside:has(#generate:not([hidden]) #spatial:not([hidden])) :is(input:not([type=range]),select){padding:4px 6px}
-#spatial .knobs{gap:4px 11px}
-}
-#regions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:11px 0 0}#regions button{font-size:13px;font-weight:600;border-left:5px solid var(--local);padding:7px 3px}#regions .chosen{background:#123541;color:white}#metro .designbar{justify-content:space-between;margin:7px 0}#edit{font-weight:600}#editor{background:#f2f6f5;padding:3px 12px 6px;border-radius:8px}#localKnobs{margin-top:10px}
-@media(min-width:841px) and (max-height:810px){
-aside:has(#generate:not([hidden]) #metro:not([hidden])) :is(td,th){padding:5px 4px}
-#regions button{padding:5px 2px}#metro .designbar{margin:5px 0}#regions{margin-top:7px}
-}
 .layers{position:absolute;right:4%;top:4%;display:flex;gap:7px}
 .layers button{background:#0e303bf5;color:#d8eeef;border:1px solid #49737b;border-radius:9px;padding:8px;width:42px;height:42px}
 .layers svg{display:block;width:100%;height:100%}
@@ -98,3 +77,91 @@ aside:has(#generate:not([hidden]) #metro:not([hidden])) :is(td,th){padding:5px 4
 #flow{pointer-events:none}
 
 .chartHead,#study{display:flex;align-items:baseline;justify-content:space-between;gap:5px;flex-wrap:wrap}#study{font-size:14px}#means{margin:0}#accounting{color:#526b74}#runInfo{margin-top:7px}
+
+#generate .cols{align-items:flex-end;gap:10px}
+#generate .cols label{flex:1;min-width:0}
+#generate .seed input{width:100%}
+#tune{color:#076554;font-weight:600;font-size:14px;padding:7px 12px}
+#tune[aria-expanded=true]{background:#e3f5ee}
+#tuning output{float:right;color:#087562;font-weight:600}
+@media(max-height:810px) and (min-width:841px){#tune{padding:5px 10px}aside:has(#generate:not([hidden])) :is(td,th){padding:5px 4px}}
+
+
+#generate .cols:has(#property) label:first-child{flex:1.32}
+.editor{margin:10px 0 8px}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px}
+.control{display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:3px}
+#generate .control label{display:block;margin:0;font-size:13px;color:#334e57;font-weight:500}
+#generate .control output{font-size:12px;white-space:nowrap}
+#generate .control input{grid-column:1/-1;margin:0;height:22px;padding:0;cursor:pointer;accent-color:#087562}
+#generate .inactive :is(output,label){color:#718083}
+#generate .control input:disabled{cursor:default}
+.distribution{display:flex;align-items:center;gap:12px;margin-top:6px;padding:7px 10px;border-radius:8px;background:#f1f6f4}
+.histogram{flex:1;min-width:0}
+.limits{display:flex;justify-content:space-between;color:#53656c;font-size:11px}
+.limits strong{font-weight:600}
+#profile{display:block;width:100%;height:34px;fill:#158373;border-bottom:1px solid #92b6ae}
+#patches{position:static;width:50px;height:50px;border:1px solid #d1e4dd;cursor:help;touch-action:auto;border-radius:4px}
+#resetProperty{border:0;background:transparent;color:#076554;font-weight:600;font-size:12px;padding:4px}
+#resetProperty:hover:enabled{background:#dceee8}
+#fieldHint{color:#526970;font-size:12px;margin-top:4px}
+@media(max-width:470px){
+ .controls{gap:6px 14px}
+ #generate .control label,#generate .control output{font-size:12px}
+ .control{grid-template-columns:1fr}
+ .control output{min-height:16px}
+ #generate .control input{height:28px}
+ .distribution{gap:7px;padding:6px}
+}
+
+.distribution .pending{opacity:.55;transition:opacity .18s}
+
+#advanced{padding:6px 9px;font-size:13px;font-weight:600;color:#076554;min-height:31px}
+#advanced[aria-pressed=true]{border-color:#83bfad;background:#def3ec}
+#advanced.modified::after{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#078067;margin:0 0 2px 5px}
+#generate .cols:has(#property) label:first-child{flex:1.55}
+.control.wide{grid-column:1/-1}
+#run[aria-busy=true]{opacity:1;background:#176d62;cursor:progress}
+.spinner{width:17px;height:17px;border:2px solid #ffffff60;border-top-color:white;border-radius:50%;animation:rotate .8s linear infinite}
+@keyframes rotate{to{transform:rotate(360deg)}}
+#edits{pointer-events:none;touch-action:auto;inset:0}
+#edits.highlight{animation:recede 2.4s ease-in-out forwards}
+@keyframes recede{0%,40%{opacity:1}100%{opacity:0}}
+#canvas.ghost{opacity:.22}
+#flow.paused{opacity:0}
+@media(prefers-reduced-motion:reduce){#edits.highlight,.spinner{animation:none}}
+@media(max-width:470px){
+ #generate .cols:has(#property){flex-wrap:wrap;gap:4px 10px}
+ #generate .cols:has(#property) label:first-child{flex-basis:100%}
+ #advanced{min-height:40px}
+}
+
+#category{color:#076554}
+#profile{height:42px}
+.limits strong{text-align:center}
+@media(max-width:470px){.limits strong{font-size:10px}.limits{gap:4px}}
+
+#morphBox{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 5px;padding:5px 0;border-block:1px solid #e4ebe8}
+#generate #morphBox label{margin:0;color:#334e57;font-weight:500}
+#morphOut{font-size:12px;text-align:right;color:#076554}
+#generate #morph{grid-column:1/-1;accent-color:#087562;padding:0;margin:0;height:22px;cursor:pointer}
+#generate #morph:disabled{cursor:default}
+#stops{grid-column:1/-1;display:grid;grid-template-columns:1fr 2fr 2fr 2fr 1fr;align-items:center}
+#stops button{justify-self:center;font-size:12px;border:none;padding:4px 2px;color:#45626a;background:none;white-space:nowrap}
+#stops button:first-child{justify-self:start}
+#stops button:last-child{justify-self:end}
+#stops button[aria-pressed=true],#stops button:enabled:hover{background:#def3ec;color:#076554}
+#stops button[aria-pressed=true]{font-weight:600}
+.distribution.simple{padding:0;background:none;justify-content:flex-end;margin:0}
+.simple #resetProperty br{display:none}
+.simple #resetProperty{font-size:12px}
+@media(max-width:470px){
+ #stops{display:flex;justify-content:space-between}
+ #stops button{font-size:11px;min-height:30px}
+ #generate #morph{height:28px}
+ #morphOut{font-size:11px}
+}
+#propertyRow{align-items:flex-end}
+#legacyEditor .controls{margin-top:14px}
+#cutHint{font-size:13px;color:#46616a;margin:8px 0}
+#generate .cols:has(#generator)>label:first-child{flex:1.2}

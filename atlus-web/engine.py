@@ -82,6 +82,12 @@ def packaged_graph(row):
 def network(row):
     if PACKAGED and 'id' in row:
         return packaged_graph(row)
+    if row['kind']=='grown':
+        import street_map
+        return street_map.network(row)
+    if row['kind']=='city':
+        import city
+        return city.network(row)
     if row['kind']=='metro':
         import metro
         return metro.network(row)

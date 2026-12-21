@@ -26,27 +26,25 @@
 <label><select id="network" aria-label="Network"></select></label>
 </section>
 <section id="generate" hidden>
-<div class="cols"><label>Regions<select id="count"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label>
-<label>Seed<div class="seed"><input id="seed" type="number" min="0" max="999999" value="73412"><button id="random" title="Random seed">⤨</button></div></label></div>
-<div class="cols"><label>Side length<select id="km"><option value="1">1 km</option><option value="2.5" selected>2.5 km</option><option value="4">4 km</option><option value="5">5 km</option></select></label><label id="graphSize">Total nodes<input id="nodes" type="number" value="145" min="50" max="400"></label></div>
-<section id="metro" hidden>
-<div class="cols"><label>Regional links<select id="structure"><option value="mesh">Mesh</option><option value="tree">Tree</option><option value="belt">Mesh + beltway</option></select></label><label>Links per pair<select id="links"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label></div>
-<div id="regions"></div>
-<div class="designbar"><button id="remix">Vary regions</button><button id="edit">Edit region A</button></div>
-<div id="editor" hidden>
-<div class="cols"><label>Local layout<select id="localStyle"><option>Orbital</option><option>Branching</option><option>Aligned</option><option>Mixed</option><option>City profile</option></select></label>
-<label>Local nodes<input type="number" id="localNodes" min="56" max="100"></label></div>
-<label id="localPick" hidden>Street sample<select id="localCity"></select></label>
-<div class="knobs" id="localKnobs"></div>
-<div class="designbar"><button id="reroll">Reseed region</button><button id="copyStyle">Apply settings to all</button></div>
-
+<div class="cols">
+<label>Landscape<select id="terrain"><option>River</option><option>Coast</option><option>Inland</option></select></label>
+<label>Streets<select id="streets"><option>Mixed</option><option>Grid</option><option>Winding</option><option>Radial</option></select></label>
+<label id="bridgeField">Bridges<select id="bridges"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
 </div>
-</section>
-<section id="spatial">
-<div class="cols"><label>Starting point<select id="preset"><option>Irregular rings</option><option>Multiple centers</option><option>Branching</option><option>Aligned streets</option><option>City profile</option></select></label><label id="cityPick" hidden>Reference street sample<select id="reference"></select></label><button id="mix">Shuffle graph</button></div>
-
-<div class="knobs" id="knobs"></div>
-</section>
+<div class="cols">
+<label>Centers<select id="centers"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+<label>Street density<select id="density"><option value="1">Low</option><option selected value="2">Medium</option><option value="3">High</option></select></label>
+<label>Map width<select id="km"><option value="1">1 km</option><option value="2.5" selected>2.5 km</option><option value="4">4 km</option><option value="5">5 km</option></select></label>
+</div>
+<div class="cols">
+<label>Seed<div class="seed"><input id="seed" type="number" min="0" max="999999" value="73412" required><button id="random" aria-label="Random seed" title="Random seed">⤨</button></div></label>
+<button id="tune" aria-controls="tuning" aria-expanded="false">Tune streets</button>
+</div>
+<div id="tuning" class="knobs" hidden>
+<label>Ring limit <output id="ringsOut"></output><input id="rings" type="range" min="0" max="3" value="1"></label>
+<label>Connectivity <output id="connectivityOut"></output><input id="connectivity" type="range" min="0" max="100" step="5" value="50"></label>
+<label>One-way <output id="directionOut"></output><input id="direction" type="range" min="0" max="60" step="5" value="0"></label>
+</div>
 </section>
 <div class="cols">
 <label>Trip pattern<select id="pattern"><option>Distributed</option><option>Inbound</option><option>Local</option><option>Cross</option></select></label>
@@ -73,4 +71,4 @@
 </section>
 </aside>
 </main>
-<script src="directions.js"></script><script src="benchmark.js"></script><script src="library.js"></script><script src="context.js"></script><script src="samples.js"></script><script src="app.js"></script><script src="metro.js"></script></body></html>
+<script src="directions.js"></script><script src="benchmark.js"></script><script src="library.js"></script><script src="context.js"></script><script src="samples.js"></script><script src="app.js"></script></body></html>
