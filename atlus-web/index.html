@@ -53,7 +53,7 @@
 <button id="run">Run live comparison <span>↗</span></button>
 <div id="status" role="status"></div><progress id="progress" hidden></progress>
 <div class="heading"><h2>Model comparison</h2><select id="arm" aria-label="Training data"><option value="mixed">Mixed training</option><option value="real">Real training</option><option value="synthetic">Synthetic training</option></select></div>
-<table><thead><tr><th>Model</th><th>Service /100</th><th>Completion</th><th>Error (pts)</th></tr></thead><tbody id="rows"></tbody></table>
+<table><thead><tr><th>Model</th><th title="Average trip score including walking and waiting. Uncompleted trips score zero.">Service /100</th><th>Completion</th><th title="Absolute service difference from SUMO, calculated before rounding.">Error (pts)</th></tr></thead><tbody id="rows"></tbody></table>
 <div id="runInfo" hidden><strong id="runSummary"></strong>
 <div id="accounting"></div></div>
 <section id="comparison" aria-labelledby="chartTitle" hidden>

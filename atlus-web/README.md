@@ -2,6 +2,12 @@
 
 Atlus has two modes. **Live** runs all 12 model variants and SUMO on your computer and lets you generate new maps. **Offline** opens a single file with the recorded comparisons.
 
+## Presenting on the original Windows computer
+
+Double-click **Atlus Live** on the desktop or **Start Atlus.cmd** in this folder. Wait for the browser to open and check for **Local** in the header. Keep the small Atlus window minimized. Double-clicking again reopens Live. Close the Atlus window after the last run to stop the server. No Codex, terminal or internet connection is required once the local research environment is installed.
+
+The desktop shortcut points to this installation. Keep the project and its sibling research folders in place. The launcher tries local ports 8781 through 8800 and writes startup errors to `%LOCALAPPDATA%\Atlus\launcher.log`. If Live is unavailable, double-click **Atlus Offline.html** on the desktop. That standalone copy can also travel on a USB drive.
+
 ## Live from a fresh clone
 
 Install Git and Docker with the Compose plugin. Start Docker with Linux containers enabled. The image targets Linux x86-64 and runs on CPU. The first build needs an internet connection and several GB of available disk space. Python, model weights, map data and SUMO are supplied by the checkout and the build. There is no database, API key or separate research checkout to configure.
@@ -28,7 +34,7 @@ With Live running and idle, open another terminal in `atlus/atlus-web` and run
 docker compose exec web python check_live.py
 ```
 
-This verifies the 168 map geometries and 336 recorded scenario settings, compares fresh predictions and SUMO results for Jakarta and Yerevan, then evaluates a classic and a grown map and checks each against its preview. Wait until it finishes before running another comparison.
+This verifies the 168 packaged map geometries and 336 recorded scenario settings. It compares fresh predictions and SUMO results for Jakarta light, Yerevan light and heavy, and Tunis heavy. It then checks the previews against the evaluated networks for street growth, C1 and the earlier classic generator. For native testing, set `ATLUS_URL` to the running local address and run `check_live.py` with the research Python environment. Wait until it finishes before running another comparison.
 
 ### Troubleshooting
 
@@ -53,6 +59,15 @@ Road geometry © [OpenStreetMap contributors](https://www.openstreetmap.org/copy
 3. Filter by **C1 validation** and search **Yerevan**. Select 6.55 km². The mixed ANN predicts 42.56 and SUMO gives 42.49 under light demand. Under heavy demand SUMO falls to 22.16 while the ANN predicts about 40. Validation informed model selection.
 4. Scroll below the scores to **Prediction error**. Use **Average validation error** for the study benchmark. Switch model tabs to see where a single error falls among 89 real validation maps under the chosen training setting and load. **Tunis · heavy** loads a large miss and **Jakarta · light** returns to a close prediction. Both shortcuts restore mixed training and a recorded run. These examples were chosen to illustrate a contrast, so avoid using either to summarize accuracy.
 5. Choose **Generate** with seed 73412 and Distributed trips. Run Light, then Heavy. For a street edit, keep demand fixed and move Connectivity from 70 to 0. Wait for the new preview before evaluating.
+
+### Short version for a live presentation
+
+Run **Jakarta light** first. Use the **Tunis · heavy** shortcut for a recorded failure case, then run **Generate → Street growth → Light** for a fresh design. In rehearsal on the presentation machine, Jakarta took about 3 seconds and the default generated map about 4 seconds. Heavy Yerevan and Tunis took about 18–19 seconds each. These are example timings, including model preparation and SUMO, and will vary.
+
+- **What does service measure?** Every requested trip contributes 0–100 points. The time from scheduled departure to arrival includes waiting, plus walking at both ends. At 4 km straight-line distance, 6 minutes or faster earns 100. The score falls linearly to zero at 24 minutes. Both thresholds scale with distance. Uncompleted trips earn zero. Completion is the percentage that arrived by the scoring cutoff.
+- **How is error calculated?** It is the absolute difference from SUMO service before rounding. A single example can be unusually close. In the mixed ANN examples, Jakarta light differs by 0.53 points and Tunis heavy by 30.11 points.
+- **What is live?** Real maps open with saved scores. After a successful comparison the trip summary says **Live**. The moving lines illustrate trip patterns independently. SUMO simulates the scenario and does not measure actual city traffic.
+- **What is routing alone?** It estimates service using routes at free-flow speeds. The learned models use that estimate as an input. The validation chart compares each selected model against earlier SUMO runs.
 
 ## Road animation
 

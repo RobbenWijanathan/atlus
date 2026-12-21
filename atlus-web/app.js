@@ -269,7 +269,7 @@ function render(){
  if(ref && result.pred)drawErrors();
  const best=Math.min(...data.map(r=>r[3]??Infinity));
  data.push(['SUMO',ref?.service,ref?.completion,null]);
- $('rows').innerHTML=data.map(([name,s,c,err])=>'<tr class="'+(name==='SUMO'?'ref':'')+'"><td>'+name+'</td><td>'+fmt(s)+'</td><td>'+fmt(c)+(c!=null?'%':'')+'</td><td class="'+(err===best?'best':'')+'">'+fmt(err)+'</td></tr>').join('');
+ $('rows').innerHTML=data.map(([name,s,c,err])=>'<tr class="'+(name==='SUMO'?'ref':'')+'"><td>'+name+'</td><td>'+fmt(s)+'</td><td>'+fmt(c)+(c!=null?'%':'')+'</td><td class="'+(err===best?'best':'')+'">'+(err>0&&err<.005?'&lt;0.01':fmt(err))+'</td></tr>').join('');
  $('runInfo').hidden=!ref;
  if(ref)set('runSummary',(result.recorded?'Recorded':'Live')+' · '+(ref.counts.arrived||0).toLocaleString()+' of '+ref.offered.toLocaleString()+' trips completed');
  const failures=Object.entries(ref?.counts||{}).filter(([name,n])=>name!=='arrived' && n>0);
@@ -558,7 +558,7 @@ function highlight(old,data){
 function loading(label){
  $('run').setAttribute('aria-busy',String(!!label));
  $('run').innerHTML=label?label+'<span class="spinner" aria-hidden="true"></span>':
-    !online?'Offline · recorded results only':mode==='new'?'Generate and evaluate <span>↗</span>':'Run live comparison <span>↗</span>';
+    !online&&live?'Connecting…':!online?'Offline · recorded results only':mode==='new'?'Generate and evaluate <span>↗</span>':'Run live comparison <span>↗</span>';
 }
 function post(path,spec){
  return request(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(spec)});
@@ -606,6 +606,7 @@ async function buildPreview(revision){
    if(revision!==version)return;
    version++;clearOverlay();previousDesign=null;loading('');
    map(null,0,'Unavailable layout');set('status',e.message);
+   reconnectIfNeeded(e);
  }finally{
    if(revision===version)loading('');
  }
@@ -678,13 +679,14 @@ function schedulePreview(id){
 $('arm').onchange=render;
 $('random').onclick=()=>{$('seed').value=Math.floor(Math.random()*1000000);preview()};
 async function request(path,opts){
- const r=await fetch(path,opts);const data=await r.json();
+ const r=await fetch(path,path==='/status'?{...opts,signal:AbortSignal.timeout(6000)}:opts);const data=await r.json();
  if(!r.ok)throw Error(data.error||'Server unavailable');return data;
 }
 $('run').onclick=async()=>{
  if(mode==='new' && !$('seed').reportValidity())return;
  version++;
  const spec={key:mode==='new'?'new':$('network').value,level:+$('level').value,pattern:$('pattern').value.toLowerCase(),...design()};
+ const previous=result;
  clearOverlay();busy(true);result={};render();set('status','Starting live evaluation…');
  const start=performance.now(),bar=$('progress');bar.hidden=false;bar.removeAttribute('value');
  try{
@@ -704,14 +706,35 @@ $('run').onclick=async()=>{
      if(s.done){set('status','');break}
      set('status',note);await new Promise(r=>setTimeout(r,240));
    }
- }catch(e){set('status','Live run unavailable. '+e.message)}
+ }catch(e){
+   result=previous;render();
+   set('status','Live run unavailable. '+e.message);
+   reconnectIfNeeded(e);
+ }
  finally{bar.hidden=true;busy(false)}
 };
-window.addEventListener('DOMContentLoaded',()=>select('crop'));
-if(live)request('/status').then(()=>{
+function reconnectIfNeeded(error){
+ if(!online||!(error instanceof TypeError||error.name==='TimeoutError'||error instanceof SyntaxError))return;
+ online=false;
+ set('health','Reconnecting…');
+ busy(false);
+ setTimeout(connect,1500);
+}
+async function connect(){
+ try{await request('/status')}
+ catch{
+   set('health','Reconnecting…');
+   setTimeout(connect,2000);
+   return;
+ }
  online=true;set('health','●  Local');busy(false);
-}).catch(()=>{});
-
+ if(mode==='new')preview();
+ else if($('status').textContent.startsWith('Live run unavailable.'))set('status','Reconnected. Run the comparison again.');
+}
+window.addEventListener('DOMContentLoaded',()=>{
+ select('crop');
+ if(live){set('health','Connecting…');connect()}
+});
 
 let chartModel='N';
 for(const [id,name] of Object.entries(models)){

@@ -148,15 +148,6 @@ class API(BaseHTTPRequestHandler):
             self.send({'id':state['id']})
 
 if __name__=='__main__':
-    if '--open' in sys.argv:
-        import urllib.request
-        try:
-            with urllib.request.urlopen(f'http://127.0.0.1:{port}/status',timeout=1) as response:
-                json.load(response)
-        except OSError: pass
-        else:
-            webbrowser.open(f'http://127.0.0.1:{port}/')
-            sys.exit()
     server=ThreadingHTTPServer((os.environ.get('ATLUS_BIND','127.0.0.1'),port),API)
     print(f'Atlus ready at http://127.0.0.1:{port}',flush=True)
     if '--open' in sys.argv:webbrowser.open(f'http://127.0.0.1:{port}/')

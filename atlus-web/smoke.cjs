@@ -6,8 +6,12 @@ const assert=require('node:assert/strict');
  const p=await browser.newPage({viewport:{width:1440,height:900}});
  const errors=[];
  p.on('pageerror',e=>{console.error(e);errors.push(e.message)});
+ // A delayed launch must recover without a manual reload.
+ await p.route('**/status',route=>route.abort(),{times:1});
  await p.goto(process.env.ATLUS_URL||'http://127.0.0.1:8765/');
- await p.waitForSelector('#run:enabled',{timeout:5000});
+ await p.waitForFunction(()=>document.querySelector('#health').textContent.startsWith('Reconnecting'));
+ assert.ok(await p.isDisabled('#run'));
+ await p.waitForSelector('#run:enabled',{timeout:10000});
  const table=()=>p.locator('tbody').innerText();
  assert.equal(await p.locator('details').count(),0);
  assert.equal(await p.locator('#sourceNote,#mapStats,#subtitle,#times,#rank').count(),0);
@@ -16,6 +20,14 @@ const assert=require('node:assert/strict');
  assert.match(await p.innerText('#accounting'),/42 no route/);
 
  const first=await table();
+ // An interrupted comparison must keep the previous scores and their provenance.
+ await p.route('**/start',route=>route.abort(),{times:1});
+ await p.click('#run');
+ await p.waitForFunction(()=>document.querySelector('#health').textContent.startsWith('Reconnecting'));
+ assert.equal(await table(),first);
+ assert.match(await p.innerText('#runSummary'),/^Recorded/);
+ await p.waitForSelector('#run:enabled');
+ assert.match(await p.innerText('#status'),/Reconnected/);
  const checkFlow=async()=>{
    assert.ok(await p.evaluate(()=>Object.keys(maps).every(k=>{
      const {paths,directions}=flowBank[k];
@@ -120,6 +132,11 @@ console.log(first);
  await p.click('[data-mode="'+mode+'"]');
  if(mode==='new'){
    assert.ok(await p.isVisible('#amount'));
+   await p.fill('#seed','1000000');
+   await p.waitForFunction(()=>document.querySelector('#status').textContent.includes('Choose a seed'));
+   assert.ok(await p.isDisabled('#run'));
+   await p.fill('#seed','73412');
+   await p.press('#seed','Tab');
    const ready=()=>p.waitForFunction(()=>document.querySelector('#status').textContent.startsWith('Preview'));
    await ready();
    assert.equal(await p.getAttribute('#flowToggle','aria-pressed'),'true');
@@ -183,6 +200,7 @@ console.log(first);
    console.log('Jakarta live replay passed');
  }
  }
+ await p.context().setOffline(true);
  await p.goto(require('node:url').pathToFileURL(process.cwd()+'/Atlus Offline.html').href);
  assert.deepEqual(await p.locator('nav button').allTextContents(),['Real','Generate']);
  assert.equal(await p.evaluate(()=>Object.values(library).every(c=>Object.values(c.runs).every(r=>Object.keys(r.pred).length===12 && Number.isFinite(r.ref.service)))),true);
