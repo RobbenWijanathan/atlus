@@ -1,13 +1,20 @@
-"""Local, read-only C1 runtime. Never start training or export new weights."""
+"""C1 inference and SUMO. Docker uses only in-repository runtime assets."""
 import os, sys, json, time
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 from workspace import ROOT
+PACKAGED = os.environ.get('ATLUS_PACKAGED') == '1'
+RUNTIME = HERE/'runtime'
 OUT = ROOT / 'atlus-surrogate/dataset/outputs'
 C1 = OUT / 'c1'
 GROUP = C1 / 'ann/restored/fit-200/study/group'
 sys.dont_write_bytecode = True
-sys.path[:0] = [str(ROOT/'atlus-pre-c2/src')] + [str(OUT/p) for p in ('ann-env','traffic-index-env','simulation-env')]
+if PACKAGED:
+    sys.path.insert(0, str(HERE.parent/'src'))
+else:
+    sys.path[:0] = [str(ROOT/'atlus-pre-c2/src')] + [
+        str(OUT/p) for p in ('ann-env','traffic-index-env','simulation-env')
+    ]
 if os.name=='nt':
     os.environ['SUMO_HOME'] = str(OUT/'simulation-env/sumo')
 else:
@@ -24,6 +31,9 @@ score.torch.set_num_threads(2)
 def read(p):
     return json.loads(p.read_bytes())
 def load():
+    if PACKAGED:
+        tags = [arm+'-'+kind for arm in ('real','synthetic','mixed') for kind in 'NGCT']
+        return {tag:score.Scorer(RUNTIME/'models'/tag) for tag in tags}
     return {p.parent.parent.name+'-'+p.parent.name[0]: score.Scorer(p)
             for p in sorted(GROUP.glob('*/*/inference'))}
 
@@ -31,7 +41,7 @@ from time import perf_counter as clock
 import re, subprocess
 from atlus.simulation.experiment import binary
 
-PLAN = {r['id']:r for r in read(C1/'plan.json') if r['split']=='validation'}
+PLAN = read(RUNTIME/'maps.json') if PACKAGED else {r['id']:r for r in read(C1/'plan.json') if r['split']=='validation'}
 
 def generate(family, side, km, number, redundancy=.8, crossings=None, one_way=.02):
     if not (family in FAMILIES and type(side) is int and 5<=side<=25 and 1<=km<=5
@@ -48,7 +58,30 @@ def generate(family, side, km, number, redundancy=.8, crossings=None, one_way=.0
                 seeds=[seed(key+'/bank/'+str(i)) for i in range(2)],
                 loads=[max(32,round(50*km))*m for m in DENSITY])
 
+def packaged_graph(row):
+    import gzip, hashlib
+    from atlus.simulation.graph_v2 import Graph, Frame, Road, Arc
+    from atlus.simulation.r4_demand import Domain
+    raw = (RUNTIME/'graphs'/(row['id']+'.json.gz')).read_bytes()
+    if hashlib.sha256(raw).hexdigest()!=row['sha']:
+        raise ValueError('Map data mismatch: '+row['id'])
+    doc = json.loads(gzip.decompress(raw))
+    def freeze(seq):
+        return tuple(map(tuple,seq))
+    doc['frame']['center']=tuple(doc['frame']['center'])
+    doc['frame']=Frame(**doc['frame'])
+    for field in ('nodes','incoming','outgoing','movements'):
+        doc[field]=freeze(doc[field])
+    for road in doc['roads']:
+        road['points']=freeze(road['points'])
+        road['arcs']=tuple(road['arcs'])
+    doc['roads']=tuple(Road(**r) for r in doc['roads'])
+    doc['arcs']=tuple(Arc(**a) for a in doc['arcs'])
+    return Graph(**doc),Domain.square(row['km'])
+
 def network(row):
+    if PACKAGED and 'id' in row:
+        return packaged_graph(row)
     if row['kind']=='metro':
         import metro
         return metro.network(row)
@@ -77,7 +110,7 @@ def predict(models,g,domain,pattern,n):
 def simulate(g,domain,pattern,n,bank,notify=lambda *args:None):
     """C1 conversion, distance remapping, 1800s extension and original cutoff scoring."""
     start=clock()
-    with sim.TemporaryDirectory(dir=HERE) as folder:
+    with sim.TemporaryDirectory(dir=None if PACKAGED else HERE) as folder:
         wd=Path(folder)
         offers=sim.sample(domain,pattern,bank,n)
         rows,info=sim.prepare(g,offers,500,'PFA',wd)

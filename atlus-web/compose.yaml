@@ -1,0 +1,15 @@
+services:
+  web:
+    platform: linux/amd64
+    build:
+      context: ..
+      dockerfile: atlus-web/Dockerfile
+    ports:
+      - "127.0.0.1:${ATLUS_PORT:-8765}:8765"
+    init: true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/status', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 45s

@@ -1,7 +1,6 @@
 """Check display order and export permitted movement along every real polyline."""
 import json
 import engine as e
-import catalog
 from library import shape
 
 from atlus.simulation.r4_demand import snap, sample
@@ -30,6 +29,7 @@ def illustration(g,domain,pattern):
     return paths
 
 def build():
+    import catalog
     bank={}
     for name in ('library','samples'):
         cards=json.loads((e.HERE/(name+'.js')).read_text(encoding='utf8').split('=',1)[1].strip()[:-1])

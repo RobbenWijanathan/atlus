@@ -4,7 +4,14 @@ How much can a road map tell us about traffic? Atlus first studies prediction of
 
 ## Run the webapp
 
-[Atlus run instructions](atlus-web/README.md) cover both modes. Open [Atlus Offline.html](atlus-web/Atlus%20Offline.html) for recorded comparisons, or use `Start Atlus.cmd` on the configured research computer for Live mode.
+For Live mode, start Docker and run the following from the repository root.
+
+```sh
+cd atlus-web
+docker compose up --build
+```
+
+Open [http://localhost:8765](http://localhost:8765). The checkout includes the trained models and maps. See [setup and verification](atlus-web/README.md) or open [Atlus Offline.html](atlus-web/Atlus%20Offline.html) for recorded comparisons without Docker.
 
 ## Reading order
 

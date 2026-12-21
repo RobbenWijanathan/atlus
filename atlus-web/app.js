@@ -1,6 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id), canvas=$('canvas'), ctx=canvas.getContext('2d');
-const live=location.protocol==='http:' && location.hostname==='127.0.0.1';
+const live=location.protocol==='http:' && ['127.0.0.1','localhost'].includes(location.hostname);
 const models={N:'ANN',G:'GNN',C:'CNN',T:'CatBoost'};
 const menus=[...document.querySelectorAll('nav button')];
 const knobs=[

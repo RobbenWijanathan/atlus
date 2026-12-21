@@ -1,0 +1,12 @@
+**
+!src/atlus/**
+!atlus-web/*.py
+!atlus-web/*.js
+!atlus-web/*.html
+!atlus-web/style.css
+!atlus-web/profiles.json
+!atlus-web/runtime/**
+!atlus-web/deploy/requirements-linux.txt
+atlus-web/Atlus Offline.html
+**/__pycache__/
+**/*.pyc

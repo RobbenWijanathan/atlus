@@ -6,3 +6,6 @@ tmp*/
 samples/*.json
 !samples/index.json
 *.zip
+
+# Only exported C1 inference weights are shipped.
+!runtime/models/*/weights.pt

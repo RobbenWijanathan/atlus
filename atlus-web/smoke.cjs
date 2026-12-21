@@ -6,7 +6,7 @@ const assert=require('node:assert/strict');
  const p=await browser.newPage({viewport:{width:1440,height:900}});
  const errors=[];
  p.on('pageerror',e=>{console.error(e);errors.push(e.message)});
- await p.goto('http://127.0.0.1:8765/');
+ await p.goto(process.env.ATLUS_URL||'http://127.0.0.1:8765/');
  await p.waitForSelector('#run:enabled',{timeout:5000});
  const table=()=>p.locator('tbody').innerText();
  assert.equal(await p.locator('details').count(),0);

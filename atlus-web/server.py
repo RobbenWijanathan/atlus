@@ -2,17 +2,21 @@
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from threading import Thread,Lock
 import traceback, secrets, mimetypes, json
-import sys, webbrowser
+import os, sys, webbrowser
 import engine as e
 import spatial
 import metro
-import catalog
 from library import shape
 from road_directions import illustration
 
 models=e.load()
-allowed={k for k,v in json.loads((e.HERE/'library.js').read_text()[len('const library='):-1]).items() if v['kind']=='crop'}
-samples={r['key']:r for r in e.read(e.HERE/'samples/index.json')}
+if e.PACKAGED:
+    allowed=set(e.PLAN)
+    samples={}
+else:
+    import catalog
+    allowed={k for k,v in json.loads((e.HERE/'library.js').read_text()[len('const library='):-1]).items() if v['kind']=='crop'}
+    samples={r['key']:r for r in e.read(e.HERE/'samples/index.json')}
 state={}
 guard=Lock()
 port=8765
@@ -100,7 +104,9 @@ class API(BaseHTTPRequestHandler):
             return self.send((e.HERE/name).read_bytes(),mime=mimetypes.guess_type(name)[0]+'; charset=utf-8')
         self.send({},404)
     def do_POST(self):
-        if self.path not in ('/start','/preview') or self.headers.get('Origin')!=f'http://127.0.0.1:{port}' or self.headers.get('Content-Type')!='application/json':
+        host=self.headers.get('Host','')
+        if (self.path not in ('/start','/preview') or host.split(':')[0] not in ('127.0.0.1','localhost')
+                or self.headers.get('Origin')!='http://'+host or self.headers.get('Content-Type')!='application/json'):
             return self.send({},403)
         try:
             size=int(self.headers['Content-Length'])
@@ -133,7 +139,7 @@ if __name__=='__main__':
         else:
             webbrowser.open(f'http://127.0.0.1:{port}/')
             sys.exit()
-    server=ThreadingHTTPServer(('127.0.0.1',port),API)
+    server=ThreadingHTTPServer((os.environ.get('ATLUS_BIND','127.0.0.1'),port),API)
     print(f'Atlus ready at http://127.0.0.1:{port}',flush=True)
     if '--open' in sys.argv:webbrowser.open(f'http://127.0.0.1:{port}/')
     server.serve_forever()

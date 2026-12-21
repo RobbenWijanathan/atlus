@@ -1,59 +1,48 @@
 # Run Atlus
 
-Atlus is one webapp with two modes. Both work without internet access once the required files are on your computer.
+Atlus has two modes. **Live** runs all 12 model variants and SUMO on your computer and lets you generate new maps. **Offline** opens a single file with the recorded comparisons.
 
-| Mode | Open | What you can do |
-| --- | --- | --- |
-| **Live** | `Start Atlus.cmd` on the configured Windows research computer | Explore saved comparisons, generate networks, run the 12 model variants and start fresh SUMO simulations |
-| **Offline** | `Atlus Offline.html` in a browser | Explore saved results for 168 maps under light and heavy demand, switch models and view the animated roads |
+## Live from a fresh clone
 
-## Live
+Install Git and Docker with the Compose plugin. Start Docker with Linux containers enabled. The image targets Linux x86-64 and runs on CPU. The first build needs an internet connection and several GB of available disk space. Python, model weights, map data and SUMO are supplied by the checkout and the build. There is no database, API key or separate research checkout to configure.
 
-1. Open the `atlus-web` folder and double-click **Start Atlus.cmd**. Keep the terminal open while using the app.
-2. Wait for the browser to open [Atlus on this computer](http://127.0.0.1:8765/). If the server is already running, open that link directly.
-3. Check for **Local** in the header. Selecting a real map initially shows **Recorded** results. Click **Run live comparison** to recompute them. The trip summary changes to **Live** when the run finishes.
-4. To create a city, select **Generate**, adjust the network and demand, then click **Generate and evaluate**.
-5. Press **Ctrl+C** in the server terminal to stop it. If prompted, press a key to close the launcher.
-
-Alternatively, from the root of the configured `atlus` checkout in PowerShell, run
-
-```powershell
-.\.venv\Scripts\python.exe -B .\atlus-web\server.py --open
+```sh
+git clone --depth 1 https://github.com/RobbenWijanathan/atlus.git
+cd atlus/atlus-web
+docker compose up --build
 ```
+
+Wait for **Atlus ready**. Open [http://localhost:8765](http://localhost:8765) on the same computer. The header should say **Local**. Keep the terminal open.
+
+1. Select **Real → Jakarta → Light**. The first scores are recorded so the map opens immediately.
+2. Click **Run live comparison**. The trip summary changes to **Live** when inference and SUMO finish. The reference service should be about **21.53** with **184 of 250** trips completed.
+3. Select **Generate**, adjust a layout, then click **Generate and evaluate** to run a new scenario.
+
+Stop with **Ctrl+C**. From the same folder run `docker compose up` next time, or `docker compose up --build` after pulling changes. To remove the container and its network run `docker compose down`.
+
+### Check the installation
+
+With Live running and idle, open another terminal in `atlus/atlus-web` and run
+
+```sh
+docker compose exec web python check_live.py
+```
+
+This verifies the 168 map geometries and 336 recorded scenario settings, compares fresh predictions and SUMO results for Jakarta and Yerevan, then generates and evaluates a new map. Wait until it finishes before running another comparison.
+
+### Troubleshooting
+
+- **Port 8765 in use.** Create a file named `.env` in `atlus-web` with the line `ATLUS_PORT=8766`. Start Compose again and open [http://localhost:8766](http://localhost:8766).
+- **Archive mode.** Open the localhost link above. Double-clicking an HTML file always uses Offline mode.
+- **No response.** Check `docker compose ps` and `docker compose logs --tail 50 web`. The first image build downloads CPU libraries. Wait for the server to start.
+- **Windows.** After Docker starts, `Start Atlus.cmd` can run Compose in a fresh checkout. On the original research machine it can also launch the existing native environment.
+- **ARM hosts.** The supplied image requires x86-64 emulation on ARM. Native ARM builds have not been verified.
+
+Live binds to the host loopback address and handles one comparison at a time. It is intended for local use. The [runtime data](runtime/README.md) includes inference parameters and the graphs used in the menu. Regenerating the research assets requires the original research environment.
 
 ## Offline
 
-1. [Download Atlus Offline.html](https://github.com/RobbenWijanathan/atlus/raw/refs/heads/main/atlus-web/Atlus%20Offline.html) or find it in the cloned `atlus-web` folder.
-2. Double-click the downloaded file. The header shows **Archive mode**. No installation or server is needed.
-3. Choose a city, demand level and training set. **Generate** and fresh runs are disabled. Keep the HTML file alone if you want to take Atlus to another computer.
-
-## What a fresh clone includes
-
-GitHub contains the Live server code and the complete Offline file. Live needs the existing research environment, including the trained model bundles, which are excluded from Git. Installing Python alone will not supply them. For a new computer with only the repository, use **Offline**.
-
-The Windows launcher expects the following folders under a common workspace. The development copy of `atlus-web` can also sit directly under the workspace.
-
-```text
-workspace/
-  atlus/
-    .venv/Scripts/python.exe
-    atlus-web/
-  atlus-pre-c2/
-    src/atlus/simulation/
-    dataset/                    city_catalog.csv and catalog road files
-  atlus-surrogate/dataset/
-    reports/mobility_data_pilot/r4_sources.csv
-    outputs/
-      ann-env/
-      traffic-index-env/
-      simulation-env/sumo/bin/  sumo.exe and netconvert.exe
-      c1/
-        plan.json
-        graphs/
-        ann/restored/fit-200/study/group/   12 inference bundles
-```
-
-If the launcher reports missing files, check these paths. If Live controls stay disabled, check that the server terminal is open and use `http://127.0.0.1:8765/` exactly. Opening the HTML file always starts Offline mode.
+[Download Atlus Offline.html](https://github.com/RobbenWijanathan/atlus/raw/refs/heads/main/atlus-web/Atlus%20Offline.html) or open it from the cloned `atlus-web` folder. No installation is needed. **Archive mode** shows recorded light and heavy results for 168 maps. Generation and fresh runs are disabled.
 
 Road geometry © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License.
 
@@ -81,7 +70,7 @@ For example, Jakarta's routing estimate is 25.72. The mixed ANN predicts 22.07 a
 
 Both sources use OpenStreetMap road geometry. The 42 C1 validation districts span 12 cities. The additional 126 cities are exploratory major-road samples from development catalog groups outside C1. Qualification tries 5, 3 and 7 km squares in order, retains complete links and requires 40–2,600 arcs, a successful light comparison and at least one arrival. This selection affects representativeness. The faint layer uses nearby geometry in the same coordinates and never adds routes to the simulation.
 
-Run source_audit.py to check training overlap, prediction coverage and trip counts. For a rebuild use the project environment and run catalog.py for Jakarta, build_samples.py for the sample cache, heavy.py to resume missing heavy runs, pack_samples.py, context.py, benchmark.py, road_directions.py and offline.py. The builder reuses existing sample files. Refresh the cache if models, graphs or scoring assumptions change.
+In the original research workspace, run source_audit.py to check training overlap, prediction coverage and trip counts. For a rebuild use the project environment and run catalog.py for Jakarta, build_samples.py for the sample cache, heavy.py to resume missing heavy runs, pack_samples.py, context.py, benchmark.py, road_directions.py and offline.py. The builder reuses existing sample files. Refresh the cache if models, graphs or scoring assumptions change.
 
 ## Multiple regions
 
@@ -93,7 +82,7 @@ The generator composes two scales. Local subcenters influence point placement, w
 
 The spatial generator uses dispersed point sampling, a Delaunay candidate graph, forced orbital links, a weighted connected backbone and additional edges to approximate the requested mean degree. The rings share a deformed boundary around the map origin. Spokes and branching are preferences. Bridges remain two-way. Reference profiles influence the spatial sampling grid, directional preferences and degree targets. The generator exchanges optional edges to approximate the reference frequencies of nodes with 1, 2, 3, 4 or 5+ distinct neighbours. It does not infer rings from the reference city, recreate its physical layout or predict observed congestion. Adding rings to a reference design is a user-defined experiment.
 
-Run profiles.py to rebuild profiles.json from 342 catalog GraphML extracts. The measurements collapse parallel and opposite arcs into one physical endpoint pair and omit loops and isolated nodes. Run spatial_test.py with the project Python to exercise six scenarios through all models and SUMO. The --sweep option checks 100 combinations for planarity, connectivity and road count. The --profiles option checks one fixed design per catalog city. All 342 generated successfully. Median total variation distance for the degree distribution was 0.0074 and maximum 0.0899 at that seed. This measures fit to a target used during generation, not independent realism or model accuracy.
+In the research workspace, run profiles.py to rebuild profiles.json from 342 catalog GraphML extracts. The measurements collapse parallel and opposite arcs into one physical endpoint pair and omit loops and isolated nodes. Run spatial_test.py with the project Python to exercise six scenarios through all models and SUMO. The --sweep option checks 100 combinations for planarity, connectivity and road count. The --profiles option checks one fixed design per catalog city. All 342 generated successfully. Median total variation distance for the degree distribution was 0.0074 and maximum 0.0899 at that seed. This measures fit to a target used during generation, not independent realism or model accuracy.
 
 ## What can be claimed
 

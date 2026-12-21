@@ -1,0 +1,42 @@
+{
+  "adapter": "07134864b307c27b",
+  "digest": "e00f0b1fdf2ebc3170a22f3515b207a138ef4deba9c320549652294e4523fdce",
+  "file": "weights.pt",
+  "kind": "C",
+  "patterns": [
+    "inbound",
+    "distributed",
+    "local",
+    "cross"
+  ],
+  "protocol": {
+    "files": {
+      "c1_anchor": "35e2ed9850c4eb21eecf42aed037cc3893a99d6c0badc928a04f17b93880a087",
+      "c1_net": "469be5b42de24ef6cfe81f2912175483003d745db0b707598ab4f57b7180de4c",
+      "c1_protocol": "a12fa9a0d4ce89b95f82fb020a8644009b5cc24bf9726eaf9908a3e071ae44ab",
+      "c1_train": "69bb4bc3332342d47f740f4cb0d6d6e3d0118a3de5b186c1f05e585015a11177",
+      "r4b_models": "f0583c8c025d7fbce6d7a0e0326a93e2c504b29a3f9c62a59524f68eebbb8c31"
+    },
+    "name": "C1-restored-v1",
+    "selected": "endpoint-group-mae-service-completion"
+  },
+  "routing": {
+    "files": {
+      "c1_routing": "79131791d38f286750b17b0ab4315b1f80a17bc42b389d9a89ca19e5a8298763",
+      "graph_v2": "1d151796108f632aebdd63e5082c59d4adca945d79f07cea1b71d694b108955d",
+      "policy_v2": "6772a9f97ef75a604a8cabb446ab516885c784c43030dacfc72a7df1ffb0c394",
+      "r4_demand": "de536304614f192ecdf83980fdecb89504357c0da59ba79bddb3f0affe819205",
+      "r4_phase4_probe": "f6d470ae3a667641dd4f622f281c448dbc083a5dd068ce60fdad118e64299430",
+      "r4_score": "addf0a462716507f9616f51524ba7499a7d4f6f320c1e1750a3ca0b0d3a82a8d",
+      "routing_v2": "c461e6eea4c8b77330d71b03ff992c148e0978102c131a990200e71f102e1471"
+    },
+    "policy": "PFA",
+    "radius": 500,
+    "requests": 1024,
+    "seeds": [
+      4100001,
+      4100002
+    ]
+  },
+  "task": "57084c463444afa9a0e26c7a05d034748f1760f219975f246f6b172fdf8e4e28"
+}

@@ -1,0 +1,2858 @@
+{
+  "yerevan__armenia-1-1": {
+    "id": "yerevan__armenia-1-1",
+    "kind": "crop",
+    "km": 1.4769102759805612,
+    "pattern": "cross",
+    "loads": [
+      74,
+      148,
+      296,
+      592,
+      1184
+    ],
+    "seeds": [
+      1254720369
+    ],
+    "sha": "73a4b18e7b318dd08fa852a6777f4fff1a1aa4662e225bf79b4c669b051dad23"
+  },
+  "yerevan__armenia-1-2": {
+    "id": "yerevan__armenia-1-2",
+    "kind": "crop",
+    "km": 2.1964195653024903,
+    "pattern": "inbound",
+    "loads": [
+      110,
+      220,
+      440,
+      880,
+      1760
+    ],
+    "seeds": [
+      1389780829
+    ],
+    "sha": "ab28955988f85ffb6da4197dbba231e2470842c567eaccd80ffda4379a41d034"
+  },
+  "yerevan__armenia-2-0": {
+    "id": "yerevan__armenia-2-0",
+    "kind": "crop",
+    "km": 2.5585426786513183,
+    "pattern": "distributed",
+    "loads": [
+      128,
+      256,
+      512,
+      1024,
+      2048
+    ],
+    "seeds": [
+      3128818339
+    ],
+    "sha": "1373b68bf0e459a295c31be4eede48eb35c8612346a191bf594c9e7071b7ac6b"
+  },
+  "yerevan__armenia-2-1": {
+    "id": "yerevan__armenia-2-1",
+    "kind": "crop",
+    "km": 3.689430518700311,
+    "pattern": "distributed",
+    "loads": [
+      184,
+      368,
+      736,
+      1472,
+      2944
+    ],
+    "seeds": [
+      1117549870
+    ],
+    "sha": "4baa8bc08ab9867ad9f718ba86a2e13d34d9dad27d64522d826968638dc9faed"
+  },
+  "san_salvador__el_salvador-0-2": {
+    "id": "san_salvador__el_salvador-0-2",
+    "kind": "crop",
+    "km": 0.6979955824206172,
+    "pattern": "distributed",
+    "loads": [
+      35,
+      70,
+      140,
+      280,
+      560
+    ],
+    "seeds": [
+      35844768
+    ],
+    "sha": "44c32772a7b34472c068374073d09c08e601a9458874ad9fdf5892e7fb91bce9"
+  },
+  "san_salvador__el_salvador-1-1": {
+    "id": "san_salvador__el_salvador-1-1",
+    "kind": "crop",
+    "km": 1.71575549839062,
+    "pattern": "inbound",
+    "loads": [
+      86,
+      172,
+      344,
+      688,
+      1376
+    ],
+    "seeds": [
+      4197209068
+    ],
+    "sha": "c19323f3e141db22574b197ab0e2f909b5d2534906a3c74ba36939d6b4275fbd"
+  },
+  "san_salvador__el_salvador-1-2": {
+    "id": "san_salvador__el_salvador-1-2",
+    "kind": "crop",
+    "km": 2.3296811262074555,
+    "pattern": "local",
+    "loads": [
+      116,
+      232,
+      464,
+      928,
+      1856
+    ],
+    "seeds": [
+      208647499
+    ],
+    "sha": "db4dfebb81c04dae855b6051b41e0bf8a70105524db249d649fd8c881a9efc3b"
+  },
+  "chisinau__moldova-1-1": {
+    "id": "chisinau__moldova-1-1",
+    "kind": "crop",
+    "km": 1.60684044004779,
+    "pattern": "distributed",
+    "loads": [
+      80,
+      160,
+      320,
+      640,
+      1280
+    ],
+    "seeds": [
+      4058345800
+    ],
+    "sha": "15af6b59483112988420ef54eea6e92c9ed5132fe6bbd383afef87321f16352f"
+  },
+  "chisinau__moldova-1-2": {
+    "id": "chisinau__moldova-1-2",
+    "kind": "crop",
+    "km": 1.8666968477823047,
+    "pattern": "inbound",
+    "loads": [
+      93,
+      186,
+      372,
+      744,
+      1488
+    ],
+    "seeds": [
+      3723724076
+    ],
+    "sha": "b1ebdb0bb5a51247e0d5aa9ed9ecd9afb17e92a1aaefcead187daea57ebc62d5"
+  },
+  "chisinau__moldova-2-0": {
+    "id": "chisinau__moldova-2-0",
+    "kind": "crop",
+    "km": 2.5500483688437487,
+    "pattern": "cross",
+    "loads": [
+      128,
+      256,
+      512,
+      1024,
+      2048
+    ],
+    "seeds": [
+      3485877645
+    ],
+    "sha": "99e0d9e3d11024d22d014b0674dd0cd320d3a90a22df76885333ab8588bf8927"
+  },
+  "chisinau__moldova-2-1": {
+    "id": "chisinau__moldova-2-1",
+    "kind": "crop",
+    "km": 3.4099366405003457,
+    "pattern": "local",
+    "loads": [
+      170,
+      340,
+      680,
+      1360,
+      2720
+    ],
+    "seeds": [
+      2883258731
+    ],
+    "sha": "fe4140b988cc015aa343f74981b63948b165ab29e1cabb00a5a87b0ac6ab8e87"
+  },
+  "chisinau__moldova-2-2": {
+    "id": "chisinau__moldova-2-2",
+    "kind": "crop",
+    "km": 4.651459670017427,
+    "pattern": "distributed",
+    "loads": [
+      233,
+      466,
+      932,
+      1864,
+      3728
+    ],
+    "seeds": [
+      4159314809
+    ],
+    "sha": "3bf28acb131ba530777c5a0ad94451d0659109b3c72d8790e39e9992ee963c04"
+  },
+  "casablanca__morocco-0-1": {
+    "id": "casablanca__morocco-0-1",
+    "kind": "crop",
+    "km": 0.5923190366880713,
+    "pattern": "cross",
+    "loads": [
+      32,
+      64,
+      128,
+      256,
+      512
+    ],
+    "seeds": [
+      4062740312
+    ],
+    "sha": "ebfd20155f0b5e51f41b0856d6958477db85dd5af114d30c8d01c56fc75d753a"
+  },
+  "casablanca__morocco-0-2": {
+    "id": "casablanca__morocco-0-2",
+    "kind": "crop",
+    "km": 0.715066842695005,
+    "pattern": "local",
+    "loads": [
+      36,
+      72,
+      144,
+      288,
+      576
+    ],
+    "seeds": [
+      416482409
+    ],
+    "sha": "325f562ed79a5e7948ac6befde29fcc122f6198f68fab9d016d95e9d7a2e73a1"
+  },
+  "tunis__tunisia-0-1": {
+    "id": "tunis__tunisia-0-1",
+    "kind": "crop",
+    "km": 0.6088482803686713,
+    "pattern": "local",
+    "loads": [
+      32,
+      64,
+      128,
+      256,
+      512
+    ],
+    "seeds": [
+      2994144870
+    ],
+    "sha": "2230712592d1170b3684f6735cd3c4dcbc71d2b338da7d122b9450b1452706bd"
+  },
+  "tunis__tunisia-0-2": {
+    "id": "tunis__tunisia-0-2",
+    "kind": "crop",
+    "km": 0.8806631921168789,
+    "pattern": "local",
+    "loads": [
+      44,
+      88,
+      176,
+      352,
+      704
+    ],
+    "seeds": [
+      3843784124
+    ],
+    "sha": "85368887b3aa27ef24db68302f1943c8edd5b905e0d56ef95fb0ff6b3cd7290c"
+  },
+  "tunis__tunisia-1-0": {
+    "id": "tunis__tunisia-1-0",
+    "kind": "crop",
+    "km": 1.3113710758913464,
+    "pattern": "distributed",
+    "loads": [
+      66,
+      132,
+      264,
+      528,
+      1056
+    ],
+    "seeds": [
+      3848531392
+    ],
+    "sha": "d404bac7ff8867832595769695fda71f2f3280b400c42dd784984e41256b88b6"
+  },
+  "tunis__tunisia-1-2": {
+    "id": "tunis__tunisia-1-2",
+    "kind": "crop",
+    "km": 1.905275007395955,
+    "pattern": "distributed",
+    "loads": [
+      95,
+      190,
+      380,
+      760,
+      1520
+    ],
+    "seeds": [
+      2239199431
+    ],
+    "sha": "373ea65c77b7caea16bf2fb48570edf107921eb2b2ce65dbd2c16fdc2ae69fa6"
+  },
+  "tunis__tunisia-2-0": {
+    "id": "tunis__tunisia-2-0",
+    "kind": "crop",
+    "km": 2.5253312409022137,
+    "pattern": "local",
+    "loads": [
+      126,
+      252,
+      504,
+      1008,
+      2016
+    ],
+    "seeds": [
+      3204094084
+    ],
+    "sha": "4e44d24809964a3463320d6f40563a451005f35cff9caf70c4840e5993995509"
+  },
+  "sofia__bulgaria-1-0": {
+    "id": "sofia__bulgaria-1-0",
+    "kind": "crop",
+    "km": 1.3123949432199806,
+    "pattern": "local",
+    "loads": [
+      66,
+      132,
+      264,
+      528,
+      1056
+    ],
+    "seeds": [
+      3385520413
+    ],
+    "sha": "b022f285685be1cbfe3f336fcf036f02648980ca5cdaf316dbe4a877838efc4e"
+  },
+  "sofia__bulgaria-2-0": {
+    "id": "sofia__bulgaria-2-0",
+    "kind": "crop",
+    "km": 2.9762833283707444,
+    "pattern": "local",
+    "loads": [
+      149,
+      298,
+      596,
+      1192,
+      2384
+    ],
+    "seeds": [
+      653149678
+    ],
+    "sha": "d6e7cb06700983a9ddf0b841959eba37bc644dc08b9822de6942b27091d4cc85"
+  },
+  "sofia__bulgaria-2-1": {
+    "id": "sofia__bulgaria-2-1",
+    "kind": "crop",
+    "km": 3.3345390941049846,
+    "pattern": "local",
+    "loads": [
+      167,
+      334,
+      668,
+      1336,
+      2672
+    ],
+    "seeds": [
+      3775004996
+    ],
+    "sha": "fd1fdf9fa8c4ad8e25aa6eeee9bf64e17242e1096f3594ec218cd2242132bf3c"
+  },
+  "riga__latvia-1-1": {
+    "id": "riga__latvia-1-1",
+    "kind": "crop",
+    "km": 1.5922057545039539,
+    "pattern": "inbound",
+    "loads": [
+      80,
+      160,
+      320,
+      640,
+      1280
+    ],
+    "seeds": [
+      2583303917
+    ],
+    "sha": "08d7655c4d5b6ed73ec4d819adb41313e58366458bd871491175095aa0c0dfdc"
+  },
+  "riga__latvia-1-2": {
+    "id": "riga__latvia-1-2",
+    "kind": "crop",
+    "km": 2.3347152094571926,
+    "pattern": "local",
+    "loads": [
+      117,
+      234,
+      468,
+      936,
+      1872
+    ],
+    "seeds": [
+      2478341504
+    ],
+    "sha": "3b77f1119949d22dab10dd0920e558b52ca65ccf0a410be3edb7c601cd6b7a0e"
+  },
+  "riga__latvia-2-0": {
+    "id": "riga__latvia-2-0",
+    "kind": "crop",
+    "km": 2.7802419319136473,
+    "pattern": "local",
+    "loads": [
+      139,
+      278,
+      556,
+      1112,
+      2224
+    ],
+    "seeds": [
+      1799883539
+    ],
+    "sha": "e4daa8f36b84016545d0033fc4fa823267546cd10bace2a515ad1893fd03a479"
+  },
+  "pune__india-0-1": {
+    "id": "pune__india-0-1",
+    "kind": "crop",
+    "km": 0.5536065428279839,
+    "pattern": "inbound",
+    "loads": [
+      32,
+      64,
+      128,
+      256,
+      512
+    ],
+    "seeds": [
+      2757806890
+    ],
+    "sha": "8fc9d316c71f9e3fece0ce80ef6a4b7f3ec97e7d2a4b3cfea4f3368198019e7a"
+  },
+  "pune__india-1-1": {
+    "id": "pune__india-1-1",
+    "kind": "crop",
+    "km": 1.4548436169835017,
+    "pattern": "local",
+    "loads": [
+      73,
+      146,
+      292,
+      584,
+      1168
+    ],
+    "seeds": [
+      3624627922
+    ],
+    "sha": "d15f086e39447ab81df395a54d23a1f6e76c0b57203e5a956e01c36813b3f4b3"
+  },
+  "pune__india-1-2": {
+    "id": "pune__india-1-2",
+    "kind": "crop",
+    "km": 2.220956520086983,
+    "pattern": "inbound",
+    "loads": [
+      111,
+      222,
+      444,
+      888,
+      1776
+    ],
+    "seeds": [
+      3133663053
+    ],
+    "sha": "5c68185af359c04c23e192800163cf56e0c4c4154c5e002ade91779c456f6e4d"
+  },
+  "pune__india-2-1": {
+    "id": "pune__india-2-1",
+    "kind": "crop",
+    "km": 3.513793417086358,
+    "pattern": "distributed",
+    "loads": [
+      176,
+      352,
+      704,
+      1408,
+      2816
+    ],
+    "seeds": [
+      193528907
+    ],
+    "sha": "cdffced53b425a4f82c3352beffb3dd42311f7866bf50568ff92b008135533e6"
+  },
+  "quito__ecuador-0-2": {
+    "id": "quito__ecuador-0-2",
+    "kind": "crop",
+    "km": 0.8910625721492245,
+    "pattern": "inbound",
+    "loads": [
+      45,
+      90,
+      180,
+      360,
+      720
+    ],
+    "seeds": [
+      1208303315
+    ],
+    "sha": "126b31198ed5d5a15be42664620ed6a8b94615438790a9aae1226b8333a44ad3"
+  },
+  "quito__ecuador-1-1": {
+    "id": "quito__ecuador-1-1",
+    "kind": "crop",
+    "km": 1.42766562097935,
+    "pattern": "cross",
+    "loads": [
+      71,
+      142,
+      284,
+      568,
+      1136
+    ],
+    "seeds": [
+      586685457
+    ],
+    "sha": "148058e6f247341bfe972d6816b03eb645583ca5d5ac50e7587c4d5336dac061"
+  },
+  "quito__ecuador-1-2": {
+    "id": "quito__ecuador-1-2",
+    "kind": "crop",
+    "km": 1.9211020236086966,
+    "pattern": "local",
+    "loads": [
+      96,
+      192,
+      384,
+      768,
+      1536
+    ],
+    "seeds": [
+      3118064700
+    ],
+    "sha": "56c62d659935908966cebf5febb0bdd67e74b3b072f6e5af2b892f1a194a7788"
+  },
+  "quito__ecuador-2-0": {
+    "id": "quito__ecuador-2-0",
+    "kind": "crop",
+    "km": 2.893008179247805,
+    "pattern": "local",
+    "loads": [
+      145,
+      290,
+      580,
+      1160,
+      2320
+    ],
+    "seeds": [
+      2179648543
+    ],
+    "sha": "dda71df176ae3adc9012452c72454001caef636db28fae1462bd8db8831b43c9"
+  },
+  "durban__south_africa-1-1": {
+    "id": "durban__south_africa-1-1",
+    "kind": "crop",
+    "km": 1.7985659371657055,
+    "pattern": "inbound",
+    "loads": [
+      90,
+      180,
+      360,
+      720,
+      1440
+    ],
+    "seeds": [
+      1781669281
+    ],
+    "sha": "d892f1b057ffcc7c830f11170075c1fdabaf2558ad3df0fb3baa1011579120be"
+  },
+  "durban__south_africa-1-2": {
+    "id": "durban__south_africa-1-2",
+    "kind": "crop",
+    "km": 2.180308623240781,
+    "pattern": "distributed",
+    "loads": [
+      109,
+      218,
+      436,
+      872,
+      1744
+    ],
+    "seeds": [
+      1342824512
+    ],
+    "sha": "af9cd999164a0512073a5074c21a4ff6ab1ef03358542f4b559bd27856671296"
+  },
+  "durban__south_africa-2-0": {
+    "id": "durban__south_africa-2-0",
+    "kind": "crop",
+    "km": 2.7160147847731335,
+    "pattern": "local",
+    "loads": [
+      136,
+      272,
+      544,
+      1088,
+      2176
+    ],
+    "seeds": [
+      3623587963
+    ],
+    "sha": "03a0cd530a97007f55560ace70a6f6aac7a195c5eac2ef01a6a5588afc8fbcd2"
+  },
+  "hyderabad__india-0-1": {
+    "id": "hyderabad__india-0-1",
+    "kind": "crop",
+    "km": 0.5026022508500931,
+    "pattern": "inbound",
+    "loads": [
+      32,
+      64,
+      128,
+      256,
+      512
+    ],
+    "seeds": [
+      1799786661
+    ],
+    "sha": "05c84e0fc76a4dd5a8dc59e9ce54b21d0543b16b1f93f7bca174e687bf1d2394"
+  },
+  "hyderabad__india-1-0": {
+    "id": "hyderabad__india-1-0",
+    "kind": "crop",
+    "km": 1.2284622488750647,
+    "pattern": "distributed",
+    "loads": [
+      61,
+      122,
+      244,
+      488,
+      976
+    ],
+    "seeds": [
+      2999052428
+    ],
+    "sha": "a80da85bd069d93c708213aa80867fe28b3642bdfe35b7baf38be1633a12de7c"
+  },
+  "hyderabad__india-1-1": {
+    "id": "hyderabad__india-1-1",
+    "kind": "crop",
+    "km": 1.7947490608592662,
+    "pattern": "inbound",
+    "loads": [
+      90,
+      180,
+      360,
+      720,
+      1440
+    ],
+    "seeds": [
+      1867527880
+    ],
+    "sha": "47e8d299363801bc8508801d0a76fadd6a3a68c8b85fdd1dcd34f173244ddb77"
+  },
+  "hyderabad__india-1-2": {
+    "id": "hyderabad__india-1-2",
+    "kind": "crop",
+    "km": 2.2995867966214374,
+    "pattern": "distributed",
+    "loads": [
+      115,
+      230,
+      460,
+      920,
+      1840
+    ],
+    "seeds": [
+      964925657
+    ],
+    "sha": "1ffff06197cb365f819aa3166d33725881d357b5bf96e5e41df17b531f6f1741"
+  },
+  "bangalore__india-1-0": {
+    "id": "bangalore__india-1-0",
+    "kind": "crop",
+    "km": 1.1694711318539588,
+    "pattern": "local",
+    "loads": [
+      58,
+      116,
+      232,
+      464,
+      928
+    ],
+    "seeds": [
+      2605849936
+    ],
+    "sha": "9d81d91c9ba9bcf12b60bb601ffa4a39b56767c21ea7ff0fdb0e4237891fad41"
+  },
+  "bangalore__india-1-1": {
+    "id": "bangalore__india-1-1",
+    "kind": "crop",
+    "km": 1.5690139717263645,
+    "pattern": "inbound",
+    "loads": [
+      78,
+      156,
+      312,
+      624,
+      1248
+    ],
+    "seeds": [
+      2864521872
+    ],
+    "sha": "827436314240040b43c1ef5b307e4b5352ef450fec08b901e99213ae6e2185cd"
+  },
+  "jakarta__indonesia": {
+    "id": "jakarta__indonesia",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      3823021649
+    ],
+    "sha": "70e13f3b012a9d113215b0e863ac2ed318fa87d05d01d80e76a3e9870d61de32"
+  },
+  "adelaide__australia": {
+    "id": "adelaide__australia",
+    "kind": "catalog",
+    "km": 3,
+    "pattern": "distributed",
+    "loads": [
+      150,
+      300,
+      600,
+      1200,
+      2400
+    ],
+    "seeds": [
+      1878803204
+    ],
+    "sha": "835453b182024a19bdbad16b9cf0b9fb94cea869a527e3c3aa7b5d671ec33360"
+  },
+  "albuquerque__nm__united_states": {
+    "id": "albuquerque__nm__united_states",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      200716840
+    ],
+    "sha": "6d0e4b8b57ba940f9d111e223cc2e7ef13a20e49b8a7d6fc112248515e67ca8b"
+  },
+  "almaty__kazakhstan": {
+    "id": "almaty__kazakhstan",
+    "kind": "catalog",
+    "km": 3,
+    "pattern": "distributed",
+    "loads": [
+      150,
+      300,
+      600,
+      1200,
+      2400
+    ],
+    "seeds": [
+      3646862395
+    ],
+    "sha": "a3f6f071dad83bf69ec7ee6e6c4e957f8a21ff777c71fbc417e7dca86efb9269"
+  },
+  "amsterdam__netherlands": {
+    "id": "amsterdam__netherlands",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      2289183489
+    ],
+    "sha": "6247beb857bb974bc65056e15703802a2cd03574a57f10c829d18e7d2bf592b3"
+  },
+  "anchorage__ak__united_states": {
+    "id": "anchorage__ak__united_states",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      1931718710
+    ],
+    "sha": "6fd0c06895f43b796332718ea941c7af885ac274263e8f646ad848ccbf330762"
+  },
+  "astana_nur_sultan__kazakhstan": {
+    "id": "astana_nur_sultan__kazakhstan",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      4179082426
+    ],
+    "sha": "556349e4f811496f8e45efe989b5dd9b14ceae3226e007f3258fd2a17f6c2093"
+  },
+  "athens__greece": {
+    "id": "athens__greece",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      3372394293
+    ],
+    "sha": "3c537ed15fcd895162de49de31f9e05f34fdedc24157e074caf9d547e094abc4"
+  },
+  "atlanta__ga__united_states": {
+    "id": "atlanta__ga__united_states",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      3818936220
+    ],
+    "sha": "a5337b83402775180a57aa079cad05c7000b5be51180c6881385b2efc269a812"
+  },
+  "auckland__new_zealand": {
+    "id": "auckland__new_zealand",
+    "kind": "catalog",
+    "km": 3,
+    "pattern": "distributed",
+    "loads": [
+      150,
+      300,
+      600,
+      1200,
+      2400
+    ],
+    "seeds": [
+      2053393537
+    ],
+    "sha": "16b2af360e94748c5ff9947300b58f513269ff08a86f3026d32271ed453a9858"
+  },
+  "austin__tx__united_states": {
+    "id": "austin__tx__united_states",
+    "kind": "catalog",
+    "km": 3,
+    "pattern": "distributed",
+    "loads": [
+      150,
+      300,
+      600,
+      1200,
+      2400
+    ],
+    "seeds": [
+      2824871689
+    ],
+    "sha": "efe1cfd8eb44bc2dacd2e5614755d0c0e2d572a65c56fcc495137f5a7c4e7c91"
+  },
+  "baltimore__md__united_states": {
+    "id": "baltimore__md__united_states",
+    "kind": "catalog",
+    "km": 3,
+    "pattern": "distributed",
+    "loads": [
+      150,
+      300,
+      600,
+      1200,
+      2400
+    ],
+    "seeds": [
+      1471143533
+    ],
+    "sha": "44e58ca9e7d2a8b53c7b8ffcba6dd7df6d340714e34e7d045ed882d7723b67e5"
+  },
+  "barcelona__spain": {
+    "id": "barcelona__spain",
+    "kind": "catalog",
+    "km": 3,
+    "pattern": "distributed",
+    "loads": [
+      150,
+      300,
+      600,
+      1200,
+      2400
+    ],
+    "seeds": [
+      1681137719
+    ],
+    "sha": "34e6a18ea58d698992704bc5cdfc0f26f0f55e381ed8fbc0995f563c0dc50e49"
+  },
+  "basel__switzerland": {
+    "id": "basel__switzerland",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      2139361927
+    ],
+    "sha": "317ee1912a15452568bb31b008f7fffd27c718f9eb7fdfe1127105fb3bbe5403"
+  },
+  "belfast__united_kingdom": {
+    "id": "belfast__united_kingdom",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      2856712474
+    ],
+    "sha": "88549b8fcf17b07460bfd4bc55b11f9d2e2fbbb29ed663be3d6e898b00d5114c"
+  },
+  "belo_horizonte__brazil": {
+    "id": "belo_horizonte__brazil",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      3379101608
+    ],
+    "sha": "6c7d49dd12a5e597694a83f5254655e65a12c23628db50324737629b3531cdbd"
+  },
+  "bergen__norway": {
+    "id": "bergen__norway",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      3966333513
+    ],
+    "sha": "450a5d89ec2169a92055a61ee179ac6d9a31ebf906f407f622e14ba6925dcd6a"
+  },
+  "birmingham__united_kingdom": {
+    "id": "birmingham__united_kingdom",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      2832233333
+    ],
+    "sha": "efd4feb6a60a1ca5166026f29952b166330278da8575dab062d02d0c42970504"
+  },
+  "boston__ma__united_states": {
+    "id": "boston__ma__united_states",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      1481378554
+    ],
+    "sha": "d6acc2af95140ddd9031a42b82fd6bd5ad22721827d83277cfe5e227e9b36eeb"
+  },
+  "brisbane__australia": {
+    "id": "brisbane__australia",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      1790602584
+    ],
+    "sha": "466a0d5a837c3b30ad879448503a49ad6541989b58df304e52f6581f1eb4090a"
+  },
+  "bristol__united_kingdom": {
+    "id": "bristol__united_kingdom",
+    "kind": "catalog",
+    "km": 3,
+    "pattern": "distributed",
+    "loads": [
+      150,
+      300,
+      600,
+      1200,
+      2400
+    ],
+    "seeds": [
+      3595966788
+    ],
+    "sha": "5d372c95d6dc824d8c41091cc087c69be2092b340469bec7a76d3406eef50c86"
+  },
+  "brno__czech_republic": {
+    "id": "brno__czech_republic",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      2933884191
+    ],
+    "sha": "8bfcf97095d7c896472751fe5f759a2fd3420ef6dfbc84b3a92a49ffa4e7cdec"
+  },
+  "brooklyn__ny__united_states": {
+    "id": "brooklyn__ny__united_states",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      1592255362
+    ],
+    "sha": "b5b1ddf1c33303de1d0d9ecf1fae7ee65e01f6603f6d229cb38866b23fa5ac29"
+  },
+  "buenos_aires__argentina": {
+    "id": "buenos_aires__argentina",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      4075489901
+    ],
+    "sha": "2a163e3eaa6a3b83b21bd7f94d897ae75f2a78d6394c371091a1ec521547ba1a"
+  },
+  "buffalo__ny__united_states": {
+    "id": "buffalo__ny__united_states",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      509361913
+    ],
+    "sha": "6d0f37252ca5bebd6fe4431e00cb4782f26d86deb2e340b156bad3f5e6f0d1a5"
+  },
+  "bursa__turkey": {
+    "id": "bursa__turkey",
+    "kind": "catalog",
+    "km": 3,
+    "pattern": "distributed",
+    "loads": [
+      150,
+      300,
+      600,
+      1200,
+      2400
+    ],
+    "seeds": [
+      2761368013
+    ],
+    "sha": "36b38cd39d1e80f44124ecd1325583417ec5aec70e4e45e690eb5e9f67b1c65c"
+  },
+  "calgary__canada": {
+    "id": "calgary__canada",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      3508137091
+    ],
+    "sha": "0cda20c6e0d7fb0badb21ec8ff93529fb877ba16d1743db92e71f39b5374b7c6"
+  },
+  "campinas__brazil": {
+    "id": "campinas__brazil",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      3894780993
+    ],
+    "sha": "95d6c9dfb9833d025ffa015215b684fbcf7a367067c72957603c023d6a1369ba"
+  },
+  "canberra__australia": {
+    "id": "canberra__australia",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      1367756098
+    ],
+    "sha": "33bfc2f75a83e3fe277fbe2375f41a2f3c037b216c0324cc7f4ecfab96ad81ca"
+  },
+  "catania__italy": {
+    "id": "catania__italy",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      750278695
+    ],
+    "sha": "3cf1f0275505d7db261c50ae2810986102f292f1c59bce66050893f76714937b"
+  },
+  "charlotte__nc__united_states": {
+    "id": "charlotte__nc__united_states",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      3002884551
+    ],
+    "sha": "046add5725f04c25b482077f5915c135852223b095a714514518b43d005c0bed"
+  },
+  "chelyabinsk__russia": {
+    "id": "chelyabinsk__russia",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      1621215238
+    ],
+    "sha": "c7f0aeed3e0486fc07242f83b022d3b17f8196d7c5e803727681957dd7a904aa"
+  },
+  "chicago__il__united_states": {
+    "id": "chicago__il__united_states",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      72764725
+    ],
+    "sha": "3c7ded4db5996bc7724f6754f0beb269d995c025a75019a4b4f56b8a9f8a9773"
+  },
+  "cincinnati__oh__united_states": {
+    "id": "cincinnati__oh__united_states",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      1291110756
+    ],
+    "sha": "58536c21d2f7b04745204efd7679810325ee4c172a0feabcc893b3f1dd095c4b"
+  },
+  "colorado_springs__co__united_states": {
+    "id": "colorado_springs__co__united_states",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      3050361855
+    ],
+    "sha": "8ffaba9b754d60aed3da4f91b56494008431b7cdacea43262f0f20e602572477"
+  },
+  "denver__co__united_states": {
+    "id": "denver__co__united_states",
+    "kind": "catalog",
+    "km": 7,
+    "pattern": "distributed",
+    "loads": [
+      350,
+      700,
+      1400,
+      2800,
+      5600
+    ],
+    "seeds": [
+      1711080926
+    ],
+    "sha": "ce9c40f5adb8db734bdbd050d0f77d5e3466d6a3974adf9d769cd80d8a1f6de2"
+  },
+  "dnipro__ukraine": {
+    "id": "dnipro__ukraine",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      3638419844
+    ],
+    "sha": "0af579fdf326811f55a254a082044fdb4ca7d981d72c6927ac8fd7c3972eaa30"
+  },
+  "dublin__ireland": {
+    "id": "dublin__ireland",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      324103361
+    ],
+    "sha": "67db7e5cf80097d4b62060b48fc06032ddaf173e15e118831e5a96b085808aa1"
+  },
+  "eindhoven__netherlands": {
+    "id": "eindhoven__netherlands",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      2426155606
+    ],
+    "sha": "e81e9811c0eb7cc4fbb4e9ce820c9f6bcb225694165fb4fadd69d485d95709da"
+  },
+  "frankfurt__germany": {
+    "id": "frankfurt__germany",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      3783752690
+    ],
+    "sha": "a47d15a7447be39d1a627b41316985f0edb622b679d917edab00b56fd8ce3450"
+  },
+  "fresno__ca__united_states": {
+    "id": "fresno__ca__united_states",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      1519513391
+    ],
+    "sha": "ff8512168ccb4838c6b58fab2ff9194ab674870ea9bd287c70c87efd73a1aaae"
+  },
+  "gdansk__poland": {
+    "id": "gdansk__poland",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      1285231850
+    ],
+    "sha": "4e5a4b40c309069c3175255ff3be9904deb89694c2667607b13832b9c65e87cc"
+  },
+  "gent__belgium": {
+    "id": "gent__belgium",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      1963874569
+    ],
+    "sha": "bc53b18f3fae1a788b9f494325b05a1b9628285c518c69979b3e5c1406d5e1ea"
+  },
+  "gold_coast__australia": {
+    "id": "gold_coast__australia",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      977059978
+    ],
+    "sha": "908d077fc67492755aad3972ae5852319d940ed7b395a22e52bf89a39eb6ceac"
+  },
+  "gothenburg__sweden": {
+    "id": "gothenburg__sweden",
+    "kind": "catalog",
+    "km": 3,
+    "pattern": "distributed",
+    "loads": [
+      150,
+      300,
+      600,
+      1200,
+      2400
+    ],
+    "seeds": [
+      360063313
+    ],
+    "sha": "08b93b9a6c15ff2b540a00779b0937ed295ce2aaa3e46fd39117517c95fe552b"
+  },
+  "grenoble__france": {
+    "id": "grenoble__france",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      549063908
+    ],
+    "sha": "eaabed8073fec026b2d7b35139bd3f43ef4cf1495f264391486258690b4cedc5"
+  },
+  "guangzhou__china": {
+    "id": "guangzhou__china",
+    "kind": "catalog",
+    "km": 3,
+    "pattern": "distributed",
+    "loads": [
+      150,
+      300,
+      600,
+      1200,
+      2400
+    ],
+    "seeds": [
+      1290861126
+    ],
+    "sha": "113ac35ed2f9a29fc661e88c9d92bd1bdd6bb3625c8bdd04da45ee7872bdea47"
+  },
+  "hanoi__vietnam": {
+    "id": "hanoi__vietnam",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      433766118
+    ],
+    "sha": "da70a494074bc0809a2d1e90de9a15c95377a1373e7a3defee78c2fe4b5cbae4"
+  },
+  "hanover__germany": {
+    "id": "hanover__germany",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      3812608371
+    ],
+    "sha": "c52d1bb0fc5e7e92ea427fda4c21764cd35acae5a49aa81d9b6b6be7c114d6a9"
+  },
+  "hobart__australia": {
+    "id": "hobart__australia",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      4062073711
+    ],
+    "sha": "1a5c1c736e36082bb38fe77d8a2d6c0932af311c1fd6d3d4385d9b9e00c42846"
+  },
+  "hong_kong__hong_kong_china": {
+    "id": "hong_kong__hong_kong_china",
+    "kind": "catalog",
+    "km": 3,
+    "pattern": "distributed",
+    "loads": [
+      150,
+      300,
+      600,
+      1200,
+      2400
+    ],
+    "seeds": [
+      2236224090
+    ],
+    "sha": "00c444bcf905de530867d6d733477bbaadb14ca79f2a723ecdb29bab04df66cf"
+  },
+  "irvine__ca__united_states": {
+    "id": "irvine__ca__united_states",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      2067714535
+    ],
+    "sha": "56b7d8536eb3b4782fa953c34a93783a28bf0300183119a5e605ca5b686363ec"
+  },
+  "istanbul__turkey": {
+    "id": "istanbul__turkey",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      1003006495
+    ],
+    "sha": "aaca166ad4db1ad20c16b9e5cc47e548fe8e9d4f78ab317d480f40e04f620c22"
+  },
+  "izmir__turkey": {
+    "id": "izmir__turkey",
+    "kind": "catalog",
+    "km": 3,
+    "pattern": "distributed",
+    "loads": [
+      150,
+      300,
+      600,
+      1200,
+      2400
+    ],
+    "seeds": [
+      4154820382
+    ],
+    "sha": "863cee42401114b1d4fb8a3affac91d421595b56c133be7f01f746e34ce32235"
+  },
+  "jacksonville__fl__united_states": {
+    "id": "jacksonville__fl__united_states",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      2671826600
+    ],
+    "sha": "10a231024b5bddfec7b44550d2c01b663d63dbff0dd4e466af6c768c4743d3c5"
+  },
+  "kaliningrad__russia": {
+    "id": "kaliningrad__russia",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      408925432
+    ],
+    "sha": "c0fb358aeb6225e053e85773ccf2959f77f727a3690973e86a3f15c30d8b625b"
+  },
+  "kansas_city__mo__united_states": {
+    "id": "kansas_city__mo__united_states",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      1681554820
+    ],
+    "sha": "924f3f0ad50bea4a1ba97d933f0e64c84a6697f6b407a1b5d844038536ff3ce1"
+  },
+  "kolkata__india": {
+    "id": "kolkata__india",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      414758000
+    ],
+    "sha": "99369a44364afc51c2df7c49810c6ffe4581e40ea0fe8ad355eee6a659ef747c"
+  },
+  "krasnodar__russia": {
+    "id": "krasnodar__russia",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      174010822
+    ],
+    "sha": "0d8351cd0b1e0a2ce9b683e8990ec7dbd7d6cd62003629eb5ae5b155bf5e0065"
+  },
+  "krasnoyarsk__russia": {
+    "id": "krasnoyarsk__russia",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      910723676
+    ],
+    "sha": "6103f04fed60359e7a61d838ded7d73f5ee307fe249fc77e5760a948bc35b8a2"
+  },
+  "kuala_lumpur__malaysia": {
+    "id": "kuala_lumpur__malaysia",
+    "kind": "catalog",
+    "km": 3,
+    "pattern": "distributed",
+    "loads": [
+      150,
+      300,
+      600,
+      1200,
+      2400
+    ],
+    "seeds": [
+      2935990565
+    ],
+    "sha": "a40c84b407e3bdf6b4b659bb86a2f91d2d6f9c8075f6ed7509efeeb3b892c6d1"
+  },
+  "lahore__pakistan": {
+    "id": "lahore__pakistan",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      2916389154
+    ],
+    "sha": "c13a2ac1407a9209c6e3a80df40b69bdff0a4bee8d4e5495dc4a806c8de6fd25"
+  },
+  "las_vegas__nv__united_states": {
+    "id": "las_vegas__nv__united_states",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      302790179
+    ],
+    "sha": "e8df9b2ffd534370880e0696a0b07322aba8a991675823ff3a2ca2bece0ececa"
+  },
+  "lausanne__switzerland": {
+    "id": "lausanne__switzerland",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      1301218211
+    ],
+    "sha": "a771e2d75e7604885f7b6a4d4b24a434fca3ad5b09f96230baaae5fad87ed1b8"
+  },
+  "leeds__united_kingdom": {
+    "id": "leeds__united_kingdom",
+    "kind": "catalog",
+    "km": 3,
+    "pattern": "distributed",
+    "loads": [
+      150,
+      300,
+      600,
+      1200,
+      2400
+    ],
+    "seeds": [
+      43071865
+    ],
+    "sha": "70b8841c9a83b6ad91829364f33674b533732d60be11a578d962b2a99690e618"
+  },
+  "louisville__ky__united_states": {
+    "id": "louisville__ky__united_states",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      540384887
+    ],
+    "sha": "065812b2eba13c3a62c084f18ee67a0408f9ac6ad7a0875e6827cfd7597141a0"
+  },
+  "madrid__spain": {
+    "id": "madrid__spain",
+    "kind": "catalog",
+    "km": 3,
+    "pattern": "distributed",
+    "loads": [
+      150,
+      300,
+      600,
+      1200,
+      2400
+    ],
+    "seeds": [
+      1706206174
+    ],
+    "sha": "6174a1366bdc0720877ad2bdadb94c84e5da1f45c350e5b1b97964bc63298b89"
+  },
+  "malaga__spain": {
+    "id": "malaga__spain",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      3939450729
+    ],
+    "sha": "130e5cbdb98d7c7c51ae8e2dc1b1adbc05ae830cf50a6c262072ce065e8022f8"
+  },
+  "medellin__colombia": {
+    "id": "medellin__colombia",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      1099550845
+    ],
+    "sha": "bf5930d032ea019d856ab73f3c446004cafefb185fcc5a5e0b0513ea7045e853"
+  },
+  "melbourne__australia": {
+    "id": "melbourne__australia",
+    "kind": "catalog",
+    "km": 3,
+    "pattern": "distributed",
+    "loads": [
+      150,
+      300,
+      600,
+      1200,
+      2400
+    ],
+    "seeds": [
+      3710784011
+    ],
+    "sha": "0b63475c67a87f2279646feb11eaa0c7c7f8620a77ec7f19b3601f1f9256497f"
+  },
+  "memphis__tn__united_states": {
+    "id": "memphis__tn__united_states",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      2105302589
+    ],
+    "sha": "4d8b9d5ef883ba632990f245a5f8302efb1126450c04a53c235f3c4be1987134"
+  },
+  "minneapolis__mn__united_states": {
+    "id": "minneapolis__mn__united_states",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      47939502
+    ],
+    "sha": "b60635c8e8575776c89e88e587ece5e5405b11ba6a9736574fe699df0aa807f7"
+  },
+  "minsk__belarus": {
+    "id": "minsk__belarus",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      4089949114
+    ],
+    "sha": "8db9f63b0985ecbe120ec3dea91dd17b39ef70b8d5bdb508fef14869b13f1305"
+  },
+  "moscow__russia": {
+    "id": "moscow__russia",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      246617080
+    ],
+    "sha": "53cb4c3ce91f25ddc45077b7c5824ee5386d45d354ff31c7e8eb5028779bf420"
+  },
+  "nairobi__kenya": {
+    "id": "nairobi__kenya",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      3423506134
+    ],
+    "sha": "a45d57df3c63fecead60d5f66a58a9e7962a2daf57f2e2e06063383c47ad945f"
+  },
+  "nanaimo__bc__canada": {
+    "id": "nanaimo__bc__canada",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      1593515948
+    ],
+    "sha": "f3e2c53895b6ff9b527d8f67c796134b87d6a900a71d7d574adf784bb510faf8"
+  },
+  "nantes__france": {
+    "id": "nantes__france",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      1884474523
+    ],
+    "sha": "bf06da4159312dd772164e2333032b1edede6077d56778a62aa66c643aa7a041"
+  },
+  "nashville__tn__united_states": {
+    "id": "nashville__tn__united_states",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      673740227
+    ],
+    "sha": "c48e539d937b7e4a1dcc143a2bdff58709f91437745b529b309c641b2f00ffdd"
+  },
+  "new_york__ny__united_states": {
+    "id": "new_york__ny__united_states",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      3385421725
+    ],
+    "sha": "13c5d3702e33fe30718b3f46e026e4cbb662721d7aab3a71e0f72a7bca1eb5d1"
+  },
+  "newcastle_upon_tyne__united_kingdom": {
+    "id": "newcastle_upon_tyne__united_kingdom",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      2804414889
+    ],
+    "sha": "f2bce73d929fe9386420ffdfc245269173fa0323a62305365612bfd42addcacb"
+  },
+  "oakland__ca__united_states": {
+    "id": "oakland__ca__united_states",
+    "kind": "catalog",
+    "km": 3,
+    "pattern": "distributed",
+    "loads": [
+      150,
+      300,
+      600,
+      1200,
+      2400
+    ],
+    "seeds": [
+      369262498
+    ],
+    "sha": "0a7bede3e22c506a5a7325512261c20cc797c2294c44ad2d9a4f006f5f47a380"
+  },
+  "odessa_odesa__ukraine": {
+    "id": "odessa_odesa__ukraine",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      2339741134
+    ],
+    "sha": "f0d97d14fb4d1bb647e335ff64785100777eb54f1452c69fe0ab01b7eaf60d0f"
+  },
+  "oklahoma_city__ok__united_states": {
+    "id": "oklahoma_city__ok__united_states",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      3896368446
+    ],
+    "sha": "3650638b39e3b5b96c5f95411e56ad1cfe59d54b0ab76d13af11487229c083cd"
+  },
+  "oslo__norway": {
+    "id": "oslo__norway",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      35375164
+    ],
+    "sha": "876d3d1ac0a7c7d106eb23e2e0e0a40a38919d772ec4a87124fa78e06e5873f1"
+  },
+  "paris__france": {
+    "id": "paris__france",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      1989857452
+    ],
+    "sha": "58f2f3a703b93fdfa5aa28ab08ad864c059a02c0b4aab33d343c10bea99efce4"
+  },
+  "portland__or__united_states": {
+    "id": "portland__or__united_states",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      1120000911
+    ],
+    "sha": "8721f9ea11907278b81742a3d177262f5b19d5bc5c6d8a7453dc353f5d87ab6e"
+  },
+  "porto_alegre__brazil": {
+    "id": "porto_alegre__brazil",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      3848220011
+    ],
+    "sha": "da16f29e9b9050b50fdd938e948a324bcf668e0876785370ca8dad9b285cb37a"
+  },
+  "recife__brazil": {
+    "id": "recife__brazil",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      1953837328
+    ],
+    "sha": "c8baa1ad91d2db9e673488efaa8161cf5cbf97be525e88df2f907141c4322c8d"
+  },
+  "regina__canada": {
+    "id": "regina__canada",
+    "kind": "catalog",
+    "km": 3,
+    "pattern": "distributed",
+    "loads": [
+      150,
+      300,
+      600,
+      1200,
+      2400
+    ],
+    "seeds": [
+      2901036097
+    ],
+    "sha": "9ee5b84dc75d16a4fa78a482302b2e563b5abed3b2d2d28a04e2b7789fc56920"
+  },
+  "rio_de_janeiro__brazil": {
+    "id": "rio_de_janeiro__brazil",
+    "kind": "catalog",
+    "km": 3,
+    "pattern": "distributed",
+    "loads": [
+      150,
+      300,
+      600,
+      1200,
+      2400
+    ],
+    "seeds": [
+      2322397896
+    ],
+    "sha": "9aab3a3359c1a5ec2ae2ace62640f254d207ff111ff2ae4f2f87b9b9eb25e81a"
+  },
+  "rotterdam__netherlands": {
+    "id": "rotterdam__netherlands",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      1527460890
+    ],
+    "sha": "2e70517ec108fee3f5d591158b772022100f405a20f8b19a46ce962e6d384e23"
+  },
+  "sacramento__ca__united_states": {
+    "id": "sacramento__ca__united_states",
+    "kind": "catalog",
+    "km": 7,
+    "pattern": "distributed",
+    "loads": [
+      350,
+      700,
+      1400,
+      2800,
+      5600
+    ],
+    "seeds": [
+      2161502463
+    ],
+    "sha": "30d1d704e364f2f16bd089fe99ce218f9e878fa478c41d0a08f9ed12bf02078a"
+  },
+  "saint_louis__mo__united_states": {
+    "id": "saint_louis__mo__united_states",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      1635485332
+    ],
+    "sha": "21a539682acfd3259d108eaff80b05213906afe5898d575da6532deee70dc4a7"
+  },
+  "saint_petersburg__russia": {
+    "id": "saint_petersburg__russia",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      3729042375
+    ],
+    "sha": "c2f2c573f90d9e4c7cf5e3bd898d91884c51d8e215a95f338a1e2aa6a1e7a7f7"
+  },
+  "salt_lake_city__ut__united_states": {
+    "id": "salt_lake_city__ut__united_states",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      3152516837
+    ],
+    "sha": "2ecdfac6e0b16c656f5e502dc19e3d1e56dea546d1c80bb770fa7621c48fe20e"
+  },
+  "san_antonio__tx__united_states": {
+    "id": "san_antonio__tx__united_states",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      1857176655
+    ],
+    "sha": "fd09cbf7328fff4541780cb825bf10c865cbbb04b0a8865030c4c2cfe06b03a9"
+  },
+  "san_diego__ca__united_states": {
+    "id": "san_diego__ca__united_states",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      4186944359
+    ],
+    "sha": "0f044827f3fe8e66af8de5cd878e563026dfec18690df2b53a6988a2224accb7"
+  },
+  "san_francisco__ca__united_states": {
+    "id": "san_francisco__ca__united_states",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      3254669912
+    ],
+    "sha": "127b23d97ac279e29d5910e10f1222e876bc1a51d5becfa8b518216da6291ffd"
+  },
+  "san_jose__ca__united_states": {
+    "id": "san_jose__ca__united_states",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      2109887825
+    ],
+    "sha": "0c7ce6a61396aa7507f5684af9c991c1ca55d65af092ecf6d90c9a774e827164"
+  },
+  "santiago__chile": {
+    "id": "santiago__chile",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      755820824
+    ],
+    "sha": "e876cf93b794fde6e9b25ed13d726f88316b49b85af51ce3b2b3c5d7811c13a6"
+  },
+  "shanghai__china": {
+    "id": "shanghai__china",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      3193889014
+    ],
+    "sha": "51f134cee8c8fe8f7e66812b92e1d19246d53ce287fab56a9a39a30077a7c40a"
+  },
+  "shenzhen__china": {
+    "id": "shenzhen__china",
+    "kind": "catalog",
+    "km": 3,
+    "pattern": "distributed",
+    "loads": [
+      150,
+      300,
+      600,
+      1200,
+      2400
+    ],
+    "seeds": [
+      3285434567
+    ],
+    "sha": "1ad258351da29dfabda1668d4ac50787ab3860df4c63812b0e2b50f673be17d8"
+  },
+  "singapore__singapore": {
+    "id": "singapore__singapore",
+    "kind": "catalog",
+    "km": 3,
+    "pattern": "distributed",
+    "loads": [
+      150,
+      300,
+      600,
+      1200,
+      2400
+    ],
+    "seeds": [
+      915198068
+    ],
+    "sha": "7772c33a146e8a49a0f3127aff49e3280805f91b19065e4cd53cc5df642ba68a"
+  },
+  "spokane__wa__united_states": {
+    "id": "spokane__wa__united_states",
+    "kind": "catalog",
+    "km": 3,
+    "pattern": "distributed",
+    "loads": [
+      150,
+      300,
+      600,
+      1200,
+      2400
+    ],
+    "seeds": [
+      483567780
+    ],
+    "sha": "6baa62505e809ee4200db36a752ffd3cb3c558b4ee84234c70969c5c7998faee"
+  },
+  "stuttgart__germany": {
+    "id": "stuttgart__germany",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      23285201
+    ],
+    "sha": "503687bf7b8b82ee4af8c6741b1e45d1c259742b25ac43f71b0b595942c7d9b0"
+  },
+  "tampa__fl__united_states": {
+    "id": "tampa__fl__united_states",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      3967216109
+    ],
+    "sha": "1b96ebcf4981761c1d2a96d7cda0f5429024e549ed331c4f2965dc34f0d2dbda"
+  },
+  "tampere__finland": {
+    "id": "tampere__finland",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      2345487196
+    ],
+    "sha": "513069ca0e6919576d7601429ef250df9634a670b846e58c0a6fd13469fb58cf"
+  },
+  "tashkent__uzbekistan": {
+    "id": "tashkent__uzbekistan",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      1611323687
+    ],
+    "sha": "d719a6c4a6934c5f3906fb7d68f97f424e135b1add6deb4bb59e9a8d0e414805"
+  },
+  "tehran__iran": {
+    "id": "tehran__iran",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      199320830
+    ],
+    "sha": "cc464a77b29afe05a463ae82b810ed92a7079fa28a11629c7dc5afd6f0b1114a"
+  },
+  "the_hague_den_haag__netherlands": {
+    "id": "the_hague_den_haag__netherlands",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      3072906190
+    ],
+    "sha": "a93f55880e402c3f364231981ea34cc8b93c574b0c5a596cebf14659856cb573"
+  },
+  "thessaloniki__greece": {
+    "id": "thessaloniki__greece",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      4024274998
+    ],
+    "sha": "7c5d0e17da20e26f5968a06311e617fadd1033fa36c8c1e8ebed2b8492b687e5"
+  },
+  "trieste__italy": {
+    "id": "trieste__italy",
+    "kind": "catalog",
+    "km": 3,
+    "pattern": "distributed",
+    "loads": [
+      150,
+      300,
+      600,
+      1200,
+      2400
+    ],
+    "seeds": [
+      63917327
+    ],
+    "sha": "a6285dcd3942e3799d8f035cfdb427cf1ed0c627612704c5b897f4d3dae996ac"
+  },
+  "tulsa__ok__united_states": {
+    "id": "tulsa__ok__united_states",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      391725021
+    ],
+    "sha": "acdd4deff63fbc78354b444a7b891b77670426a81bac71bab09d051a90db3a7d"
+  },
+  "turin__italy": {
+    "id": "turin__italy",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      3888704046
+    ],
+    "sha": "47fa9929ce3dae55a4132e566b9f6f8b9535c2a9dfe1811885eb24f6e7d9b55d"
+  },
+  "ufa__russia": {
+    "id": "ufa__russia",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      1022128947
+    ],
+    "sha": "897bf085a3d21ef548df4fc5321c22ee7472c98064e3555b3463f63b6d5e3da9"
+  },
+  "valencia__spain": {
+    "id": "valencia__spain",
+    "kind": "catalog",
+    "km": 3,
+    "pattern": "distributed",
+    "loads": [
+      150,
+      300,
+      600,
+      1200,
+      2400
+    ],
+    "seeds": [
+      1181574816
+    ],
+    "sha": "3d6e40ae5db0a3c8679d2d36eaab2805cd065c6ef08b023abcb7ddfb3487690e"
+  },
+  "vancouver__wa__united_states": {
+    "id": "vancouver__wa__united_states",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      3395890707
+    ],
+    "sha": "10f10924704c7ea36277a4fb6b9012a5054ba5ac105c6ed3a6e64a20f436d43e"
+  },
+  "victoria__canada": {
+    "id": "victoria__canada",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      3272464446
+    ],
+    "sha": "0de644b6bead3405860b29a8ffc7a81421d5366903d6dc43494c172ea777c47d"
+  },
+  "vienna__austria": {
+    "id": "vienna__austria",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      2785115802
+    ],
+    "sha": "586c788e2197d20be5bbf7d21b716150f7cc856c0381d8d475c213f424e7e300"
+  },
+  "voronezh__russia": {
+    "id": "voronezh__russia",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      4091807397
+    ],
+    "sha": "c6916a54c4db2ce608575103f5588641c71ead8687c8871c61404bba1a24233d"
+  },
+  "wellington__new_zealand": {
+    "id": "wellington__new_zealand",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      3963840616
+    ],
+    "sha": "5d71ca1f2423db0c32d682c48d91097e937eb745d0ed83c9ce881d334b519313"
+  },
+  "wichita__ks__united_states": {
+    "id": "wichita__ks__united_states",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      895260030
+    ],
+    "sha": "c34bef411c64db03c3a980ab8104111524be18c0d4ad55fd2b660dedd4fa305c"
+  },
+  "winnipeg__canada": {
+    "id": "winnipeg__canada",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      4130034287
+    ],
+    "sha": "52f2e930e57a5f543734ce510efcb886a1a0fcd4cd16921643dfebd481e96956"
+  },
+  "wroclaw__poland": {
+    "id": "wroclaw__poland",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      3617677819
+    ],
+    "sha": "7adedf56f39a250dabc7d352586fd2c1e8afa6f9ebe4bb0a6d8c32a959969e36"
+  },
+  "yekaterinburg__russia": {
+    "id": "yekaterinburg__russia",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      232850511
+    ],
+    "sha": "3b6bf9cdd978baef2249c85954a32baa0480927ec18e2cfc571b35d78959849c"
+  },
+  "zurich__switzerland": {
+    "id": "zurich__switzerland",
+    "kind": "catalog",
+    "km": 5,
+    "pattern": "distributed",
+    "loads": [
+      250,
+      500,
+      1000,
+      2000,
+      4000
+    ],
+    "seeds": [
+      469652140
+    ],
+    "sha": "ab1192612d4aad7ed518e0ae43ec86bb825e25e6c34ee232277f5bc06051b7d1"
+  }
+}
