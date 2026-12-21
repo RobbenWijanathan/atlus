@@ -1,23 +1,69 @@
-# Atlus presentation · 22 December 2026, 09:00 WIB
+# Run Atlus
 
-## Open the demo
+Atlus is one webapp with two modes. Both work without internet access once the required files are on your computer.
 
-Download [Atlus Offline.html](Atlus%20Offline.html) and open it in a browser. The single file includes the recorded cases and road animation. Fresh inference, generation and SUMO require the research environment. Trained weights and local simulation tools are excluded from this repository.
+| Mode | Open | What you can do |
+| --- | --- | --- |
+| **Live** | `Start Atlus.cmd` on the configured Windows research computer | Explore saved comparisons, generate networks, run the 12 model variants and start fresh SUMO simulations |
+| **Offline** | `Atlus Offline.html` in a browser | Explore saved results for 168 maps under light and heavy demand, switch models and view the animated roads |
 
-For live use, the workspace contains atlus (with its Python environment), atlus-surrogate (with the C1 outputs and runtime packages) and atlus-pre-c2 (with the matching simulation code and dataset). This folder can sit inside the atlus checkout or beside it. Launch Start Atlus.cmd on Windows. The browser smoke test requires playwright-core and Microsoft Edge.
+## Live
+
+1. Open the `atlus-web` folder and double-click **Start Atlus.cmd**. Keep the terminal open while using the app.
+2. Wait for the browser to open [Atlus on this computer](http://127.0.0.1:8765/). If the server is already running, open that link directly.
+3. Check for **Local** in the header. Selecting a real map initially shows **Recorded** results. Click **Run live comparison** to recompute them. The trip summary changes to **Live** when the run finishes.
+4. To create a city, select **Generate**, adjust the network and demand, then click **Generate and evaluate**.
+5. Press **Ctrl+C** in the server terminal to stop it. If prompted, press a key to close the launcher.
+
+Alternatively, from the root of the configured `atlus` checkout in PowerShell, run
+
+```powershell
+.\.venv\Scripts\python.exe -B .\atlus-web\server.py --open
+```
+
+## Offline
+
+1. [Download Atlus Offline.html](https://github.com/RobbenWijanathan/atlus/raw/refs/heads/main/atlus-web/Atlus%20Offline.html) or find it in the cloned `atlus-web` folder.
+2. Double-click the downloaded file. The header shows **Archive mode**. No installation or server is needed.
+3. Choose a city, demand level and training set. **Generate** and fresh runs are disabled. Keep the HTML file alone if you want to take Atlus to another computer.
+
+## What a fresh clone includes
+
+GitHub contains the Live server code and the complete Offline file. Live needs the existing research environment, including the trained model bundles, which are excluded from Git. Installing Python alone will not supply them. For a new computer with only the repository, use **Offline**.
+
+The Windows launcher expects the following folders under a common workspace. The development copy of `atlus-web` can also sit directly under the workspace.
+
+```text
+workspace/
+  atlus/
+    .venv/Scripts/python.exe
+    atlus-web/
+  atlus-pre-c2/
+    src/atlus/simulation/
+    dataset/                    city_catalog.csv and catalog road files
+  atlus-surrogate/dataset/
+    reports/mobility_data_pilot/r4_sources.csv
+    outputs/
+      ann-env/
+      traffic-index-env/
+      simulation-env/sumo/bin/  sumo.exe and netconvert.exe
+      c1/
+        plan.json
+        graphs/
+        ann/restored/fit-200/study/group/   12 inference bundles
+```
+
+If the launcher reports missing files, check these paths. If Live controls stay disabled, check that the server terminal is open and use `http://127.0.0.1:8765/` exactly. Opening the HTML file always starts Offline mode.
 
 Road geometry © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License.
 
 ## Rehearsal
-
-Open [the local app](http://127.0.0.1:8765/). After a reboot, double-click **Start Atlus.cmd** and keep the server window open. Allow time for PyTorch to load. The live app needs the existing atlus, atlus-surrogate and atlus-pre-c2 directories in the workspace. No internet is needed. Keep **Atlus Offline.html** in a second browser tab or take that single file to a different computer. It includes recorded comparisons, maps and controls, with fresh evaluation disabled.
 
 1. Start on **Real → Jakarta → Light → Mixed training**. Bright roads form the scored 5 × 5 km major-road extract. Toggle surrounding roads for orientation. Pan by dragging and zoom with the wheel. Click **Run live comparison** to repeat the recorded comparison with the same seed.
 2. The trip summary under the SUMO row shows trip outcomes. Explain why SUMO service is 21.53. Of 250 trips, 184 arrived, 24 were outside road access and 42 had no route. The sample omits local streets and cuts connections at the boundary. Avoid interpreting this as measured Jakarta congestion.
 3. Filter by **C1 validation** and search **Yerevan**. Select 6.55 km². The mixed ANN predicts 42.56 and SUMO gives 42.49 under light demand. Under heavy demand SUMO falls to 22.16 while the ANN predicts about 40. Validation informed model selection.
 4. Scroll below the scores to **Prediction error**. Use **Average validation error** for the study benchmark. Switch model tabs to see where a single error falls among 89 real validation maps under the chosen training setting and load. **Tunis · heavy** loads a large miss and **Jakarta · light** returns to a close prediction. Both shortcuts restore mixed training and a recorded run. These examples were chosen to illustrate a contrast, so avoid using either to summarize accuracy.
 5. Choose **Generate**, keep three regions and compare Mesh with Tree at the same seed. Edit regions by letter. Choose one region to explore irregular rings, multiple centers and reference profiles.
-6. The portable fallback offers light and heavy comparisons on all 168 maps. Generation and fresh evaluation require the local server.
 
 ## Road animation
 
@@ -25,7 +71,7 @@ The wave icon toggles illustrative journeys along the road lines. An independent
 
 ## Error chart
 
-The bars count one observation per validation map (87 districts and two whole footprints). Each absolute difference compares a saved prediction to the first SUMO repeat, matching the demo convention. The chart counts strictly smaller errors using full precision. Bins include their left boundary and exclude their right boundary. The final bin includes every error of at least ten points. For generated and catalog maps this is an external reference distribution. Population and network coverage differ.
+The bars count one observation per validation map (87 districts and two whole footprints). Each absolute difference compares a saved prediction to the first SUMO repeat, matching the app convention. The chart counts strictly smaller errors using full precision. Bins include their left boundary and exclude their right boundary. The final bin includes every error of at least ten points. For generated and catalog maps this is an external reference distribution. Population and network coverage differ.
 
 For the original study mean absolute error, first average the two SUMO service values per map. Take the absolute error against that target, average within each geographic group and then give each group equal weight. The routing-only comparison uses the same procedure. It uses two independent samples of 1,024 requests, static routes, access time and free-flow driving time. This score is independent of the demand level for a fixed map and trip pattern. The SUMO target changes with demand, so the baseline error changes too. Comparing these averages measures performance relative to using the shared routing input alone. It cannot isolate which learned features were responsible.
 
@@ -63,5 +109,5 @@ Service gives each requested journey 0–100 points. The reference time in secon
 - verify.py checks all 12 scoring bundles against the archived assessment predictions using their saved input features. replay.json records 119 validation maps, 238 endpoint scenarios and 2,856 model-scenario pairs. Maximum deviation was 0.000031 points. No confirmation cases were used.
 - coverage.csv covers 342 catalog identifiers with road files. C1 development graphs and at least one first-trial receipt exist for 36 cities, 12 in validation. The original verification library selects validation maps with 100–2,500 directed arcs and at most 250 light requests. It has 42 districts across those 12 cities and 16 synthetic networks. The synthetic archive is excluded from the picker. Raw road files alone do not demonstrate scoring compatibility.
 - bench.py recomputes the inputs for four archived networks and checks scores against both the prediction banks and SUMO receipts at both demand endpoints. Five additional designs use fresh generator seeds. bench.json contains the 18 Windows runs. Median shared preparation was 0.577 s, model calls together 0.067 s, total predictions 0.671 s and simulation pipeline 3.109 s. Times exclude application startup, graph construction and browser rendering. Each median is calculated separately. These are single measurements per scenario, not service guarantees.
-- smoke.cjs uses Playwright Core with Edge to exercise all modes, compare recorded and live results, and check the single-file fallback. Run with node from this directory while the server is running. Rebuild the library with library.py after verify.py and regenerate the portable HTML using offline.py after any UI changes. Use the sibling atlus/.venv Python for research scripts.
+- smoke.cjs uses Playwright Core with Edge to exercise all modes, compare recorded and live results, and check Offline mode. Run with node from this directory while the server is running. Rebuild the library with library.py after verify.py and regenerate the Offline file using offline.py after any UI changes. Use the sibling atlus/.venv Python for research scripts.
 - This is a loopback demo for one presenter. It uses a small Python HTTP server and a static Canvas UI. Do not expose it to the internet. Public hosting still requires isolated workers, abuse limits, persistent job state, asset review, deployment approval and tests on the selected host. No cloud account has been provisioned.

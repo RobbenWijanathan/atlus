@@ -2,6 +2,10 @@
 
 How much can a road map tell us about traffic? Atlus first studies prediction of a published city index, then evaluates how well a model can score a directed drawing under standardized demand.
 
+## Run the webapp
+
+[Atlus run instructions](atlus-web/README.md) cover both modes. Open [Atlus Offline.html](atlus-web/Atlus%20Offline.html) for recorded comparisons, or use `Start Atlus.cmd` on the configured research computer for Live mode.
+
 ## Reading order
 
 1. [Observed traffic and the original 342-city experiments](docs/origins.md) covers regression, classification, country transfer, measured traffic and the corridor pilot.
