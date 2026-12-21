@@ -1,0 +1,17 @@
+{
+  "map_count": 58,
+  "max_abs_points": {
+    "mixed-C": 1.52587890625e-05,
+    "mixed-G": 1.52587890625e-05,
+    "mixed-N": 1.52587890625e-05,
+    "mixed-T": 0,
+    "real-C": 1.52587890625e-05,
+    "real-G": 1.52587890625e-05,
+    "real-N": 1.33514404296875e-05,
+    "real-T": 0,
+    "synthetic-C": 1.52587890625e-05,
+    "synthetic-G": 1.52587890625e-05,
+    "synthetic-N": 1.52587890625e-05,
+    "synthetic-T": 0
+  }
+}

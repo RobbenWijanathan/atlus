@@ -1,0 +1,8 @@
+node_modules/
+*.log
+__pycache__/
+tmp*/
+*.png
+samples/*.json
+!samples/index.json
+*.zip
