@@ -1,55 +1,71 @@
-# Atlus road network research
+# Atlus
 
-How much can a road map tell us about traffic? Atlus first studies prediction of a published city index, then evaluates how well a model can score a directed drawing under standardized demand.
+Predict passenger-car service from road layouts and travel demand, then compare neural networks and tree models with microscopic traffic simulation.
 
-## Run the webapp
+![C1 development service MAE in points, lower is better. Numerical ANN 2.13, directed GNN 2.40, CNN 2.54, CatBoost 2.89, routing alone 5.93.](assets/development-error.png)
 
-For Live mode, start Docker and run the following from the repository root.
+**Main result:** the numerical neural network achieves **2.13-point mean absolute error**, versus **5.93** for static routing, on real-layout development groups.
+
+## Problem
+
+A road drawing cannot specify where people live or how much they travel. Atlus fixes travel demand to compare layouts and tests whether learned models can approximate simulator scores before running a full simulation for every prediction.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A["Real or synthetic road layout"] --> B["Directed graph + travel scenario"]
+    B --> C["SUMO simulation"]
+    B --> D["Geometry + static routing"]
+    C -->|Training targets| E["ANN / CNN / GNN / CatBoost"]
+    D --> E
+    E --> F["Predicted service + completion"]
+    C --> G["Grouped evaluation + paired road edits"]
+    F --> G
+```
+
+Service rewards timely arrivals; completion measures arrivals by the cutoff. Unreachable and unfinished requests stay in the denominator.
+
+## Results
+
+![Service MAE on four whole-city footprints. Mixed-training numerical ANN errors are 1.92 points under light demand and 10.94 under heavy demand; routing errors are 5.26 and 28.24.](assets/whole-city-error.png)
+
+**Takeaway:** whole-city errors rise sharply under heavy demand.
+
+| Evaluation | Recorded result |
+|---|---|
+| Published traffic index, 342 cities | ExtraTrees MAE **33.14**, median **38.32** index points |
+| Simulated service, real-layout development | Real-trained numerical ANN MAE **2.13** service points; **3.54** completion percentage points |
+| Four whole-city footprints | Mixed-training numerical ANN service MAE **6.43** points |
+
+**Takeaway:** these are different targets and populations, so their error scales are not interchangeable. [Evidence and full results](docs/project-guide.md).
+
+## Quickstart
+
+With Git and Docker running Linux containers:
 
 ```sh
-cd atlus-web
+git clone https://github.com/RobbenWijanathan/atlus.git
+cd atlus/atlus-web
 docker compose up --build
 ```
 
-Open [http://localhost:8765](http://localhost:8765). The checkout includes the trained models and maps. See [setup and verification](atlus-web/README.md) or open [Atlus Offline.html](atlus-web/Atlus%20Offline.html) for recorded comparisons without Docker.
+Open [localhost:8765](http://localhost:8765) to compare models with SUMO or generate layouts. Models and maps are bundled; [Offline mode](atlus-web/Atlus%20Offline.html) shows recorded comparisons without installation. [Setup details](atlus-web/README.md).
 
-## Reading order
+Audit archived counts, report arithmetic and research figures from the repository root with Python 3.14, without extra packages:
 
-1. [Observed traffic and the original 342-city experiments](docs/origins.md) covers regression, classification, country transfer, measured traffic and the corridor pilot.
-2. [Simulation methodology and experimental findings](docs/study.md) derives the scoring rule and follows the reliability, model, transfer, congestion and road modification studies through C1.
-3. [Numerical results](results/tables.md) contains the comparison tables, including unsuccessful approaches.
-4. [Implementation and reproducibility](docs/implementation.md) maps experiments to modules, data requirements and verification commands.
+```sh
+python tools/reproduce.py
+```
 
-## Principal findings
+## Structure and stack
 
-| Evaluation | Result | Limitation |
-|---|---|---|
-| Observed city index | ExtraTrees reduced mean absolute error from 38.32 to 33.14 index points on 342 cities | Large underestimation in the upper tail |
-| Simulated service on real layouts | The real-trained numerical network achieved 2.13 service MAE and 3.54 completion MAE on C1 development data | Validation informed stopping decisions |
-| Four whole urban footprints | The lowest average service error was 6.43 points, rising to 10.94 under heavy demand | Four cities provide limited coverage |
-| Road closures | All learned systems missed the direction of a large simulated gain in Chișinău | Reliable intervention ranking remains unresolved |
+[Web demo](atlus-web/), [modeling code](src/atlus/), [notebooks](notebook/), [data](dataset/README.md), [tests](tests/), and [chart generator](tools/readme_charts.py).
 
-These results concern different targets and populations. The simulator estimates passenger-car service under specified assumptions. No model in this release is validated for operational traffic decisions.
+Python, PyTorch, scikit-learn, CatBoost, NetworkX, SUMO, JavaScript Canvas, and Docker.
 
-![Service error by model, training source and workload](results/transfer.svg)
+## Limitations and next steps
 
-The real-trained numerical ANN had the smallest error on real development groups. The mixed GNN led on synthetic groups. Choosing a model for a road edit requires a separate check of the predicted change. [See paired closures and repeat uncertainty](docs/study.md#7-challenge-the-model-with-whole-cities-and-road-edits).
+Validation informed model selection; four whole cities provide limited scale coverage. All learned systems missed a simulated closure benefit in Chișinău, so accurate scores do not establish reliable road-edit recommendations or field accuracy.
 
-## Verify the publication
-
-Run `python tools/reproduce.py` from the project root with Python 3.14. It checks archived run counts, request accounting, fold coverage, summary arithmetic and figure consistency using only the standard library. [Reproduction limits and test setup](docs/implementation.md) describe which results require external inputs.
-
-## Repository
-
-| Path | Contents |
-|---|---|
-| [dataset](dataset/README.md) | City inventory, main-road graphs, processed inputs and experimental manifests |
-| [src/atlus](src/atlus) | Graph features, direct prediction and external-data comparisons |
-| [Simulation module directory](docs/modules.md) | Graph compilation, routing, simulation, learning and evaluation grouped by study |
-| [configs](configs) | Experiment configurations |
-| [notebook](notebook) | Interactive experiments |
-| [graph_viewer](graph_viewer) | Road graph visualization |
-| [tests](tests) | Numerical, data integrity and integration tests |
-| [tools](tools) | Training, packaging and recovery utilities |
-
-The [original direct prediction guide](DIRECT_PREDICTION.md) retains the command reference for the initial studies. The repository omits downloaded simulation archives, credentials and fitted weights. See the implementation guide before running an archived experiment.
+Next steps are independent city evaluation, more whole-city repeats, and explicit comparison of training on paired road changes. [Methodology and reproduction limits](docs/implementation.md).
