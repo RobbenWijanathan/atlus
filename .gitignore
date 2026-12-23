@@ -85,3 +85,6 @@ dist/
 /tmp/
 /.chart-data-*/
 /chart-data-*/
+
+/tools/
+/assets/
